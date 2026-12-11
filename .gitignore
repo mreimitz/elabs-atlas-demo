@@ -1,0 +1,4 @@
+# What build.sh, smoke.sh and push.sh record for the next step (tag, readiness, digest).
+/.atlas-release/
+# Vercel CLI link folder (holds only IDs, but it is per machine).
+.vercel/
