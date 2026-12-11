@@ -1,0 +1,9 @@
+{
+  "$comment": "deploy/vercel: the Vercel Container Runtime target. Names only, no secret, no image. orgId and projectId are the IDs Vercel shows in Project Settings (they are not secrets); origin is the production address people open.",
+  "target": "vercel",
+  "team": "elabs-ai",
+  "project": "elabs-atlas-demo",
+  "orgId": "team_REPLACE_ME",
+  "projectId": "prj_REPLACE_ME",
+  "origin": "https://atlas.elabs-ai.com"
+}

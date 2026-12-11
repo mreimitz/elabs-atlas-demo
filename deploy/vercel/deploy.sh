@@ -1,0 +1,159 @@
+#!/bin/sh
+# Step 5 of contract C5 for the target `vercel`: Vercel's Container Runtime (beta) with a
+# PostgreSQL database outside Vercel (Neon). Run through the kit's entry:
+#
+#   ./deploy/deploy.sh vercel [<image>@sha256:<digest>]
+#
+# The image must already be pushed (./push.sh) to a registry Vercel can pull from; the digest
+# defaults to .atlas-release/digest. It never builds the edition image: Vercel builds only a
+# one-line Dockerfile, `FROM <image>@sha256:<digest>`, so the deployed bytes are the ones
+# build.sh checked and smoke.sh showed ready.
+#
+#   1. The database jobs of the Atlas release, in its operations image (ATLAS_OPS_IMAGE):
+#      roles (atlas_migrator, atlas_runtime, atlas_backup), the migration, the grants.
+#   2. The candidate: a production deployment WITHOUT the domain (vercel deploy --prod
+#      --skip-domain). /api/version must name exactly the release of release-manifest.json,
+#      and /health/ready must answer 200. Otherwise the domain stays on the previous one.
+#   3. The switch: vercel promote. Then the public origin is checked the same way.
+#
+# Input (environment, or the env file deploy/vercel/.env / ATLAS_ENV_FILE; values in the
+# environment win; the file is read as KEY=value lines, never run):
+#   VERCEL_TOKEN                 a Vercel token for the team (secret)
+#   ATLAS_OPS_IMAGE              the release's atlas-ops image by digest
+#   ATLAS_DB_ADMIN_URL           postgresql://<owner>:<password>@<host>/<database>, no query (secret)
+#   ATLAS_DB_MIGRATOR_PASSWORD, ATLAS_DB_RUNTIME_PASSWORD, ATLAS_DB_BACKUP_PASSWORD (secrets)
+# Names and IDs come from settings.json. No value is printed.
+# Exit 0 rolled out; 1 a failed step (before the switch: production unchanged); 2 wrong usage.
+set -eu
+here=$(cd "$(dirname "$0")" && pwd)
+root=$(cd "$here/../.." && pwd)
+usage() {
+  echo "deploy/vercel: $1" >&2
+  exit 2
+}
+fail() {
+  echo "deploy/vercel: $1" >&2
+  exit 1
+}
+
+# --- Input ----------------------------------------------------------------------------------
+[ $# -le 1 ] || usage 'one argument at most, <image>@sha256:<digest>'
+if [ $# -eq 1 ]; then
+  image=$1
+elif [ -s "$root/.atlas-release/digest" ]; then
+  image=$(cat "$root/.atlas-release/digest")
+else
+  usage 'no image: pass <image>@sha256:<digest>, or run ./push.sh first'
+fi
+case $image in
+  *@sha256:*) ;;
+  *) usage "\"$image\" is not <image>@sha256:<digest> (a tag is refused)" ;;
+esac
+sha=${image##*@sha256:}
+case $sha in
+  *[!0-9a-f]* | "") usage "\"$image\" has a malformed digest" ;;
+esac
+[ ${#sha} -eq 64 ] || usage "\"$image\" has a malformed digest"
+
+env_file=${ATLAS_ENV_FILE:-$here/.env}
+if [ -f "$env_file" ]; then
+  [ ! -L "$env_file" ] || usage "$env_file is a symbolic link"
+  while IFS= read -r line || [ -n "$line" ]; do
+    case $line in
+      "" | \#*) continue ;;
+      *=*) ;;
+      *) continue ;;
+    esac
+    key=${line%%=*}
+    case $key in *[!A-Z0-9_]*) continue ;; esac
+    eval "present=\${$key+x}"
+    [ -n "$present" ] || export "$key=${line#*=}"
+  done <"$env_file"
+fi
+for key in VERCEL_TOKEN ATLAS_OPS_IMAGE ATLAS_DB_ADMIN_URL ATLAS_DB_MIGRATOR_PASSWORD \
+  ATLAS_DB_RUNTIME_PASSWORD ATLAS_DB_BACKUP_PASSWORD; do
+  eval "value=\${$key:-}"
+  [ -n "$value" ] || usage "$key is not set (environment or $env_file)"
+done
+export ATLAS_DB_ADMIN_URL ATLAS_DB_MIGRATOR_PASSWORD ATLAS_DB_RUNTIME_PASSWORD ATLAS_DB_BACKUP_PASSWORD
+
+setting() { sed -n "s/^[[:space:]]*\"$1\":[[:space:]]*\"\([^\"]*\)\".*/\1/p" "$here/settings.json"; }
+team=$(setting team)
+org_id=$(setting orgId)
+project_id=$(setting projectId)
+origin=$(setting origin)
+case $org_id$project_id in *REPLACE_ME*) usage 'fill in orgId and projectId in deploy/vercel/settings.json' ;; esac
+manifest() { sed -n "s/^[[:space:]]*\"$1\":[[:space:]]*\"\([^\"]*\)\".*/\1/p" "$root/release-manifest.json" | head -n 1; }
+release_version=$(manifest version)
+release_build=$(manifest build)
+release_commit=$(manifest commit)
+
+# The admin URL's host; the migrator uses the same server, database ATLAS_DB_NAME (atlas).
+hostport=$(printf '%s' "$ATLAS_DB_ADMIN_URL" | sed -n 's#^postgres\(ql\)\{0,1\}://[^@]*@\([^/?]*\)/.*$#\2#p')
+[ -n "$hostport" ] || usage 'ATLAS_DB_ADMIN_URL is not postgresql://user:password@host/database'
+ATLAS_MIGRATION_DATABASE_URL="postgresql://atlas_migrator:$ATLAS_DB_MIGRATOR_PASSWORD@$hostport/${ATLAS_DB_NAME:-atlas}"
+export ATLAS_MIGRATION_DATABASE_URL
+
+echo "deploy/vercel: image $image" >&2
+echo "deploy/vercel: release $release_version ($release_build), operations image $ATLAS_OPS_IMAGE" >&2
+
+# --- 1. Database jobs ----------------------------------------------------------------------
+# Secrets reach the containers by name (-e NAME), never on the command line.
+ops() {
+  docker run --rm --read-only --cap-drop ALL --security-opt no-new-privileges:true "$@"
+}
+ops -e ATLAS_DB_ADMIN_URL -e ATLAS_DB_MIGRATOR_PASSWORD -e ATLAS_DB_RUNTIME_PASSWORD \
+  -e ATLAS_DB_BACKUP_PASSWORD "$ATLAS_OPS_IMAGE" node scripts/db-roles-managed.mjs --phase=roles ||
+  fail 'database roles failed; production unchanged'
+ops -e ATLAS_MIGRATION_DATABASE_URL "$ATLAS_OPS_IMAGE" node scripts/migrate-managed.mjs ||
+  fail 'migration failed; production unchanged'
+ops -e ATLAS_DB_ADMIN_URL "$ATLAS_OPS_IMAGE" node scripts/db-roles-managed.mjs --phase=grants ||
+  fail 'grants failed; production unchanged (the migration has run)'
+
+# --- 2. The candidate ----------------------------------------------------------------------
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+mkdir "$work/.vercel"
+printf '{"orgId":"%s","projectId":"%s"}\n' "$org_id" "$project_id" >"$work/.vercel/project.json"
+printf '# Generated by deploy/vercel/deploy.sh: the edition image, by digest.\nFROM %s\n' "$image" >"$work/Dockerfile"
+vc() { vercel "$@" --token "$VERCEL_TOKEN" --scope "$team"; }
+url=$(cd "$work" && vc deploy --prod --skip-domain --yes) || fail 'vercel deploy failed; production unchanged'
+url=$(printf '%s\n' "$url" | grep -E '^https://' | tail -n 1)
+[ -n "$url" ] || fail 'vercel deploy named no deployment URL; production unchanged'
+echo "deploy/vercel: candidate $url" >&2
+
+check_version() {
+  # $1: the /api/version answer. It must name exactly the release of release-manifest.json.
+  printf '%s' "$1" | node --input-type=module -e '
+    let s = ""; for await (const c of process.stdin) s += c;
+    const r = JSON.parse(s).release ?? {};
+    const [v, b, c] = process.argv.slice(1);
+    if (r.version !== v || r.build !== b || r.commit !== c) {
+      console.error(`release ${JSON.stringify(r)} is not ${v} ${b} ${c}`); process.exit(1);
+    }' "$release_version" "$release_build" "$release_commit"
+}
+# Through the deployment's own URL (deployment protection bypassed by `vercel curl`). The first
+# request starts a cold container, so readiness is asked a few times.
+ready=
+for attempt in 1 2 3 4 5 6 7 8 9 10; do
+  if (cd "$work" && vc curl /health/ready --deployment "$url" -- -fsS --max-time 60 -o /dev/null) 2>/dev/null; then
+    ready=yes
+    break
+  fi
+  sleep 10
+done
+[ -n "$ready" ] || fail "candidate $url never answered /health/ready 200; production unchanged"
+version=$(cd "$work" && vc curl /api/version --deployment "$url" -- -fsS --max-time 60) ||
+  fail 'candidate /api/version failed; production unchanged'
+check_version "$version" || fail 'candidate runs another release; production unchanged'
+
+# --- 3. The switch -------------------------------------------------------------------------
+(cd "$work" && vc promote "$url" --yes) || fail "vercel promote $url failed; production unchanged"
+curl -fsS --max-time 60 -o /dev/null "$origin/health/ready" ||
+  fail "promoted, but $origin/health/ready failed; roll back with: vercel rollback --scope $team"
+version=$(curl -fsS --max-time 60 "$origin/api/version") ||
+  fail "promoted, but $origin/api/version failed; roll back with: vercel rollback --scope $team"
+check_version "$version" ||
+  fail "promoted, but $origin answers another release; roll back with: vercel rollback --scope $team"
+echo "deploy/vercel: $origin serves $url" >&2
+echo "$image"
