@@ -97,6 +97,27 @@ export ATLAS_MIGRATION_DATABASE_URL
 echo "deploy/vercel: image $image" >&2
 echo "deploy/vercel: release $release_version ($release_build), operations image $ATLAS_OPS_IMAGE" >&2
 
+# --- 0. Can Vercel pull the image? ---------------------------------------------------------
+# Vercel's build pulls the image anonymously (FROM <image>@sha256:...). A private package would
+# fail there, after the migration has run; so ask the registry first, as an anonymous client.
+# Done for ghcr.io; other registries are not checked here.
+anonymous_pull() {
+  repo=${image%@sha256:*}
+  repo=${repo#ghcr.io/}
+  token=$(curl -fsS --max-time 30 "https://ghcr.io/token?scope=repository:$repo:pull" |
+    sed -n 's/.*"token":"\([^"]*\)".*/\1/p') || return 1
+  [ -n "$token" ] || return 1
+  curl -fsS --max-time 30 -o /dev/null -H "Authorization: Bearer $token" \
+    -H 'Accept: application/vnd.oci.image.index.v1+json, application/vnd.oci.image.manifest.v1+json, application/vnd.docker.distribution.manifest.v2+json, application/vnd.docker.distribution.manifest.list.v2+json' \
+    "https://ghcr.io/v2/$repo/manifests/sha256:$sha"
+}
+case $image in
+  ghcr.io/*)
+    anonymous_pull || fail "$image cannot be pulled anonymously, so Vercel cannot build FROM it. Make the package public (GitHub: Packages > ${image%@*} > Package settings > Change visibility > Public), then run this again. Nothing was changed."
+    echo "deploy/vercel: $image pulls anonymously" >&2
+    ;;
+esac
+
 # --- 1. Database jobs ----------------------------------------------------------------------
 # Secrets reach the containers by name (-e NAME), never on the command line.
 ops() {
