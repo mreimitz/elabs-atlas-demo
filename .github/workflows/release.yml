@@ -1,0 +1,64 @@
+# The five steps of contract C5 in GitHub Actions, for this edition's target `vercel`.
+#
+# Triggers: a push to main and a manual dispatch ONLY. Never pull_request or
+# pull_request_target: this repository is public, and this job holds the production secrets
+# (they live in the GitHub environment `production`, which only this workflow and daily-jobs
+# use). Pull requests run check.yml instead, which has no secrets.
+#
+# Each `run:` step is one of the plain commands an operator runs by hand on any machine with
+# Docker: ./build.sh, ./smoke.sh (with a throwaway env file), ./push.sh, ./deploy/deploy.sh
+# vercel. Each reads what the step before it recorded in .atlas-release/.
+#
+# Environment `production`:
+#   secrets   VERCEL_TOKEN, ATLAS_DB_ADMIN_URL, ATLAS_DB_MIGRATOR_PASSWORD,
+#             ATLAS_DB_RUNTIME_PASSWORD, ATLAS_DB_BACKUP_PASSWORD, ATLAS_SCHEDULER_TOKEN
+# Repository variable ATLAS_PUBLIC_ORIGIN (daily-jobs.yml). The operations image comes from
+# release-manifest.json. The edition image goes to ghcr.io with this run's GITHUB_TOKEN.
+name: Edition release
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  packages: write
+concurrency:
+  group: edition-release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    environment: production
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Steps 1 and 2, check and build
+        run: ./build.sh
+      - name: Compare the builder and runtime with the release manifest
+        run: |
+          builder=$(sed -n 's/^[[:space:]]*"builder":[[:space:]]*"\([^"]*\)".*/\1/p' atlas.edition.json)
+          docker run --rm --network none -v "$PWD:/edition:ro" "$builder" atlas pack check --edition /edition --manifest /edition/release-manifest.json
+      - name: Step 3, start and answer ready (throwaway stack)
+        run: |
+          scripts/smoke-env.sh "$RUNNER_TEMP/smoke.env"
+          ATLAS_ENV_FILE="$RUNNER_TEMP/smoke.env" ./smoke.sh --wait-timeout 600
+      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Step 4, push the C6 tag
+        run: ./push.sh
+      - name: Install the Vercel CLI
+        run: npm install --global vercel@69.0.0
+      - name: Step 5, roll out by digest
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          ATLAS_DB_ADMIN_URL: ${{ secrets.ATLAS_DB_ADMIN_URL }}
+          ATLAS_DB_MIGRATOR_PASSWORD: ${{ secrets.ATLAS_DB_MIGRATOR_PASSWORD }}
+          ATLAS_DB_RUNTIME_PASSWORD: ${{ secrets.ATLAS_DB_RUNTIME_PASSWORD }}
+          ATLAS_DB_BACKUP_PASSWORD: ${{ secrets.ATLAS_DB_BACKUP_PASSWORD }}
+        run: |
+          ATLAS_OPS_IMAGE="ghcr.io/mreimitz/atlas-ops@$(sed -n 's/^[[:space:]]*"atlas-ops":[[:space:]]*"\(sha256:[0-9a-f]*\)".*/\1/p' release-manifest.json)"
+          export ATLAS_OPS_IMAGE
+          ./deploy/deploy.sh vercel

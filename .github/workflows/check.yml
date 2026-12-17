@@ -1,0 +1,19 @@
+# Pull requests: check the declaration and the pack, and build the image. No secrets, no push,
+# no deploy: safe for pull requests from forks of this public repository.
+name: Edition check
+on:
+  pull_request: {}
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Steps 1 and 2, check and build
+        run: ./build.sh
+      - name: Compare the builder and runtime with the release manifest
+        run: |
+          builder=$(sed -n 's/^[[:space:]]*"builder":[[:space:]]*"\([^"]*\)".*/\1/p' atlas.edition.json)
+          docker run --rm --network none -v "$PWD:/edition:ro" "$builder" atlas pack check --edition /edition --manifest /edition/release-manifest.json

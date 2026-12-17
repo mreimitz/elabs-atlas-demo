@@ -1,0 +1,49 @@
+# Atlas's daily jobs (retention and the like) for a deployment that scales to zero.
+#
+# On Vercel the container sleeps after a few idle minutes, so Atlas's own in-process daily
+# timer cannot be relied on. The deployment therefore runs with ATLAS_SCHEDULER=external, and
+# this workflow is the platform schedule: once a day, after 00:05 UTC, it sends
+#   POST /internal/jobs/run-due   with   Authorization: Bearer <ATLAS_SCHEDULER_TOKEN>
+# (Vercel Cron sends GET only, which the route refuses with 405.)
+#
+# The token lives twice, with the same value: as the Vercel env var ATLAS_SCHEDULER_TOKEN
+# (Production only) and as the secret ATLAS_SCHEDULER_TOKEN of this repository's GitHub
+# environment `production`. The public origin is the repository variable ATLAS_PUBLIC_ORIGIN.
+#
+# Note: GitHub pauses scheduled workflows in a public repository after 60 days without
+# commits; re-enable it in the Actions tab (or push something) if that happens.
+name: Daily jobs
+on:
+  schedule:
+    - cron: "23 0 * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: daily-jobs
+  cancel-in-progress: false
+jobs:
+  run-due:
+    runs-on: ubuntu-24.04
+    environment: production
+    timeout-minutes: 15
+    steps:
+      - name: POST /internal/jobs/run-due
+        env:
+          ORIGIN: ${{ vars.ATLAS_PUBLIC_ORIGIN }}
+          TOKEN: ${{ secrets.ATLAS_SCHEDULER_TOKEN }}
+        run: |
+          set -eu
+          test -n "$ORIGIN" || { echo "repository variable ATLAS_PUBLIC_ORIGIN is not set" >&2; exit 1; }
+          test -n "$TOKEN" || { echo "secret ATLAS_SCHEDULER_TOKEN is not set" >&2; exit 1; }
+          # The first request may land on a cold container; wake it with readiness first.
+          for i in 1 2 3 4 5 6; do
+            if curl -fsS --max-time 120 -o /dev/null -w 'ready %{http_code} in %{time_total}s\n' "$ORIGIN/health/ready"; then break; fi
+            sleep 20
+          done
+          # The token goes in a header file read by curl, never on the command line.
+          umask 077
+          printf 'Authorization: Bearer %s\n' "$TOKEN" > "$RUNNER_TEMP/auth"
+          curl -fsS --max-time 600 -X POST -H @"$RUNNER_TEMP/auth" "$ORIGIN/internal/jobs/run-due"
+          echo
+          rm -f "$RUNNER_TEMP/auth"
