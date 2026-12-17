@@ -59,6 +59,20 @@ Findings:
 - The candidate built as a container ("Ready in 17s"): `elabs-atlas-demo-c05fh1x4j`.
 - The script's readiness check still failed 10 times. The candidate was healthy: asked by hand right after, `/health/ready` answered 200 in 0.20 s and 0.24 s, and `/api/version` answered exactly rc.5 and edition `atlas-demo` 0.1.0. **Script bug:** the `vc` helper appended `--token … --scope …` after its arguments, and in `vercel curl … -- <curl options>` everything after `--` goes to curl. So the CLI had no token, started an interactive device login and failed every time (reproduced by hand). Fixed: global options now come first, and the error output of `vercel curl` is no longer discarded. `vercel deploy` and `vercel promote` were not affected: nothing in their calls follows `--`.
 
+### Run 3: 2026-12-17, run 50089538431 (merge of PR #3, d158d8c)
+
+| Step | Result |
+| --- | --- |
+| Build (now with `vercel-etag-shim.cjs`), manifest comparison, smoke, push | passed; image `…@sha256:1aa1ded195a2c32caf5b0033e134955cd3a69dc64ee64c411b226a5d89f55df5` |
+| Database (roles, migration, grants) | passed, nothing to change (`changed: false`, `applied: 0`) |
+| Vercel container build | passed: `FROM` pulled from ghcr.io by digest (buildah cache hit) |
+| Candidate readiness and `/api/version` (through `vercel curl`) | **passed**: the `--token`/`--scope` order fix is confirmed |
+| Promote | **failed**: `vercel promote https://elabs-atlas-demo-1j888prgr-elabs-ai.vercel.app` (run inside the folder with `.vercel/project.json`) → "Deployment doesn't belong to current team elabs-ai" |
+
+- The deployment really is in team `elabs-ai` (read-only API: `team.id` `team_CREpBGwTjqJ21Rj1cpNRTPCv`). The CLI compares it with its own "current team", which did not match in that setup. Not pinned down further.
+- The planning session then promoted the same candidate by hand: `vercel --token … --scope elabs-ai promote dpl_9Dcgg3HKxrZMPFVcQ1AFGdDHCemc --yes`, run from a folder without `.vercel/project.json`. That succeeded, and atlas.elabs-ai.com now serves it, **so the ETag shim is live**.
+- Fix in `deploy.sh`: resolve the candidate's deployment ID with `vercel inspect <url>`, then `vercel promote <dpl_id> --yes` from a folder without the project link. This is the path proven by hand. The ID lookup is verified read-only against this candidate. The promote itself is verified only by the hand promotion, not yet by the workflow.
+
 ### Strong ETags behind Vercel (`vercel-etag-shim.cjs`)
 
 Found by the planning session with a probe deployment on the `elabs-ai` team: Vercel compresses responses of about 1 KB or more (brotli) and then rewrites a strong ETag `"x"` into a weak `W/"x"`. `Cache-Control: no-transform` does not prevent this. The rc.5 client accepts only strong ETags (`/^"[A-Za-z0-9_-]+"$/`), so `GET /api/v1/public` (2 to 3 KB) failed with "The Atlas service returned an unexpected response". The catalog works only because its response is small. A response that already names a `Content-Encoding` (`identity` or `gzip`) keeps its strong ETag through Vercel.
