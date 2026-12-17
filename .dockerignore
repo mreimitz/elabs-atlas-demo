@@ -4,6 +4,7 @@
 **
 !Dockerfile
 !atlas.edition.json
+!vercel-etag-shim.cjs
 !pack/
 !pack/**
 pack/*/split

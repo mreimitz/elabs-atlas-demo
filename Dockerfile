@@ -42,6 +42,11 @@ WORKDIR /app
 ENV NODE_ENV=production ATLAS_HOST=0.0.0.0 PORT=8080 ATLAS_DIST_DIR=/app/dist
 # Root-owned so the unprivileged runtime user cannot modify it (the builder ran as node).
 COPY --from=build --chown=0:0 /out/runtime/ ./
+# Edition addition (not in Atlas's template): keeps strong ETags intact behind Vercel's
+# compression; see vercel-etag-shim.cjs and docs/dg-404-vercel-results.md. Remove once Atlas
+# accepts weak ETags.
+COPY --chown=0:0 vercel-etag-shim.cjs /app/vercel-etag-shim.cjs
+ENV NODE_OPTIONS=--require=/app/vercel-etag-shim.cjs
 ARG LABEL_VERSION
 ARG LABEL_REVISION
 ARG LABEL_CREATED
