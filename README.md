@@ -128,6 +128,10 @@ Vercel stops an idle container after about 5 minutes, so Atlas's in-process dail
 
 GitHub pauses scheduled workflows in public repositories after 60 days without commits.
 
+## Known issues
+
+- **Strong ETags behind Vercel.** Vercel compresses larger responses and weakens their ETags, which Atlas 0.1.0-rc.5's browser client refuses ("The Atlas service returned an unexpected response"). `vercel-etag-shim.cjs`, loaded by the edition image, sends responses that carry an ETag uncompressed, so their ETag stays strong. It is the only change to Atlas's template `Dockerfile`. Remove it once Atlas accepts weak ETags. Details: `docs/dg-404-vercel-results.md`.
+
 ## Upgrading Atlas
 
 Change `atlas.version`, `atlas.builder` and `atlas.runtime`, and replace `release-manifest.json` with the new release's. Read that release's note (contract changes, migrations), then push. The workflow migrates before the new image takes traffic. The candidate check refuses an image that answers another release.

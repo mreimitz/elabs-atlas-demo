@@ -59,6 +59,21 @@ Findings:
 - The candidate built as a container ("Ready in 17s"): `elabs-atlas-demo-c05fh1x4j`.
 - The script's readiness check still failed 10 times. The candidate was healthy: asked by hand right after, `/health/ready` answered 200 in 0.20 s and 0.24 s, and `/api/version` answered exactly rc.5 and edition `atlas-demo` 0.1.0. **Script bug:** the `vc` helper appended `--token … --scope …` after its arguments, and in `vercel curl … -- <curl options>` everything after `--` goes to curl. So the CLI had no token, started an interactive device login and failed every time (reproduced by hand). Fixed: global options now come first, and the error output of `vercel curl` is no longer discarded. `vercel deploy` and `vercel promote` were not affected: nothing in their calls follows `--`.
 
+### Strong ETags behind Vercel (`vercel-etag-shim.cjs`)
+
+Found by the planning session with a probe deployment on the `elabs-ai` team: Vercel compresses responses of about 1 KB or more (brotli) and then rewrites a strong ETag `"x"` into a weak `W/"x"`. `Cache-Control: no-transform` does not prevent this. The rc.5 client accepts only strong ETags (`/^"[A-Za-z0-9_-]+"$/`), so `GET /api/v1/public` (2 to 3 KB) failed with "The Atlas service returned an unexpected response". The catalog works only because its response is small. A response that already names a `Content-Encoding` (`identity` or `gzip`) keeps its strong ETag through Vercel.
+
+Workaround in this edition, with the Atlas image unchanged: `vercel-etag-shim.cjs`, loaded through `NODE_OPTIONS=--require` in the edition image, marks every response that has an ETag and no encoding as `Content-Encoding: identity`. Such responses then go out uncompressed. Responses without an ETag are untouched.
+
+**Remove the shim once Atlas accepts weak ETags** (planned as an Atlas core change): delete `vercel-etag-shim.cjs`, its two lines in `Dockerfile` and its line in `.dockerignore`.
+
+Verified locally (2026-12-17):
+- the shim in plain Node: an ETag set with `setHeader` or passed to `writeHead` gets `identity`, an existing `gzip` is kept, a 304 with an ETag gets `identity`, and a response without an ETag gets nothing;
+- `./build.sh` accepts the changed Dockerfile (pack check and in-build check pass), and `./smoke.sh` answers ready;
+- the image's HEALTHCHECK passes with the shim loaded (`healthy`, exit 0).
+
+Not verified locally: `/api/v1/public` itself, which needs a signed-in session (401 without one, no ETag). Not yet observed on Vercel.
+
 ## Q1. Cold start
 
 First observations (candidate `elabs-atlas-demo-lzhtf1tdi`, 2026-12-17, through `vercel curl`, which adds its own overhead): the first request after deploy, `/health/live`, answered 200 in 1.47 s; the server logged `server-started` about 0.7 s after `managed-services-composed`. Not yet measured: first request after a 5-minute scale-down, repeated over a day.
