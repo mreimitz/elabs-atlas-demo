@@ -123,6 +123,35 @@ esac
 ops() {
   docker run --rm --read-only --cap-drop ALL --security-opt no-new-privileges:true "$@"
 }
+# Neon accepts only plaintext passwords in SQL ("Neon only supports being given plaintext
+# passwords"), but db-roles-managed.mjs sends a SCRAM verifier when it creates a role or resets
+# its password. So the three login roles get their passwords here first, in plaintext over
+# verified TLS (Neon stores them hashed): created if missing, else set again. The roles phase
+# then logs in with each password, finds it right, and sets none itself. It still checks and
+# corrects every attribute, the migrator membership and the database.
+ops -e ATLAS_DB_ADMIN_URL -e ATLAS_DB_MIGRATOR_PASSWORD -e ATLAS_DB_RUNTIME_PASSWORD \
+  -e ATLAS_DB_BACKUP_PASSWORD "$ATLAS_OPS_IMAGE" node --input-type=module -e '
+    import pg from "pg";
+    const client = new pg.Client({ connectionString: process.env.ATLAS_DB_ADMIN_URL, ssl: { rejectUnauthorized: true } });
+    const roles = { atlas_migrator: "ATLAS_DB_MIGRATOR_PASSWORD", atlas_runtime: "ATLAS_DB_RUNTIME_PASSWORD", atlas_backup: "ATLAS_DB_BACKUP_PASSWORD" };
+    const done = {};
+    try {
+      await client.connect();
+      for (const [role, key] of Object.entries(roles)) {
+        const password = client.escapeLiteral(process.env[key]);
+        const exists = (await client.query("SELECT 1 FROM pg_roles WHERE rolname = $1", [role])).rowCount > 0;
+        await client.query(exists
+          ? `ALTER ROLE ${role} WITH PASSWORD ${password}`
+          : `CREATE ROLE ${role} LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS PASSWORD ${password}`);
+        done[role] = exists ? "password-set" : "created";
+      }
+      console.log(JSON.stringify({ neonRoles: "ok", ...done }));
+    } catch (error) {
+      console.log(JSON.stringify({ neonRoles: "failed", sqlstate: error?.code ?? null, message: String(error?.message ?? "").slice(0, 200) }));
+      process.exitCode = 1;
+    } finally {
+      await client.end().catch(() => {});
+    }' || fail 'setting the login roles'"'"' passwords failed; production unchanged'
 ops -e ATLAS_DB_ADMIN_URL -e ATLAS_DB_MIGRATOR_PASSWORD -e ATLAS_DB_RUNTIME_PASSWORD \
   -e ATLAS_DB_BACKUP_PASSWORD "$ATLAS_OPS_IMAGE" node scripts/db-roles-managed.mjs --phase=roles ||
   fail 'database roles failed; production unchanged'
