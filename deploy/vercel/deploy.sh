@@ -227,13 +227,14 @@ api() {
 response() { head -c 600 "$unlinked/response" 2>/dev/null; echo; }
 field() { sed -n "s/.*\"$1\":\"\([^\"]*\)\".*/\1/p" "$unlinked/response" | head -n 1; }
 
-# Diagnostic: which team the token reaches.
+# Diagnostic only: which team the token reaches. A team-scoped token may deploy and promote
+# but not read the team record (403 team_unauthorized, release run 5), so this never stops.
 status=$(api GET "/v2/teams/$org_id") || status=000
 case $status in
   2??) echo "deploy/vercel: VERCEL_TOKEN reaches team $(field slug) ($(field id))" >&2 ;;
   *)
+    echo "deploy/vercel: warning: team lookup HTTP $status (team-scoped token?)" >&2
     response >&2
-    fail "VERCEL_TOKEN cannot read team $org_id (HTTP $status): it is not a token of that team; production unchanged"
     ;;
 esac
 
