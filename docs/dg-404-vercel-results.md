@@ -73,6 +73,13 @@ Findings:
 - The planning session then promoted the same candidate by hand: `vercel --token … --scope elabs-ai promote dpl_9Dcgg3HKxrZMPFVcQ1AFGdDHCemc --yes`, run from a folder without `.vercel/project.json`. That succeeded, and atlas.elabs-ai.com now serves it, **so the ETag shim is live**.
 - Fix in `deploy.sh`: resolve the candidate's deployment ID with `vercel inspect <url>`, then `vercel promote <dpl_id> --yes` from a folder without the project link. This is the path proven by hand. The ID lookup is verified read-only against this candidate. The promote itself is verified only by the hand promotion, not yet by the workflow.
 
+### Run 4: 2026-12-17, run 50092060465 (merge of PR #4, 21c6e24)
+
+- Everything up to the switch passed again: build, database, container build, candidate readiness and version.
+- Promote **failed** again: `vercel promote dpl_J9mRnmfqs3aK3rg1KHXvDoZ24F4K --yes`, by ID and from a folder without `.vercel/project.json`, answered "Deployment doesn't belong to current team elabs-ai". The same command works by hand with a different token, so the CLI's team lookup for the CI token is the problem, not the URL form or the project link. Production stayed on `dpl_9Dcgg3HK…`.
+- Fix: `deploy.sh` now promotes through the REST API (`POST /v10/projects/<project>/promote/<deployment>?teamId=<team>`), with the token in a mode-600 header file. Before that, it prints the team the token reaches (`GET /v2/teams/<team>`, slug and ID; a failure says the token is not on that team). After it, it waits until `GET /v4/aliases/<domain>` names the new deployment (30 tries, 5 s apart). `targets.production` on the project was not usable for this: it named a cancelled deployment, apparently the ignored Git build of `main`.
+- Verified read-only with the session's token: team lookup 200 (`elabs-ai`); a wrong team 403; the alias lookup names the current production deployment. The POST was not run outside the workflow.
+
 ### Strong ETags behind Vercel (`vercel-etag-shim.cjs`)
 
 Found by the planning session with a probe deployment on the `elabs-ai` team: Vercel compresses responses of about 1 KB or more (brotli) and then rewrites a strong ETag `"x"` into a weak `W/"x"`. `Cache-Control: no-transform` does not prevent this. The rc.5 client accepts only strong ETags (`/^"[A-Za-z0-9_-]+"$/`), so `GET /api/v1/public` (2 to 3 KB) failed with "The Atlas service returned an unexpected response". The catalog works only because its response is small. A response that already names a `Content-Encoding` (`identity` or `gzip`) keeps its strong ETag through Vercel.

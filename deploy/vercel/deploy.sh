@@ -207,15 +207,62 @@ version=$(cd "$work" && vc curl /api/version --deployment "$url" -- -fsS --max-t
 check_version "$version" || fail 'candidate runs another release; production unchanged'
 
 # --- 3. The switch -------------------------------------------------------------------------
-# By deployment ID, from a folder without the project link. Promoting by URL from "$work"
-# failed with "Deployment doesn't belong to current team" (release run 3, 2026-12-17), while
-# `vercel promote <dpl_id>` without .vercel/project.json succeeded by hand.
+# Through Vercel's REST API, not `vercel promote`: the CLI (69.0.0) refused the CI token's
+# promotion by URL and by ID alike with "Deployment doesn't belong to current team"
+# (release runs 3 and 4, 2026-12-17), while the same deployment was in the right team.
 deployment_id=$( (cd "$unlinked" && vc inspect "$url") 2>&1 |
   sed -n 's/^[[:space:]]*id[[:space:]][[:space:]]*\(dpl_[A-Za-z0-9]*\).*$/\1/p' | head -n 1)
 [ -n "$deployment_id" ] || fail "could not read the deployment ID of $url; production unchanged"
+
+# The token goes in a header file (mode 600, removed on exit), never on a command line or in
+# the log. Every response body printed below is Vercel's, which holds no secret.
+umask 077
+auth="$unlinked/auth-header"
+printf 'Authorization: Bearer %s\n' "$VERCEL_TOKEN" >"$auth"
+api() {
+  # $1 method, $2 path with query; the body goes to $unlinked/response, the status is printed.
+  curl -sS --max-time 60 -X "$1" -H @"$auth" -o "$unlinked/response" -w '%{http_code}' \
+    "https://api.vercel.com$2"
+}
+response() { head -c 600 "$unlinked/response" 2>/dev/null; echo; }
+field() { sed -n "s/.*\"$1\":\"\([^\"]*\)\".*/\1/p" "$unlinked/response" | head -n 1; }
+
+# Diagnostic: which team the token reaches.
+status=$(api GET "/v2/teams/$org_id") || status=000
+case $status in
+  2??) echo "deploy/vercel: VERCEL_TOKEN reaches team $(field slug) ($(field id))" >&2 ;;
+  *)
+    response >&2
+    fail "VERCEL_TOKEN cannot read team $org_id (HTTP $status): it is not a token of that team; production unchanged"
+    ;;
+esac
+
 echo "deploy/vercel: promoting $deployment_id" >&2
-(cd "$unlinked" && vc promote "$deployment_id" --yes) ||
-  fail "vercel promote $deployment_id failed; production unchanged"
+status=$(api POST "/v10/projects/$project_id/promote/$deployment_id?teamId=$org_id") || status=000
+case $status in
+  2??) ;;
+  *)
+    response >&2
+    fail "promoting $deployment_id failed (HTTP $status); production unchanged"
+    ;;
+esac
+
+# The promotion completes asynchronously: wait until the domain points at the deployment.
+domain=${origin#https://}
+domain=${domain%%/*}
+switched=
+for attempt in $(seq 1 30); do
+  status=$(api GET "/v4/aliases/$domain?teamId=$org_id") || status=000
+  if [ "$status" = 200 ] && grep -q "\"deploymentId\":\"$deployment_id\"" "$unlinked/response"; then
+    switched=yes
+    break
+  fi
+  sleep 5
+done
+[ -n "$switched" ] ||
+  fail "promoted $deployment_id, but $domain did not point at it within 150 s (last HTTP $status); check the project's deployments"
+echo "deploy/vercel: $domain points at $deployment_id" >&2
+rm -f "$auth"
 curl -fsS --max-time 60 -o /dev/null "$origin/health/ready" ||
   fail "promoted, but $origin/health/ready failed; roll back with: vercel rollback --scope $team"
 version=$(curl -fsS --max-time 60 "$origin/api/version") ||
