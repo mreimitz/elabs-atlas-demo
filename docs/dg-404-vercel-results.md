@@ -53,6 +53,12 @@ Findings:
 - **Two instances started within the same second**, each printing its own setup token. A setup token works only on the instance that printed it, so the setup wizard may need several tries, or a single instance while setting up.
 - `vercel curl` added a "Protection Bypass for Automation" secret to the project the first time it ran; it stays until revoked.
 
+### Run 2, attempt 2: 2026-12-17 (project framework set to `container` through the API, job re-run)
+
+- Database steps passed again with nothing to do: login roles `password-set`, roles phase `changed: false`, migration `applied: 0` (schema 137), grants passed.
+- The candidate built as a container ("Ready in 17s"): `elabs-atlas-demo-c05fh1x4j`.
+- The script's readiness check still failed 10 times. The candidate was healthy: asked by hand right after, `/health/ready` answered 200 in 0.20 s and 0.24 s, and `/api/version` answered exactly rc.5 and edition `atlas-demo` 0.1.0. **Script bug:** the `vc` helper appended `--token … --scope …` after its arguments, and in `vercel curl … -- <curl options>` everything after `--` goes to curl. So the CLI had no token, started an interactive device login and failed every time (reproduced by hand). Fixed: global options now come first, and the error output of `vercel curl` is no longer discarded. `vercel deploy` and `vercel promote` were not affected: nothing in their calls follows `--`.
+
 ## Q1. Cold start
 
 First observations (candidate `elabs-atlas-demo-lzhtf1tdi`, 2026-12-17, through `vercel curl`, which adds its own overhead): the first request after deploy, `/health/live`, answered 200 in 1.47 s; the server logged `server-started` about 0.7 s after `managed-services-composed`. Not yet measured: first request after a 5-minute scale-down, repeated over a day.
