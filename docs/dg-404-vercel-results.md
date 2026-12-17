@@ -80,6 +80,12 @@ Findings:
 - Fix: `deploy.sh` now promotes through the REST API (`POST /v10/projects/<project>/promote/<deployment>?teamId=<team>`), with the token in a mode-600 header file. Before that, it prints the team the token reaches (`GET /v2/teams/<team>`, slug and ID; a failure says the token is not on that team). After it, it waits until `GET /v4/aliases/<domain>` names the new deployment (30 tries, 5 s apart). `targets.production` on the project was not usable for this: it named a cancelled deployment, apparently the ignored Git build of `main`.
 - Verified read-only with the session's token: team lookup 200 (`elabs-ai`); a wrong team 403; the alias lookup names the current production deployment. The POST was not run outside the workflow.
 
+### Run 5: 2026-12-17, run 50094837028 (merge of PR #5, 85b1dd6)
+
+- It stopped at the new team diagnostic, before the promotion: `GET /v2/teams/team_CREpBGwTjqJ21Rj1cpNRTPCv` → **403 `{"error":{"code":"team_unauthorized"}}`**. Production unchanged.
+- **Finding:** `VERCEL_TOKEN` ("elabs-atlas-demo release") is a team-scoped token for `team_CREpBGwTjqJ21Rj1cpNRTPCv` with no user scope. It can deploy, but it gets 403 `team_unauthorized` on `GET /v2/teams/:id`. The CLI's `vercel promote` probably failed for the same reason: it resolves the team before promoting ("Deployment doesn't belong to current team", runs 3 and 4).
+- Fix: the team lookup is now only a diagnostic. On non-2xx it prints `deploy/vercel: warning: team lookup HTTP <status> (team-scoped token?)` and Vercel's body, then continues. The promotion POST and the alias wait are unchanged. Run 4's note above says the lookup's failure stops the script; that is no longer so.
+
 ### Strong ETags behind Vercel (`vercel-etag-shim.cjs`)
 
 Found by the planning session with a probe deployment on the `elabs-ai` team: Vercel compresses responses of about 1 KB or more (brotli) and then rewrites a strong ETag `"x"` into a weak `W/"x"`. `Cache-Control: no-transform` does not prevent this. The rc.5 client accepts only strong ETags (`/^"[A-Za-z0-9_-]+"$/`), so `GET /api/v1/public` (2 to 3 KB) failed with "The Atlas service returned an unexpected response". The catalog works only because its response is small. A response that already names a `Content-Encoding` (`identity` or `gzip`) keeps its strong ETag through Vercel.
