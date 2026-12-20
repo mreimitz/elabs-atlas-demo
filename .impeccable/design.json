@@ -548,7 +548,7 @@
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Two-line ownership-led opening statement."
+        "purpose": "Bold three-line ownership-led opening statement."
       },
       "display-mobile": {
         "displayName": "Display Mobile",
@@ -581,9 +581,9 @@
     },
     "shadows": [
       {
-        "name": "hero-artwork",
-        "value": "0 18px 40px color-mix(in srgb, var(--primary-foreground) 10%, transparent)",
-        "purpose": "Elevate the animated Atlas lime drafting sheet."
+        "name": "hero-asset-plane",
+        "value": "5–12px local offset ink shapes at 5.5–9% opacity",
+        "purpose": "Depth beneath individual drawing planes on the open page ground."
       },
       {
         "name": "expand-image",
@@ -599,18 +599,18 @@
     "motion": [
       {
         "name": "hero-art-depth",
-        "value": "scroll-linked 0–13px over 0–520px",
-        "purpose": "Subtle artwork depth in supporting browsers above 1050px, when reduced motion is not requested."
+        "value": "scroll-linked 0–22px over 0–560px",
+        "purpose": "Subtle landscape depth in supporting browsers above 1180px, when reduced motion is not requested."
       },
       {
         "name": "living-asset-flow",
-        "value": "5.8s linear cycle with staggered starts",
-        "purpose": "Animate incoming contribution routes and outgoing approved reference routes. Pause/play control; hidden particles under reduced motion."
+        "value": "8s cyclic phase emphasis; 1.65s route travel with staggered starts",
+        "purpose": "Animate traced signals along contribution and reference routes. Pause/play controls the sequence; reduced motion preserves the static drawing."
       },
       {
         "name": "living-selection-pulse",
-        "value": "5.8s ease-in-out cycle",
-        "purpose": "Briefly emphasize the selected chart between contribution and reference motion. Pause/play control; static selection under reduced motion."
+        "value": "8s ease-in-out sequence with staggered row and reference emphasis",
+        "purpose": "Emphasize the chart, heat-grid rows and selection as contribution signals arrive. Then animate payload layers and outgoing reference planes. Pause/play control; static full composition under reduced motion."
       },
       {
         "name": "hero-primary-arrow",
@@ -646,6 +646,16 @@
         "name": "mission-final-row",
         "value": "600ms ease-out",
         "purpose": "Reveal final six qualification runs."
+      },
+      {
+        "name": "workflow-film",
+        "value": "32s shared playback clock; chapter starts at 0, 6, 12, 20 and 27s",
+        "purpose": "Draw and connect real checkout asset captures, publish and share, reuse in a document and story, and emphasize the published live reference update. Seek and chapter jumps resolve deterministic artwork. Pause while the stage is offscreen or the browser tab is hidden, and begin static under reduced motion."
+      },
+      {
+        "name": "checkout-live-update",
+        "value": "950ms ease-out",
+        "purpose": "Emphasize the newly resolved diagram in the source, document and story; the state remains explicit and reduced motion disables the emphasis."
       }
     ],
     "breakpoints": [
@@ -659,7 +669,8 @@
       },
       {
         "name": "hero-stack",
-        "value": "1050px"
+        "value": "1180px",
+        "purpose": "Stack the headline and full-width drawing landscape."
       },
       {
         "name": "tablet",
@@ -667,7 +678,8 @@
       },
       {
         "name": "mobile",
-        "value": "620px"
+        "value": "620px",
+        "purpose": "Switch the opening artwork to compact alternate geometry and stack actions."
       },
       {
         "name": "closing-architecture-detail",
@@ -682,13 +694,14 @@
         "value": "520px"
       },
       {
-        "name": "hero-small",
-        "value": "340px"
-      },
-      {
         "name": "mission-workbench-stack",
         "value": "850px",
         "purpose": "Stack guidance and the selected artifact."
+      },
+      {
+        "name": "checkout-artifacts-stack",
+        "value": "760px",
+        "purpose": "Stack the checkout guide and artifact panels; the three-way comparison stacks below 620px."
       }
     ]
   },
@@ -780,18 +793,27 @@
       "description": "Final node of the explanatory setup diagram, using the lime outcome plate and dark ink.",
       "html": "<div class=\"ds-start-node\"><svg width=\"29\" height=\"29\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"18\" cy=\"8\" r=\"2\"/><circle cx=\"6\" cy=\"19\" r=\"2\"/><path d=\"M6 7v10M18 10a6 6 0 0 1-6 6H6\"/></svg><div><strong>Your Atlas asset</strong><small>Editable in Personal</small></div><svg class=\"ds-start-check\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"m5 12 4 4L19 6\"/></svg></div>",
       "css": ".ds-start-node{display:flex;align-items:center;gap:13px;border:1px solid var(--border-strong,oklch(0.65 0.008 257));padding:14px 16px;border-radius:4px;background:var(--primary,oklch(0.875 0.148 116.5));color:var(--primary-foreground,oklch(0.24 0.015 285));font:17px system-ui,-apple-system,\"Segoe UI\",Roboto,Arial,sans-serif;}.ds-start-node svg{flex:none;}.ds-start-node strong,.ds-start-node small{display:block;}.ds-start-node strong{font-weight:690;}.ds-start-node small{font-size:13px;line-height:1.35;}.ds-start-check{margin-left:auto;}"
+    },
+    {
+      "name": "Live and saved reference switch",
+      "kind": "nav",
+      "refersTo": "reuse-tab-selected",
+      "description": "Switch the checkout document and story between the latest readable diagram and their saved revision. The source revision stays visible in either mode.",
+      "html": "<div class=\"ds-live-reference\" role=\"group\" aria-label=\"Document and story reference view\"><button aria-pressed=\"true\"><span aria-hidden=\"true\"></span>Live view</button><button aria-pressed=\"false\">Saved view</button></div>",
+      "css": ".ds-live-reference{display:flex;gap:4px;padding:3px;background:var(--card);border:1px solid var(--border);border-radius:5px}.ds-live-reference button{display:flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid transparent;border-radius:3px;background:transparent;color:var(--foreground);font-size:13px;font-weight:650}.ds-live-reference button[aria-pressed=true]{background:var(--primary);color:var(--primary-foreground)}.ds-live-reference button span{width:7px;height:7px;border-radius:50%;background:currentColor}"
     }
   ],
   "narrative": {
     "northStar": "The Connected Exhibit",
-    "overview": "The public website presents Atlas with a bold editorial voice and precise, working product exhibits. Large, tightly set headings and generous light page surfaces establish a clear reading rhythm. Charcoal sections frame genuine Atlas artifacts like a gallery, with the organization’s lime and powder-blue identity carried through action, selection, ruled drafting sheets, plotted illustrations and reference connections. The visual vocabulary is drawn from the actual Atlas application’s public sign-in blueprint and preserves its technical character.\n\nThe exhibit translates the recognizable Atlas workspace into a public presentation. Editorial compositions are spacious and expressive, with functional Elabs controls. The homepage opens with an ownership statement and a large animated blueprint inspired by the Atlas sign-in artwork. The drawing illustrates people and AI contributing to a reusable asset library. First Light, a guided mission qualification, leads from an illustrated project cover through chart creation, publication, connected report, story and board previews, sharing and a governed source update. A focused selection of three authentic examples follows, then a light indexed asset library. The examples guide groups real Atlas project artifacts and authoring prompts into a searchable library with shareable links, step navigation and contextual setup returns. Guided setup provides workspace choices, ordered instructions, an example first asset and release/trust information. This system describes `website/` and imports semantic roles from the edition’s existing light and dark themes. The edition pack and authenticated workspace retain their own visual authority.",
+    "overview": "The public website presents Atlas with a bold editorial voice and precise, working product exhibits. Large, tightly set headings and generous light page surfaces establish a clear reading rhythm. Charcoal sections frame genuine Atlas artifacts like a gallery, with the organization’s lime and powder-blue identity carried through action, selection, ruled drafting sheets, plotted illustrations and reference connections. The visual vocabulary is drawn from the actual Atlas application’s public sign-in blueprint and preserves its technical character.\n\nThe exhibit translates the recognizable Atlas workspace into a public presentation. Editorial compositions are spacious and expressive, with functional Elabs controls. The homepage opens with a three-line ownership statement and a full-bleed animated drafting landscape inspired by the Atlas sign-in artwork. Its paper-toned planes, charcoal qualification chart and transparent edges live directly on the page ground. Moving routes connect people and AI to the shared asset and its referenced document, story and whiteboard views. A 32-second illustrated workflow film follows the hero, showing people and AI create shared work, publish and share assets, reuse them in a document and a branching story, update live references and retain ownership. The connected checkout workshop then makes the same lifecycle interactive with independent diagram and chart sources. One published diagram change flows through both live references, and a saved-view switch preserves revision 1. The expanded light asset library and secondary First Light camera qualification tour follow. The examples guide shares the same expanded asset galleries and groups 25 project authoring recipes into a searchable library with shareable links, step navigation and contextual setup returns. Guided setup provides workspace choices, ordered instructions, an example first asset and release/trust information. This system describes `website/` and imports semantic roles from the edition’s existing light and dark themes. The edition pack and authenticated workspace retain their own visual authority.",
     "keyCharacteristics": [
       "Light editorial sections and charcoal product galleries.",
       "Tight, heavy Inter Tight display typography paired with the Atlas system sans for everyday reading and controls.",
       "Lime actions, active views and source-reference paths, with muted blue, ruled grids, registration targets and plotted geometry as supporting brand material.",
-      "A living lime blueprint in the opening and the original sign-in blueprint in the closing sheet, with authentic product screenshots and the generated First Light mission cover in the exhibits between them.",
+      "An open drafting landscape with soft grid and lime glow in the opening, and the original sign-in blueprint in the closing sheet, with the illustrated workflow film, native viewer captures, the connected checkout demonstrator and the generated First Light mission cover between them.",
       "Shared Elabs controls, readable captions and visually explicit selection.",
-      "Contextual actions carry visitors from the demonstrated asset to its matching example and guide, with explicit simulated-state and release labels."
+      "Contextual actions carry visitors from the demonstrated asset to its matching example and guide, with explicit simulated-state and release labels.",
+      "The expanded eight-type asset index previews nine diagram examples (15 native viewer captures and ten editable YAML sources), 47 chart examples across eight analytical questions, three document layouts, three interactive stories and three standalone-table concepts with named views, search, sorting and sample CSV downloads. Chart evidence distinguishes 38 native rc.5 ChartSheet renders, one component-only map preview, and eight native current-development renders (flow, network, driver tree, hierarchy, scale, table with small charts, donut and standard key-figure tiles). The latter eight are labeled separately from the deployed release."
     ],
     "rules": [
       {
@@ -811,17 +833,17 @@
       },
       {
         "name": "The Hairline Frame Rule",
-        "body": "Use a one-pixel semantic border and surface tone to establish the edge of an exhibit. Reserve diffuse elevation for the opening artwork and preview expansion control.",
+        "body": "Use a one-pixel semantic border and surface tone to establish the edge of a framed exhibit. Give the opening artwork transparent margins, layered paper planes and fine local depth. Reserve diffuse elevation for the preview expansion control.",
         "section": "elevation"
       },
       {
         "name": "The Evidence and State Rule",
-        "body": "A change in a demonstration must have a visible data or artifact consequence and textual state. Distinguish simulated output from genuine Atlas evidence, and keep revision availability, pin refresh and publication explicit.",
+        "body": "A change in a demonstration must have a visible data or artifact consequence and textual state. Keep live resolution, saved pins and publication explicit; distinguish native release captures, component previews, current-development renders and website simulations.",
         "section": "colors"
       },
       {
         "name": "The Spacious Opening Rule",
-        "body": "Give the two-line ownership headline, concise lead, two actions and living shared-asset blueprint room within the editorial opening. Begin the collaboration exhibit after the complete hero.",
+        "body": "Give the oversized three-line ownership headline, concise lead and two actions a clear reading area, with a full-bleed animated landscape extending to transparent page edges. Keep the chart the focal object and place the caption and pause action directly on the page. Begin the illustrated workflow film after the complete hero. Follow it with the interactive checkout workshop and expanded asset library ahead of First Light.",
         "section": "layout"
       }
     ],

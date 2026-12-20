@@ -1,0 +1,51 @@
+chart: 1
+title: Subscriptions compound over the first year.
+form: area
+data:
+  columns:
+    - key: category
+      label: Category
+      type: text
+    - key: value
+      label: Subscribers
+      type: number
+      unit: k
+  rows:
+    - - Jan
+      - 13
+    - - Feb
+      - 17
+    - - Mar
+      - 21
+    - - Apr
+      - 20
+    - - May
+      - 25
+    - - Jun
+      - 31
+    - - Jul
+      - 38
+    - - Aug
+      - 36
+    - - Sep
+      - 44
+    - - Oct
+      - 51
+    - - Nov
+      - 55
+    - - Dec
+      - 64
+encoding:
+  x: category
+  y: value
+text:
+  headline:
+    text: Subscriptions compound over the first year.
+  subheader:
+    text: Active paid subscriptions at month end, in thousands.
+  source:
+    text: "Source: fictional area example."
+parts:
+  - id: chart
+    kind: chart
+    width: full

@@ -1,0 +1,29 @@
+diagram: "1"
+title: One clearance gate, two shipping channels
+nodeStyle: card
+direction: LR
+legend: none
+zones:
+  - id: parcel
+    title: Parcel shipping
+    owner: customer
+    children:
+      - { id: parcel_in, title: Parcel order, icon: lucide/box }
+      - id: parcel_gate
+        ref: ws/clearance-gate.yaml
+        title: Risk clearance gate
+      - { id: parcel_out, title: Courier dispatch, icon: lucide/truck }
+  - id: freight
+    title: Freight shipping
+    owner: customer
+    children:
+      - { id: freight_in, title: Freight order, icon: lucide/container }
+      - id: freight_gate
+        ref: ws/clearance-gate.yaml
+        title: Risk clearance gate
+      - { id: freight_out, title: Terminal dispatch, icon: lucide/ship }
+flows:
+  - parcel_in -> parcel_gate
+  - parcel_gate -> parcel_out
+  - freight_in -> freight_gate
+  - freight_gate -> freight_out

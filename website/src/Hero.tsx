@@ -11,7 +11,7 @@ export function Hero() {
         <h1 id="hero-title"><span>Your work</span>{" "}<span>with AI</span>{" "}<span>belongs to you.</span></h1>
         <p className="hero-opening-lead">Atlas is an open-source workspace where people and compatible AI assistants create, share and reuse diagrams, charts, documents and stories. Keep your assets when you switch assistants.</p>
         <div className="hero-opening-actions">
-          <Button asChild size="lg" className="hero-opening-primary"><a href="#shared-asset">Explore the public tour <ArrowRight size={20} /></a></Button>
+          <Button asChild size="lg" className="hero-opening-primary"><a href="#how-it-works">Explore the public tour <ArrowRight size={20} /></a></Button>
           <Button variant="outline" size="lg" asChild className="hero-opening-secondary"><a href={`${links.getStarted}#local`}>Try Atlas locally <ArrowUpRight size={18} /></a></Button>
         </div>
         <p className="hero-opening-note">Self-hosted · Explore without an account</p>

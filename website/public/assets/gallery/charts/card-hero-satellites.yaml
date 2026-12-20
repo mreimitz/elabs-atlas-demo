@@ -1,0 +1,85 @@
+chart: 1
+title: What is the headline?
+form: hero-satellites
+period:
+  label: Q3 (Jul–Sep)
+  asOf: 2026-08-31T09:40Z
+  day: 62
+  days: 92
+data:
+  columns:
+    - { key: week, label: Week, type: text }
+    - { key: revenue, label: Revenue, type: number }
+    - { key: orders, label: Orders shipped, type: number }
+    - { key: on_time, label: On-time delivery, type: number }
+    - { key: score, label: Customer score, type: number }
+  rows:
+    - [ W1, 298000, 655, 89.8, 37 ]
+    - [ W2, 302000, 668, 90.5, 39 ]
+    - [ W3, 295000, 672, 88.9, 36 ]
+    - [ W4, 310000, 690, 91.2, 41 ]
+    - [ W5, 305000, 701, 90, 38 ]
+    - [ W6, 315000, 685, 92.1, 43 ]
+    - [ W7, 308000, 710, 89.5, 39 ]
+    - [ W8, 318000, 695, 90.8, 44 ]
+    - [ W9, 322000, 718, 91.6, 40 ]
+    - [ W10, 316000, 702, 90.2, 45 ]
+    - [ W11, 328000, 725, 92.4, 41 ]
+    - [ W12, 321000, 708, 90.9, 46 ]
+    - [ W13, 325870, 712, 91.4, 42 ]
+measures:
+  - id: revenue
+    label: Revenue
+    unit: currency
+    currency: EUR
+    accumulates: true
+    value: 2885870
+    series: revenue
+    labels: week
+    noun: weeks
+    baselines:
+      - { id: target, label: Target, value: 3032609 }
+      - { id: last-year, label: Last year, value: 2650000 }
+      - { id: budget, label: Budget, value: 2965217 }
+    thresholds: { onTrack: 3032609, atRisk: 2880000 }
+  - id: orders
+    label: Orders shipped
+    unit: count
+    accumulates: true
+    value: 6300
+    series: orders
+    labels: week
+    noun: weeks
+    baselines:
+      - { id: target, label: Target, value: 6200 }
+    thresholds: { onTrack: 6200, atRisk: 5890 }
+  - id: on-time
+    label: On-time delivery
+    unit: percent
+    value: 91.4
+    series: on_time
+    labels: week
+    noun: weeks
+    baselines:
+      - { id: target, label: Target, value: 95 }
+    thresholds: { onTrack: 95, atRisk: 90 }
+  - id: score
+    label: Customer score
+    unit: points
+    value: 42
+    series: score
+    labels: week
+    noun: weeks
+    baselines:
+      - { id: target, label: Target, value: 50 }
+    thresholds: { onTrack: 50, atRisk: 45 }
+options:
+  satellites:
+    - orders
+    - on-time
+    - score
+text:
+  source:
+    text: "Source: fictional quarterly delivery data"
+parts:
+  - { id: revenue-card, kind: card, measure: revenue, width: full }

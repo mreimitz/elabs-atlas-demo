@@ -1,0 +1,86 @@
+chart: 1
+title: Clean generation takes a larger share.
+form: stacked-area
+data:
+  columns:
+    - key: category
+      label: Category
+      type: text
+    - key: s0
+      label: Solar
+      type: number
+      unit: GWh
+    - key: s1
+      label: Wind
+      type: number
+      unit: GWh
+    - key: s2
+      label: Gas
+      type: number
+      unit: GWh
+  rows:
+    - - Jan
+      - 4
+      - 18
+      - 49
+    - - Feb
+      - 6
+      - 20
+      - 45
+    - - Mar
+      - 9
+      - 19
+      - 43
+    - - Apr
+      - 14
+      - 21
+      - 38
+    - - May
+      - 19
+      - 23
+      - 35
+    - - Jun
+      - 24
+      - 25
+      - 31
+    - - Jul
+      - 28
+      - 26
+      - 30
+    - - Aug
+      - 32
+      - 27
+      - 27
+    - - Sep
+      - 34
+      - 26
+      - 23
+    - - Oct
+      - 36
+      - 29
+      - 20
+    - - Nov
+      - 39
+      - 31
+      - 15
+    - - Dec
+      - 42
+      - 32
+      - 13
+encoding:
+  x: category
+  y:
+    - s0
+    - s1
+    - s2
+text:
+  headline:
+    text: Clean generation takes a larger share.
+  subheader:
+    text: Electricity generation by source, GWh per month.
+  source:
+    text: "Source: fictional stacked area example."
+parts:
+  - id: chart
+    kind: chart
+    width: full

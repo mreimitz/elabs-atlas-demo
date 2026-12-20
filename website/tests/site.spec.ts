@@ -7,8 +7,16 @@ test("the animated Atlas blueprint can be paused and respects motion preferences
   await expect(blueprint).toBeVisible();
   const particle = blueprint.locator(".living-drawing-wide .living-particle").first();
   await expect(particle).toHaveCSS("animation-play-state", "running");
+  const trace = blueprint.locator(".living-drawing-wide .landscape-route-trace").first();
+  await expect(trace).toHaveCSS("animation-play-state", "running, running");
+  await expect.poll(async () => {
+    const first = await trace.evaluate(element => getComputedStyle(element).strokeDashoffset);
+    await page.waitForTimeout(90);
+    return first !== await trace.evaluate(element => getComputedStyle(element).strokeDashoffset);
+  }).toBe(true);
   await page.getByRole("button", { name: "Pause blueprint animation" }).click();
   await expect(particle).toHaveCSS("animation-play-state", "paused");
+  await expect.poll(() => trace.evaluate(element => element.getAnimations().map(animation => animation.playState))).toEqual(["paused", "paused"]);
   await page.getByRole("button", { name: "Play blueprint animation" }).click();
   await expect(particle).toHaveCSS("animation-play-state", "running");
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -17,6 +25,50 @@ test("the animated Atlas blueprint can be paused and respects motion preferences
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(blueprint.locator(".living-drawing-compact")).toBeVisible();
   await expect(blueprint.locator(".living-drawing-wide")).toBeHidden();
+});
+
+test("the homepage workflow film plays, seeks, pauses and respects motion preferences", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/#how-it-works");
+  const film = page.getByRole("figure", { name: "Illustrated Atlas workflow film" });
+  const seek = film.getByRole("slider", { name: "Seek through illustrated workflow" });
+  await expect.poll(async () => Number(await seek.inputValue())).toBeGreaterThan(.05);
+  await film.getByRole("button", { name: "Pause workflow film" }).click();
+  const paused = await seek.inputValue();
+  await page.waitForTimeout(200);
+  expect(await seek.inputValue()).toBe(paused);
+  await film.getByRole("button", { name: "Update", exact: true }).click();
+  await expect(film.getByRole("heading", { name: "Change it once." })).toBeVisible();
+  await expect(film.locator('.workflow-film-drawing image[href$="checkout-v2.webp"]')).toHaveCount(3);
+  await film.getByRole("button", { name: "Own your work", exact: true }).click();
+  await expect(film.getByRole("heading", { name: "Your assets stay yours." })).toBeVisible();
+  await seek.press("End");
+  await film.getByRole("button", { name: "Replay workflow film" }).click();
+  await expect.poll(async () => Number(await seek.inputValue())).toBeLessThan(2);
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await page.waitForTimeout(200);
+  const offscreen = await seek.inputValue();
+  await page.waitForTimeout(200);
+  expect(await seek.inputValue()).toBe(offscreen);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(film.getByRole("button", { name: "Play workflow film" })).toBeVisible();
+  await page.goto("/#how-it-works");
+  await page.reload();
+  await expect(film.getByRole("button", { name: "Play workflow film" })).toBeVisible();
+  const still = await seek.inputValue();
+  await page.waitForTimeout(200);
+  expect(await seek.inputValue()).toBe(still);
+  await film.getByRole("button", { name: "Reuse & present", exact: true }).click();
+  await expect(film.getByRole("heading", { name: "Build on what you know." })).toBeVisible();
+  await seek.fill("17");
+  await expect(film.locator("svg").getByText("STORY DETOUR", { exact: true })).toBeVisible();
+  await seek.fill("19.5");
+  await expect(film.locator("svg").getByText("STORY DETOUR", { exact: true })).toHaveCount(0);
+  await film.getByText("Read the workflow", { exact: true }).click();
+  await expect(film.locator("figcaption ol li")).toHaveCount(5);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
 
 test("the mission tour builds, publishes, reuses and shares a chart", async ({ page, context }) => {
@@ -57,46 +109,104 @@ test("the mission tour builds, publishes, reuses and shares a chart", async ({ p
   expect(errors).toEqual([]);
 });
 
-test("asset library supports linked navigation, sortable qualification records and image expansion", async ({ page }) => {
+test("native diagram gallery switches forms, lenses, walkthrough steps and copyable sources", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/#assets");
   const library = page.locator("#assets");
-  await library.getByRole("button", { name: "Documents as figures" }).click();
-  await expect(library.getByRole("heading", { name: "Publish designed reports." })).toBeVisible();
-  await expect(library.getByRole("tab", { name: "Documents", exact: true })).toBeFocused();
-  await library.getByRole("tab", { name: /Tables/ }).click();
-  const table = library.getByRole("table", { name: "First Light qualification runs" });
-  await expect(table.getByRole("row")).toHaveCount(31);
-  await library.getByRole("button", { name: /^Failed/ }).click();
-  await expect(table.getByRole("row")).toHaveCount(23);
-  await library.getByRole("button", { name: /^Passed/ }).click();
-  await expect(table.getByRole("row")).toHaveCount(9);
-  await library.getByRole("button", { name: /^All runs/ }).click();
-  await library.getByRole("button", { name: "Usable frames", exact: true }).click();
-  await expect(table.getByRole("columnheader", { name: "Usable frames" })).toHaveAttribute("aria-sort", "ascending");
-  await expect(library.getByRole("button", { name: "Usable frames", exact: true })).toBeFocused();
-  await page.keyboard.press("Enter");
-  await expect(table.getByRole("columnheader", { name: "Usable frames" })).toHaveAttribute("aria-sort", "descending");
-  await library.getByRole("tab", { name: "Charts", exact: true }).click();
-  await library.getByRole("button", { name: "Thermal test", exact: true }).click();
-  await library.getByRole("button", { name: "Expand Thermal test" }).click();
+  await expect(library.getByRole("heading", { name: "Diagram forms" })).toBeVisible();
+  await library.getByRole("button", { name: "Visual lens", exact: true }).click();
+  await expect(library.locator('.dg-canvas img').first()).toHaveAttribute("src", /cold-chain-visual\.webp/);
+  await library.getByRole("button", { name: "Walkthrough", exact: true }).click();
+  await library.getByRole("button", { name: "Next diagram step" }).click();
+  await expect(library.getByText("2 · Detect an excursion", { exact: true })).toBeVisible();
+  await library.getByRole("button", { name: "Sequence", exact: true }).click();
+  await library.getByRole("button", { name: "Copy authoring prompt" }).click();
+  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toContain("fallback");
+  await library.getByRole("button", { name: "Inspect diagram" }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.keyboard.press("Escape");
-  await expect(page.getByRole("dialog")).not.toBeVisible();
+  await library.getByRole("button", { name: "Documents as figures" }).click();
+  await expect(library.getByRole("region", { name: "Document examples gallery" })).toBeVisible();
+  await expect(library.getByRole("tab", { name: "Documents", exact: true })).toBeFocused();
 });
 
-test("featured examples show authentic large-format chart, story and document previews", async ({ page }) => {
-  await page.goto("/#projects");
-  const exhibit = page.locator("#projects");
-  const open = exhibit.getByRole("button", { name: "Expand Repair time bridge" });
-  await open.click();
+test("native chart forms are explorable and their sources are copyable from the examples page", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/examples/?asset=charts#assets");
+  const gallery = page.locator(".chart-gallery");
+  await expect(gallery).toBeVisible();
+  await gallery.getByRole("button", { name: /^Comparisons/ }).click();
+  await gallery.getByRole("button", { name: /^Preview Radar/ }).click();
+  await expect(gallery.getByRole("heading", { name: "A balanced service redesign." })).toBeVisible();
+  await gallery.getByRole("button", { name: "Copy build prompt" }).click();
+  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toContain("form: radar");
+  await gallery.getByRole("button", { name: "Enlarge Radar chart" }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.keyboard.press("Escape");
-  await expect(open).toBeFocused();
-  await expect(exhibit.getByRole("button", { name: "Expand One story, nine scene formats" })).toBeVisible();
-  await expect(exhibit.getByRole("button", { name: "Expand Architecture figure inside a document" })).toBeVisible();
-  await exhibit.getByRole("link", { name: "Build the repair-time chart" }).click();
-  await expect(page).toHaveURL(/example=repair-chart/);
-  await expect(page.getByRole("dialog")).toBeVisible();
+  await gallery.getByRole("button", { name: /^Key figures/ }).click();
+  await expect(gallery.locator(".chart-gallery-choice")).toHaveCount(13);
+  await gallery.getByRole("button", { name: /^Preview Key figure tiles/ }).click();
+  await expect(gallery.locator(".chart-gallery-detail")).toContainText("Development preview");
+});
+
+test("table use cases expose named views, sort, search and sample exports", async ({ page }) => {
+  await page.goto("/#assets");
+  const library = page.locator("#assets");
+  await library.getByRole("tab", { name: /Tables/ }).click();
+  const thermal = library.getByRole("table", { name: "Thermal test results records" });
+  await expect(thermal.getByRole("row")).toHaveCount(31);
+  await library.getByRole("button", { name: "Below threshold", exact: true }).click();
+  await expect(thermal.getByRole("row")).toHaveCount(23);
+  await library.getByRole("button", { name: "Passing runs", exact: true }).click();
+  await expect(thermal.getByRole("row")).toHaveCount(9);
+  await library.getByRole("button", { name: "All 30 runs", exact: true }).click();
+  await library.getByRole("button", { name: "Usable frames", exact: true }).click();
+  await expect(thermal.getByRole("columnheader", { name: "Usable frames" })).toHaveAttribute("aria-sort", "ascending");
+  await library.getByRole("button", { name: /Repair-parts inventory/ }).click();
+  const inventory = library.getByRole("table", { name: "Repair-parts inventory records" });
+  await library.getByRole("button", { name: "Reorder", exact: true }).click();
+  await expect(inventory.getByRole("row")).toHaveCount(5);
+  await library.getByRole("searchbox", { name: /Search Repair-parts inventory/ }).fill("Battery");
+  await expect(inventory.getByRole("row")).toHaveCount(2);
+  const download = page.waitForEvent("download");
+  await library.getByRole("button", { name: "Download sample CSV" }).click();
+  expect((await download).suggestedFilename()).toContain("inventory");
+  await library.getByRole("button", { name: /Decision register/ }).click();
+  await library.getByRole("button", { name: "Open", exact: true }).click();
+  await expect(library.getByRole("table", { name: "Decision register records" }).getByRole("row")).toHaveCount(9);
+});
+
+test("editing one source redraws the document and story live references together", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/#live-workflow");
+  const flow = page.locator("#live-workflow");
+  await expect(flow.getByLabel("Peak checkout readiness plan document")).toContainText("Preview · Diagram v1");
+  await flow.getByRole("button", { name: "Create diagram & chart" }).click();
+  await flow.getByRole("button", { name: "Publish both assets" }).click();
+  await flow.getByRole("button", { name: "Embed in report & story" }).click();
+  const comparison = flow.getByLabel("Immediate reference update comparison");
+  await expect(comparison.locator('[data-resolution="1"]')).toHaveCount(3);
+  const story = flow.getByLabel("Keep checkout open story player");
+  await story.getByRole("button", { name: "Inspect routing detail" }).click();
+  await expect(story).toContainText("Optional diagram detour");
+  await story.getByRole("button", { name: "Return to diagram" }).click();
+  await expect(story.getByRole("button", { name: "Inspect routing detail" })).toBeFocused();
+  await story.getByRole("button", { name: "Explore the outage" }).click();
+  await expect(story).toContainText("+84");
+  await story.getByRole("button", { name: "Return to diagram" }).click();
+  await flow.getByRole("button", { name: "Add & publish backup route" }).click();
+  await expect(comparison.locator('[data-resolution="2"]')).toHaveCount(3);
+  await expect(flow.getByLabel("Peak checkout readiness plan document").locator(".checkout-diagram img")).toHaveAttribute("src", /checkout-v2\.webp/);
+  await expect(story.locator(".checkout-diagram img")).toHaveAttribute("src", /checkout-v2\.webp/);
+  await flow.getByRole("button", { name: "Saved view" }).click();
+  await expect(comparison.locator('[data-resolution="1"]')).toHaveCount(2);
+  await expect(flow.getByLabel("Shared checkout routing diagram").locator(".checkout-diagram img")).toHaveAttribute("src", /checkout-v2\.webp/);
+  await expect(story.locator(".checkout-diagram img")).toHaveAttribute("src", /checkout-v1\.webp/);
+  await flow.getByRole("button", { name: "Live view" }).click();
+  await expect(comparison.locator('[data-resolution="2"]')).toHaveCount(3);
+  await flow.getByRole("button", { name: "Build this project" }).click();
+  await page.getByRole("button", { name: "Copy project prompt" }).click();
+  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toContain("same source ids");
 });
 
 test("mobile navigation works without horizontal overflow", async ({ page }) => {
@@ -110,8 +220,12 @@ test("mobile navigation works without horizontal overflow", async ({ page }) => 
   await expect(page.getByRole("navigation", { name: "Mobile navigation" })).not.toBeVisible();
   await menuToggle.click();
   await page.getByRole("navigation", { name: "Mobile navigation" }).getByRole("link", { name: "Public tour" }).click();
-  await expect(page).toHaveURL(/#shared-asset$/);
+  await expect(page).toHaveURL(/#live-workflow$/);
   await expect(page.getByRole("navigation", { name: "Mobile navigation" })).not.toBeVisible();
+  const flow = page.locator("#live-workflow");
+  await flow.getByRole("button", { name: "Jump to the live update" }).click();
+  await flow.getByRole("button", { name: "Add & publish backup route" }).click();
+  await expect(flow.getByLabel("Immediate reference update comparison").locator('[data-resolution="2"]')).toHaveCount(3);
   const tour = page.locator("#shared-asset");
   await tour.getByRole("button", { name: "Start building" }).click();
   await tour.getByRole("button", { name: "Build thermal chart" }).click();
@@ -122,7 +236,7 @@ test("mobile navigation works without horizontal overflow", async ({ page }) => 
   await tour.getByRole("button", { name: "Why not 4 seconds?" }).click();
   await tour.getByRole("button", { name: "Back to story" }).click();
   await page.locator("#assets").getByRole("tab", { name: /Tables/ }).click();
-  await expect(page.getByRole("table", { name: "First Light qualification runs" })).toBeVisible();
+  await expect(page.getByRole("table", { name: "Thermal test results records" })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
 
@@ -174,7 +288,7 @@ test("direct examples and type filters help visitors find reusable assets", asyn
   await page.keyboard.press("Escape");
   await expect(dialog).not.toBeVisible();
   await expect(page).toHaveURL(/\/examples\/$/);
-  await page.getByLabel("Asset type").selectOption("diagram");
+  await page.getByLabel("Asset type", { exact: true }).selectOption("diagram");
   await expect(page.getByRole("button", { name: "Explore Every published image has a past" })).toBeVisible();
   await page.getByRole("searchbox", { name: "Search examples" }).fill("data model");
   await expect(page.getByRole("button", { name: "Explore Every published image has a past" })).toBeVisible();

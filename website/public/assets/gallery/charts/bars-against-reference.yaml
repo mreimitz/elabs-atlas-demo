@@ -1,0 +1,45 @@
+chart: 1
+title: Three vendors miss the shipping promise.
+form: bars-against-reference
+data:
+  columns:
+    - key: category
+      label: Category
+      type: text
+    - key: value
+      label: On-time orders
+      type: number
+      unit: "%"
+  rows:
+    - - Vendor A
+      - 98
+    - - Vendor B
+      - 96
+    - - Vendor C
+      - 94
+    - - Vendor D
+      - 97
+    - - Vendor E
+      - 91
+    - - Vendor F
+      - 86
+encoding:
+  x: category
+  y: value
+text:
+  headline:
+    text: Three vendors miss the shipping promise.
+  subheader:
+    text: On-time fulfilment rate, against the 95% service target.
+  source:
+    text: "Source: fictional bars against target example."
+parts:
+  - id: chart
+    kind: chart
+    width: full
+marks:
+  - id: target
+    kind: reference-line
+    value: 95
+    label: SLA 95%
+    shade: below

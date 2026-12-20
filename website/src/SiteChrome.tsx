@@ -10,7 +10,7 @@ export function Header({ page = "home" }: { page?: "home" | "examples" | "start"
   const menuToggle = useRef<HTMLButtonElement>(null);
   const home = page === "home" ? "" : "/";
   const nav = [
-    { label: "Public tour", href: `${home}#shared-asset` },
+    { label: "Public tour", href: `${home}#live-workflow` },
     { label: "Examples", href: links.examples, current: page === "examples" },
     { label: "How it works", href: `${home}#how-it-works` },
     { label: "Get started", href: links.getStarted, current: page === "start" },

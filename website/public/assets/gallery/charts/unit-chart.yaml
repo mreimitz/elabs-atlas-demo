@@ -1,0 +1,32 @@
+chart: 1
+title: Every returned device gets a second-life decision.
+form: unit-chart
+data:
+  columns:
+    - key: category
+      label: Category
+      type: text
+    - key: value
+      label: Devices
+      type: number
+  rows:
+    - - Repaired
+      - 64
+    - - Refurbished
+      - 23
+    - - Recycled
+      - 13
+encoding:
+  x: category
+  y: value
+text:
+  headline:
+    text: Every returned device gets a second-life decision.
+  subheader:
+    text: Outcome of 100 returned devices in the fictional pilot.
+  source:
+    text: "Source: fictional unit chart example."
+parts:
+  - id: chart
+    kind: chart
+    width: full

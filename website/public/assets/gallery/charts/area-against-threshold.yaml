@@ -1,0 +1,51 @@
+chart: 1
+title: Cooling demand exceeds the safe envelope.
+form: area-against-threshold
+data:
+  columns:
+    - key: category
+      label: Category
+      type: text
+    - key: value
+      label: Cooling load
+      type: number
+      unit: kW
+  rows:
+    - - 06:00
+      - 33
+    - - 08:00
+      - 39
+    - - 10:00
+      - 57
+    - - 12:00
+      - 75
+    - - 14:00
+      - 84
+    - - 16:00
+      - 70
+    - - 18:00
+      - 58
+    - - 20:00
+      - 44
+    - - 22:00
+      - 31
+encoding:
+  x: category
+  y: value
+text:
+  headline:
+    text: Cooling demand exceeds the safe envelope.
+  subheader:
+    text: Hourly power drawn by a fictional data centre cooling system.
+  source:
+    text: "Source: fictional area against threshold example."
+parts:
+  - id: chart
+    kind: chart
+    width: full
+marks:
+  - id: limit
+    kind: reference-line
+    value: 72
+    label: Limit
+    shade: above

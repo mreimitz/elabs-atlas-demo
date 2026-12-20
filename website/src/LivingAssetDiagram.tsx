@@ -3,21 +3,18 @@ import { Bot, UserRound, Pause, Play } from "lucide-react";
 import { Button } from "@elabs-ai/components-ui";
 import "./living-asset-diagram.css";
 import { HeroLandscape } from "./HeroLandscape";
-import { thermalRuns, temperatures, passMark } from "./MissionChart";
+import { thermalRuns, passMark } from "./MissionChart";
 
 const ink = "currentColor";
 const paper = "var(--background)";
 const accent = "var(--primary)";
-function HeatGrid({ width, height, dark = false, labels = false }: { width: number; height: number; dark?: boolean; labels?: boolean }) {
-  const labelWidth = labels ? 29 : 0;
-  const cellWidth = (width - labelWidth) / 6;
+function HeatGrid({ width, height, dark = false }: { width: number; height: number; dark?: boolean }) {
+  const cellWidth = width / 6;
   const cellHeight = height / 5;
   return <g>
     {thermalRuns.map((row, index) => <g key={index} transform={`translate(0 ${index * cellHeight})`}>
-      {labels && <text x={0} y={cellHeight * .78} fontSize={9} fill={accent}>{temperatures[index]}°</text>}
-      {row.map((value, column) => <rect key={column} x={labelWidth + column * cellWidth} width={Math.max(2, cellWidth - 2)} height={Math.max(2, cellHeight - 1.6)} rx={.8} fill={dark ? accent : ink} opacity={value >= passMark ? .91 : value >= 108 ? .46 : .22} />)}
+      {row.map((value, column) => <rect key={column} x={column * cellWidth} width={Math.max(2, cellWidth - 2)} height={Math.max(2, cellHeight - 1.6)} rx={.8} fill={dark ? accent : ink} opacity={value >= passMark ? .91 : value >= 108 ? .46 : .22} />)}
     </g>)}
-    {labels && <rect x={labelWidth + cellWidth * 2 - 1} y={-1} width={cellWidth} height={height + 1} fill="none" stroke={accent} strokeWidth={.7} />}
   </g>;
 }
 
@@ -28,7 +25,7 @@ function Contributor({ x, y, width, height, person, delay, human = false }: { x:
     <rect className="living-contribution-mark" width={width} height={height} rx={5} fill={ink} opacity={0} />
     <rect x={7} y={(height - 24) / 2} width={24} height={24} rx={4} fill={ink} fillOpacity={.07} stroke={ink} strokeOpacity={.4} />
     <Icon x={11} y={(height - 16) / 2} width={16} height={16} strokeWidth={1.6} />
-    <text x={38} y={height / 2 + 4.5} fontSize={width < 120 ? 11.6 : 14} fontWeight={650}>{person}</text>
+    <text x={38} y={height / 2 + 4.5} fontSize={11.6} fontWeight={650}>{person}</text>
   </g>;
 }
 
@@ -55,43 +52,33 @@ function IllustrationDrawing() {
   </g>;
 }
 
-function SecondaryAsset({ x, y, kind, compact }: { x: number; y: number; kind: "Diagram" | "Illustration"; compact: boolean }) {
+function SecondaryAsset({ x, y, kind }: { x: number; y: number; kind: "Diagram" | "Illustration" }) {
   return <g transform={`translate(${x} ${y})`}>
-    {compact ? <>
-      <rect width={130} height={31} rx={4} fill={paper} stroke={ink} strokeOpacity={.55} />
-      <g transform="translate(6 5) scale(.32)">{kind === "Diagram" ? <ArchitectureDrawing /> : <IllustrationDrawing />}</g>
-      <text x={43} y={20} fontSize={11.5} fontWeight={600}>{kind}</text>
-    </> : <>
-      <rect x={4} y={-4} width={144} height={100} rx={5} fill={paper} stroke={ink} strokeOpacity={.3} />
-      <rect width={144} height={100} rx={5} fill={paper} stroke={ink} strokeOpacity={.7} />
-      <rect width={144} height={100} rx={5} fill={ink} fillOpacity={.045} />
-      <text x={12} y={20} fontSize={15} fontWeight={650}>{kind}</text>
-      <path d="M0 28H144" stroke={ink} opacity={.35} />
-      <g transform={kind === "Diagram" ? "translate(18 40)" : "translate(18 35)"}>{kind === "Diagram" ? <ArchitectureDrawing /> : <IllustrationDrawing />}</g>
-    </>}
+    <rect width={130} height={31} rx={4} fill={paper} stroke={ink} strokeOpacity={.55} />
+    <g transform="translate(6 5) scale(.32)">{kind === "Diagram" ? <ArchitectureDrawing /> : <IllustrationDrawing />}</g>
+    <text x={43} y={20} fontSize={11.5} fontWeight={600}>{kind}</text>
   </g>;
 }
 
-function SelectedChart({ x, y, compact }: { x: number; y: number; compact: boolean }) {
-  const width = compact ? 174 : 244;
-  const height = compact ? 100 : 128;
+function SelectedChart({ x, y }: { x: number; y: number }) {
+  const width = 174;
+  const height = 100;
   return <g transform={`translate(${x} ${y})`}>
     <rect x={-5} y={-5} width={width + 10} height={height + 10} rx={7} fill="none" stroke={ink} strokeDasharray="4 4" className="living-selection" />
     <rect width={width} height={height} rx={6} fill={ink} />
-    <text x={13} y={19} fill={accent} fontSize={compact ? 11 : 12} fontWeight={650}>Shared chart · approved</text>
-    <text x={13} y={compact ? 35 : 39} fill={accent} fontSize={compact ? 13.3 : 17} fontWeight={700}>Camera qualification</text>
-    <g transform={`translate(13 ${compact ? 45 : 50})`}><HeatGrid width={width - 26} height={compact ? 35 : 52} dark labels={!compact} /></g>
-    <text x={13} y={height - 9} fontSize={compact ? 10.5 : 12} fill={accent}>Editable source + history</text>
+    <text x={13} y={19} fill={accent} fontSize={11} fontWeight={650}>Shared chart · approved</text>
+    <text x={13} y={35} fill={accent} fontSize={13.3} fontWeight={700}>Camera qualification</text>
+    <g transform="translate(13 45)"><HeatGrid width={width - 26} height={35} dark /></g>
+    <text x={13} y={height - 9} fontSize={10.5} fill={accent}>Editable source + history</text>
     {[-5, width + 5].map(cx => [-5, height + 5].map(cy => <rect key={`${cx}-${cy}`} x={cx - 2.8} y={cy - 2.8} width={5.6} height={5.6} fill={paper} stroke={ink} />))}
     <path className="living-editor-cursor" d={`M${width - 1} ${height - 6}l3 17 4-6 7-1Z`} fill={accent} stroke={ink} strokeWidth={1.1}/>
   </g>;
 }
 
 /** Each reference uses the same chart values, but its own native asset form. */
-function ReferencePreview({ center, y, kind, compact, delay }: { center: number; y: number; kind: "Document" | "Story" | "Whiteboard"; compact: boolean; delay: number }) {
-  const scale = compact ? .76 : 1;
+function ReferencePreview({ center, y, kind, delay }: { center: number; y: number; kind: "Document" | "Story" | "Whiteboard"; delay: number }) {
   return <g transform={`translate(${center} ${y})`}>
-    <g className="living-reference-preview" style={{ "--flow-delay": `${delay}s` } as CSSProperties} transform={`scale(${scale})`} fill={paper} stroke={ink} strokeWidth={1.25} strokeLinejoin="round">
+    <g className="living-reference-preview" style={{ "--flow-delay": `${delay}s` } as CSSProperties} transform="scale(.76)" fill={paper} stroke={ink} strokeWidth={1.25} strokeLinejoin="round">
       {kind === "Document" && <>
         <path d="M-42 1H25L42 18V67H-42Z" />
         <path d="M25 1v17h17M-30 14H12M-30 21H4M-30 56H28M-30 61H14" fill="none" strokeOpacity={.65} />
@@ -114,63 +101,42 @@ function ReferencePreview({ center, y, kind, compact, delay }: { center: number;
         <path d="M37 15h14m-14 5h11m-11 27h14m-14 5h10" strokeOpacity={.6} />
       </>}
     </g>
-    <text x={0} y={compact ? 68 : 86} textAnchor="middle" fontSize={compact ? 12 : 15} fontWeight={650}>{kind}</text>
+    <text x={0} y={68} textAnchor="middle" fontSize={12} fontWeight={650}>{kind}</text>
   </g>;
 }
 
-function Registration({ x, y }: { x: number; y: number }) {
-  return <g transform={`translate(${x} ${y})`} stroke={ink} opacity={.48} fill="none" strokeWidth={.8}>
-    <circle r={6} /><circle r={1.7} /><path d="M-13 0h8m10 0h8M0 -13v8m0 10v8" />
-  </g>;
-}
-
-function AssetFlowDrawing({ compact = false }: { compact?: boolean }) {
+/** A reflowed, readable version of the same asset paths for narrow screens. */
+function CompactDrawing() {
   const arrow = useId();
-  const width = compact ? 350 : 660;
-  const height = compact ? 410 : 462;
-  const center = width / 2;
-  const centers = compact ? [60, 175, 290] : [104, 330, 556];
-  const contributorWidth = compact ? 104 : 150;
-  const contributorY = compact ? 30 : 39;
-  const contributorHeight = compact ? 35 : 43;
-  const chartY = compact ? 127 : 154;
-  const chartWidth = compact ? 174 : 244;
-  const chartHeight = compact ? 100 : 128;
-  const zoneY = compact ? 100 : 125;
-  const zoneBottom = compact ? 284 : 295;
-  const referenceY = compact ? 326 : 354;
-  const upperTrack = compact ? 82 : 101;
-  const lowerTrack = compact ? 309 : 324;
-  const inputRoutes = centers.map((node, index) => {
-    const port = center + (index - 1) * (compact ? 25 : 54);
-    return `M${node} ${contributorY + contributorHeight}V${upperTrack}H${port}V${chartY - 7}`;
-  });
-  const outputRoutes = centers.map(node => `M${center} ${chartY + chartHeight + 7}V${lowerTrack}H${node}V${referenceY - 4}`);
-  return <svg className={`living-drawing ${compact ? "living-drawing-compact" : "living-drawing-wide"}`} viewBox={`0 0 ${width} ${height}`} aria-hidden="true" fill={ink}>
+  const centers = [60, 175, 290];
+  const inputRoutes = centers.map((node, index) => `M${node} 65V82H${175 + (index - 1) * 25}V120`);
+  const outputRoutes = centers.map(node => `M175 234V309H${node}V322`);
+  return <svg className="living-drawing living-drawing-compact" viewBox="0 0 350 410" aria-hidden="true" fill={ink}>
     <defs><marker id={arrow} viewBox="0 0 8 8" refX={6.5} refY={4} markerWidth={5.5} markerHeight={5.5} orient="auto-start-reverse"><path d="M0 0 8 4 0 8Z" fill={ink} /></marker></defs>
-    {!compact && <><Registration x={18} y={18} /><Registration x={642} y={444} /></>}
-    <text x={compact ? 12 : 36} y={compact ? 17 : 23} className="living-drawing-label">People &amp; AI assistants</text>
-    <rect x={compact ? 9 : 24} y={zoneY} width={width - (compact ? 18 : 48)} height={(compact ? 402 : 451) - zoneY} rx={7} stroke={ink} strokeOpacity={.56} strokeDasharray="5 5" fill={ink} fillOpacity={.035} />
-    <text x={compact ? 19 : 38} y={zoneY + (compact ? 16 : 20)} className="living-drawing-label">{compact ? "Your workspace" : "Your Atlas workspace"}</text>
-    <g fill="none" stroke={ink} strokeWidth={1.35} strokeLinejoin="round" strokeOpacity={.84}>
-      {inputRoutes.map((d, index) => <path key={index} d={d} markerEnd={`url(#${arrow})`} />)}
-      {outputRoutes.map((d, index) => <path key={index} d={d} markerEnd={`url(#${arrow})`} />)}
-    </g>
-    <g className="living-particles">
-      {inputRoutes.map((d, index) => <circle key={`in-${index}`} className="living-particle living-particle-in" r={compact ? 2.6 : 3.4} fill={ink} style={{ offsetPath: `path("${d}")`, "--flow-delay": `${index * .25}s` } as CSSProperties} />)}
-      {outputRoutes.map((d, index) => <circle key={`out-${index}`} className="living-particle living-particle-out" r={compact ? 2.6 : 3.4} fill={ink} style={{ offsetPath: `path("${d}")`, "--flow-delay": `${index * .23}s` } as CSSProperties} />)}
-    </g>
-    <Contributor x={centers[0] - contributorWidth / 2} y={contributorY} width={contributorWidth} height={contributorHeight} person="AI agent A" delay={0} />
-    <Contributor x={centers[1] - contributorWidth / 2} y={contributorY} width={contributorWidth} height={contributorHeight} person="You" human delay={.25} />
-    <Contributor x={centers[2] - contributorWidth / 2} y={contributorY} width={contributorWidth} height={contributorHeight} person="AI agent B" delay={.5} />
-    <SecondaryAsset x={compact ? 20 : 40} y={compact ? 244 : 174} kind="Diagram" compact={compact} />
-    <SecondaryAsset x={compact ? 200 : 476} y={compact ? 244 : 174} kind="Illustration" compact={compact} />
-    <SelectedChart x={center - chartWidth / 2} y={chartY} compact={compact} />
-    <path d={`M${compact ? 18 : 37} ${zoneBottom}H${width - (compact ? 18 : 37)}`} fill="none" stroke={ink} strokeOpacity={.32} strokeDasharray="3 4" />
-    <text x={compact ? 19 : 38} y={zoneBottom + (compact ? 18 : 21)} className="living-drawing-label">Reused in other assets</text>
-    <ReferencePreview center={centers[0]} y={referenceY} kind="Document" compact={compact} delay={0} />
-    <ReferencePreview center={centers[1]} y={referenceY} kind="Story" compact={compact} delay={.23} />
-    <ReferencePreview center={centers[2]} y={referenceY} kind="Whiteboard" compact={compact} delay={.46} />
+    <text x={12} y={17} className="living-drawing-label">People &amp; AI assistants</text>
+    <rect x={9} y={100} width={332} height={302} rx={7} stroke={ink} strokeOpacity={.35} strokeDasharray="5 5" fill="none" />
+    <text x={19} y={116} className="living-drawing-label">Your workspace</text>
+    {[...inputRoutes, ...outputRoutes].map((d, index) => {
+      const outgoing = index >= inputRoutes.length;
+      const delay = (outgoing ? index - inputRoutes.length : index) * .25;
+      return <g key={d} className={outgoing ? "landscape-route landscape-route-out" : "landscape-route landscape-route-in"} fill="none" style={{ "--flow-delay": `${delay}s` } as CSSProperties}>
+        <path d={d} stroke={ink} strokeWidth={1.35} strokeLinejoin="round" strokeOpacity={.84} markerEnd={`url(#${arrow})`} />
+        <path d={d} className="landscape-route-halo" stroke={accent} strokeWidth={4.5} strokeDasharray="18 90" strokeLinecap="round" opacity={0}/>
+        <path d={d} className="landscape-route-trace" stroke="var(--primary-text)" strokeWidth={1.8} strokeDasharray="18 90" strokeLinecap="round" opacity={0}/>
+        <circle className={`living-particle ${outgoing ? "living-particle-out" : "living-particle-in"}`} r={3.5} fill={accent} stroke={ink} strokeWidth={.85} style={{ offsetPath: `path("${d}")`, "--flow-delay": `${delay}s` } as CSSProperties} />
+      </g>;
+    })}
+    <Contributor x={8} y={30} width={104} height={35} person="AI agent A" delay={0} />
+    <Contributor x={123} y={30} width={104} height={35} person="You" human delay={.25} />
+    <Contributor x={238} y={30} width={104} height={35} person="AI agent B" delay={.5} />
+    <SecondaryAsset x={20} y={244} kind="Diagram" />
+    <SecondaryAsset x={200} y={244} kind="Illustration" />
+    <SelectedChart x={88} y={127} />
+    <path d="M18 284H332" fill="none" stroke={ink} strokeOpacity={.3} strokeDasharray="3 4" />
+    <text x={19} y={302} className="living-drawing-label">Reused in other assets</text>
+    <ReferencePreview center={centers[0]} y={326} kind="Document" delay={0} />
+    <ReferencePreview center={centers[1]} y={326} kind="Story" delay={.23} />
+    <ReferencePreview center={centers[2]} y={326} kind="Whiteboard" delay={.46} />
   </svg>;
 }
 
@@ -179,7 +145,7 @@ export function LivingAssetDiagram() {
   return <figure className="hero-artwork living-asset-diagram" data-paused={paused}>
     <div className="living-blueprint" role="img" aria-label="A living Atlas blueprint. Two AI agents and a person contribute to the same camera qualification chart in a workspace containing diagrams and illustrations. Approved chart revisions can be placed in documents, stories and whiteboards.">
       <HeroLandscape />
-      <AssetFlowDrawing compact />
+      <CompactDrawing />
     </div>
     <figcaption className="living-diagram-caption">
       <div><strong>One shared asset. Many reusable views.</strong></div>

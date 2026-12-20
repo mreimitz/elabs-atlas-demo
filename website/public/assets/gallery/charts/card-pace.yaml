@@ -1,0 +1,69 @@
+chart: 1
+title: Will we make it by the end of the quarter?
+form: pace
+period:
+  label: Q3 (Jul–Sep)
+  asOf: 2026-08-31T09:40Z
+  day: 62
+  days: 92
+data:
+  columns:
+    - { key: week, label: Week, type: text }
+    - { key: on_time, label: On-time delivery, type: number }
+    - { key: orders, label: Orders shipped, type: number }
+    - { key: revenue, label: Revenue, type: number }
+  rows:
+    - [ W1, 89.8, 655, 298000 ]
+    - [ W2, 90.5, 668, 302000 ]
+    - [ W3, 88.9, 672, 295000 ]
+    - [ W4, 91.2, 690, 310000 ]
+    - [ W5, 90, 701, 305000 ]
+    - [ W6, 92.1, 685, 315000 ]
+    - [ W7, 89.5, 710, 308000 ]
+    - [ W8, 90.8, 695, 318000 ]
+    - [ W9, 91.6, 718, 322000 ]
+    - [ W10, 90.2, 702, 316000 ]
+    - [ W11, 92.4, 725, 328000 ]
+    - [ W12, 90.9, 708, 321000 ]
+    - [ W13, 91.4, 712, 325870 ]
+measures:
+  - id: on-time
+    label: On-time delivery
+    unit: percent
+    value: 91.4
+    series: on_time
+    labels: week
+    noun: weeks
+    baselines:
+      - { id: target, label: Target, value: 95 }
+    thresholds: { onTrack: 95, atRisk: 90 }
+  - id: orders
+    label: Orders shipped
+    unit: count
+    accumulates: true
+    value: 6300
+    series: orders
+    labels: week
+    noun: weeks
+    baselines:
+      - { id: target, label: Quarter target, value: 9200 }
+  - id: revenue
+    label: Revenue
+    unit: currency
+    currency: EUR
+    accumulates: true
+    value: 2885870
+    series: revenue
+    labels: week
+    noun: weeks
+    baselines:
+      - { id: target, label: Quarter target, value: 4500000 }
+options:
+  atRiskDays: 5
+text:
+  source:
+    text: "Source: fictional quarterly delivery data"
+parts:
+  - { id: on-time-card, kind: card, measure: on-time }
+  - { id: orders-card, kind: card, measure: orders }
+  - { id: revenue-card, kind: card, measure: revenue }

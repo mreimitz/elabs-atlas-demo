@@ -1,0 +1,58 @@
+chart: 1
+title: Compared to what?
+form: multi-baseline
+period:
+  label: Q3 (Jul–Sep)
+  asOf: 2026-08-31T09:40Z
+  day: 62
+  days: 92
+data:
+  columns:
+    - { key: week, label: Week, type: text }
+    - { key: revenue, label: Revenue, type: number }
+    - { key: score, label: Customer score, type: number }
+  rows:
+    - [ W1, 298000, 37 ]
+    - [ W2, 302000, 39 ]
+    - [ W3, 295000, 36 ]
+    - [ W4, 310000, 41 ]
+    - [ W5, 305000, 38 ]
+    - [ W6, 315000, 43 ]
+    - [ W7, 308000, 39 ]
+    - [ W8, 318000, 44 ]
+    - [ W9, 322000, 40 ]
+    - [ W10, 316000, 45 ]
+    - [ W11, 328000, 41 ]
+    - [ W12, 321000, 46 ]
+    - [ W13, 325870, 42 ]
+measures:
+  - id: revenue
+    label: Revenue
+    unit: currency
+    currency: EUR
+    accumulates: true
+    value: 2885870
+    series: revenue
+    labels: week
+    noun: weeks
+    baselines:
+      - { id: target, label: Target, value: 3032609 }
+      - { id: last-year, label: Last year, value: 2650000 }
+      - { id: budget, label: Budget, value: 2965217 }
+  - id: score
+    label: Customer score
+    unit: points
+    value: 42
+    series: score
+    labels: week
+    noun: weeks
+    baselines:
+      - { id: target, label: Target, value: 50 }
+      - { id: last-year, label: Last year, value: 38 }
+      - { id: budget, label: Budget, value: 45 }
+text:
+  source:
+    text: "Source: fictional quarterly delivery data"
+parts:
+  - { id: revenue-card, kind: card, measure: revenue, width: half }
+  - { id: score-card, kind: card, measure: score, width: half }

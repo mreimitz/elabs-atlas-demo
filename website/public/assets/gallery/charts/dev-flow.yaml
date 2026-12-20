@@ -1,0 +1,30 @@
+chart: 1
+title: Where the orders went
+form: flow
+data:
+  columns:
+    - { key: from, label: From, type: text }
+    - { key: to, label: To, type: text }
+    - { key: visits, label: Visits, type: number }
+  rows:
+    - [Website, Checkout, 620]
+    - [App, Checkout, 380]
+    - [Website, Left, 900]
+    - [App, Left, 300]
+    - [Checkout, Paid, 870]
+    - [Checkout, Abandoned, 130]
+    - [Paid, Delivered, 820]
+    - [Paid, Returned, 50]
+encoding:
+  x: from
+  y: [visits]
+  series: to
+parts:
+  - { id: chart, kind: chart }
+text:
+  headline:
+    text: Four in ten visits reached the checkout, and most of those were delivered
+  subheader:
+    text: Visits from the website and the app, and where they went, in one month.
+  source:
+    text: "Source: fictional sample data."

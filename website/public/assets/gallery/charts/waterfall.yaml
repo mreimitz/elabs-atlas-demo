@@ -1,0 +1,37 @@
+chart: 1
+title: A more efficient delivery route saves 27 minutes.
+form: waterfall
+data:
+  columns:
+    - key: category
+      label: Category
+      type: text
+    - key: value
+      label: Duration change
+      type: number
+      unit: min
+  rows:
+    - - Base route
+      - 94
+    - - Pickup consolidation
+      - -18
+    - - Digital handoff
+      - -11
+    - - Charging stop
+      - 7
+    - - Traffic buffer
+      - -5
+encoding:
+  x: category
+  y: value
+text:
+  headline:
+    text: A more efficient delivery route saves 27 minutes.
+  subheader:
+    text: Minutes added or removed from the original 94-minute route.
+  source:
+    text: "Source: fictional waterfall example."
+parts:
+  - id: chart
+    kind: chart
+    width: full

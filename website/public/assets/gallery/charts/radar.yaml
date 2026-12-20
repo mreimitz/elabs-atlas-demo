@@ -1,0 +1,49 @@
+chart: 1
+title: A balanced service redesign.
+form: radar
+data:
+  columns:
+    - key: category
+      label: Category
+      type: text
+    - key: s0
+      label: Before
+      type: number
+    - key: s1
+      label: After
+      type: number
+  rows:
+    - - Discover
+      - 50
+      - 70
+    - - Understand
+      - 40
+      - 80
+    - - Access
+      - 40
+      - 90
+    - - Purchase
+      - 70
+      - 80
+    - - Support
+      - 60
+      - 80
+    - - Return
+      - 50
+      - 70
+encoding:
+  x: category
+  y:
+    - s0
+    - s1
+text:
+  headline:
+    text: A balanced service redesign.
+  subheader:
+    text: Customer journey scores before and after a fictional redesign, out of 100.
+  source:
+    text: "Source: fictional radar example."
+parts:
+  - id: chart
+    kind: chart
+    width: full

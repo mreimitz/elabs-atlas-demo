@@ -1,0 +1,79 @@
+chart: 1
+title: Mobility choices change as the network grows.
+form: rank-over-time
+data:
+  columns:
+    - key: category
+      label: Category
+      type: text
+    - key: s0
+      label: Rail
+      type: number
+    - key: s1
+      label: Bus
+      type: number
+    - key: s2
+      label: Car share
+      type: number
+    - key: s3
+      label: Cycling
+      type: number
+    - key: s4
+      label: Walking
+      type: number
+  rows:
+    - - "2021"
+      - 21
+      - 39
+      - 30
+      - 14
+      - 33
+    - - "2022"
+      - 26
+      - 37
+      - 29
+      - 19
+      - 33
+    - - "2023"
+      - 31
+      - 36
+      - 28
+      - 24
+      - 32
+    - - "2024"
+      - 38
+      - 35
+      - 24
+      - 31
+      - 34
+    - - "2025"
+      - 44
+      - 36
+      - 22
+      - 36
+      - 35
+    - - "2026"
+      - 50
+      - 37
+      - 21
+      - 40
+      - 34
+encoding:
+  x: category
+  y:
+    - s0
+    - s1
+    - s2
+    - s3
+    - s4
+text:
+  headline:
+    text: Mobility choices change as the network grows.
+  subheader:
+    text: Daily rides per 1,000 residents across five mobility modes (ranking by ridership).
+  source:
+    text: "Source: fictional ranking over time example."
+parts:
+  - id: chart
+    kind: chart
+    width: full

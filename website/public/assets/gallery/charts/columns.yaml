@@ -1,0 +1,50 @@
+chart: 1
+title: The repair line builds momentum.
+form: columns
+data:
+  columns:
+    - key: category
+      label: Category
+      type: text
+    - key: value
+      label: Devices
+      type: number
+  rows:
+    - - Jan
+      - 22
+    - - Feb
+      - 25
+    - - Mar
+      - 37
+    - - Apr
+      - 39
+    - - May
+      - 48
+    - - Jun
+      - 47
+    - - Jul
+      - 62
+    - - Aug
+      - 71
+    - - Sep
+      - 66
+    - - Oct
+      - 81
+    - - Nov
+      - 85
+    - - Dec
+      - 94
+encoding:
+  x: category
+  y: value
+text:
+  headline:
+    text: The repair line builds momentum.
+  subheader:
+    text: Devices refurbished and returned to service, monthly.
+  source:
+    text: "Source: fictional columns example."
+parts:
+  - id: chart
+    kind: chart
+    width: full

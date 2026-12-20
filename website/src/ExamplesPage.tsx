@@ -9,6 +9,7 @@ import { Header, Footer } from "./SiteChrome";
 import { example, exampleThumbnail, links, setupForExample } from "./content";
 import rawRecipes from "./examples-data.json";
 import "./examples-guide.css";
+import { AssetLibrary } from "./AssetLibrary";
 
 type Workflow = "all" | "decision" | "system" | "project";
 type Family = "all" | "diagram" | "chart" | "illustration" | "document" | "story" | "whiteboard" | "image" | "workspace" | "design" | "tables";
@@ -332,11 +333,13 @@ export function ExamplesPage() {
         <DraftingSheet />
         <div>
           <h1 id="guide-title">What will you make next?</h1>
-          <p>Explore genuine Atlas output and public tour design previews, then copy the prompts. Start with an asset or follow a complete fictional workflow.</p>
+          <p>Explore Atlas-native chart and diagram renderings, open designed documents and stories, and try structured table use cases. Copy a prompt or follow a whole workflow.</p>
         </div>
-        <div className="guide-setup"><strong>New to Atlas?</strong><div><Button size="lg" asChild className="guide-starter-action"><a href={`${links.getStarted}#first-asset`}>Build your first asset <ArrowRight size={17} /></a></Button></div><p>Get connected and try a small example.</p></div>
+        <div className="guide-setup"><strong>New to Atlas?</strong><div><Button size="lg" asChild className="guide-starter-action"><a href={`${links.getStarted}#first-asset`}>Build your first asset <ArrowRight size={17} /></a></Button></div><p>Get connected and try a small example. <a href="#example-library">Jump to project recipes</a>.</p></div>
       </section>
 
+      <AssetLibrary catalog />
+      <div className="page-width guide-recipe-title"><h2>Explore complete projects and recipes.</h2><p>Take the next step with a guided authoring prompt and related assets.</p></div>
       <section id="example-library" className="guide-library page-width" aria-labelledby="library-heading">
         <div className="guide-discovery">
           <div className="guide-search-wrap">

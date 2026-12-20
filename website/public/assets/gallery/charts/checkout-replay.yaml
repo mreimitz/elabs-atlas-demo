@@ -1,0 +1,58 @@
+chart: 1
+title: Checkout resilience replay
+form: line
+data:
+  columns:
+    - key: time
+      label: Replay time
+      type: text
+    - key: primary
+      label: Primary only
+      type: number
+    - key: backup
+      label: Backup replay
+      type: number
+  rows:
+    - - 15:40
+      - 998
+      - 997
+    - - 15:45
+      - 995
+      - 995
+    - - 15:50
+      - 989
+      - 991
+    - - 15:55
+      - 921
+      - 982
+    - - 16:00
+      - 908
+      - 980
+    - - 16:05
+      - 903
+      - 987
+    - - 16:10
+      - 915
+      - 991
+    - - 16:15
+      - 941
+      - 993
+encoding:
+  x: time
+  y:
+    - primary
+    - backup
+emphasis:
+  mode: pick
+  pick: backup
+text:
+  headline:
+    text: Backup routing absorbed the checkout incident.
+  subheader:
+    text: Accepted checkouts per 1,000 replayed requests
+  source:
+    text: "Source: fictional checkout replay, 15:40–16:15."
+parts:
+  - id: chart
+    kind: chart
+    width: full

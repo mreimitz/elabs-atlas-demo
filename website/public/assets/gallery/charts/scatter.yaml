@@ -1,0 +1,140 @@
+chart: 1
+title: Bandwidth and latency trade off under load.
+form: scatter
+data:
+  columns:
+    - key: load
+      label: Bandwidth
+      type: number
+      unit: Mb/s
+    - key: env
+      label: Environment
+      type: text
+    - key: latency
+      label: P95 latency
+      type: number
+      unit: ms
+  rows:
+    - - 10
+      - Edge
+      - 30
+    - - 21
+      - Edge
+      - 39
+    - - 32
+      - Edge
+      - 32
+    - - 43
+      - Edge
+      - 39
+    - - 54
+      - Edge
+      - 52
+    - - 65
+      - Edge
+      - 48
+    - - 76
+      - Edge
+      - 53
+    - - 87
+      - Edge
+      - 69
+    - - 98
+      - Edge
+      - 68
+    - - 109
+      - Edge
+      - 72
+    - - 120
+      - Edge
+      - 89
+    - - 131
+      - Edge
+      - 92
+    - - 12
+      - Cloud
+      - 58
+    - - 23
+      - Cloud
+      - 59
+    - - 34
+      - Cloud
+      - 58
+    - - 45
+      - Cloud
+      - 74
+    - - 56
+      - Cloud
+      - 79
+    - - 67
+      - Cloud
+      - 78
+    - - 78
+      - Cloud
+      - 94
+    - - 89
+      - Cloud
+      - 104
+    - - 100
+      - Cloud
+      - 103
+    - - 111
+      - Cloud
+      - 118
+    - - 122
+      - Cloud
+      - 132
+    - - 133
+      - Cloud
+      - 132
+    - - 14
+      - Legacy
+      - 81
+    - - 25
+      - Legacy
+      - 79
+    - - 36
+      - Legacy
+      - 89
+    - - 47
+      - Legacy
+      - 105
+    - - 58
+      - Legacy
+      - 105
+    - - 69
+      - Legacy
+      - 114
+    - - 80
+      - Legacy
+      - 133
+    - - 91
+      - Legacy
+      - 135
+    - - 102
+      - Legacy
+      - 143
+    - - 113
+      - Legacy
+      - 164
+    - - 124
+      - Legacy
+      - 170
+    - - 135
+      - Legacy
+      - 177
+encoding:
+  x: load
+  y: latency
+  series: env
+text:
+  headline:
+    text: Bandwidth and latency trade off under load.
+  subheader:
+    text: Three fictional environments at 12 concurrent request levels.
+  source:
+    text: "Source: fictional scatter example."
+parts:
+  - id: chart
+    kind: chart
+    width: full

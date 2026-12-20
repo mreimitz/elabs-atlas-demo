@@ -75,7 +75,7 @@ function ChartPlane() {
 }
 
 function ArchitecturePlane() {
-  return <g transform="translate(716 107) rotate(6 105 72)">
+  return <g transform="translate(698 118) rotate(6 105 72)">
     <rect x={5} y={5} width={217} height={143} rx={4} fill={ink} opacity={.06}/>
     <rect width={217} height={143} rx={4} fill={paper} stroke={ink} strokeOpacity={.47}/>
     <text x={13} y={20} fontWeight={670} fontSize={12} fill={ink}>Imaging pipeline</text>

@@ -1,0 +1,59 @@
+chart: 1
+title: Which projects consume capacity?
+form: stacked-bars
+data:
+  columns:
+    - key: category
+      label: Category
+      type: text
+    - key: s0
+      label: Platform
+      type: number
+    - key: s1
+      label: Mobile
+      type: number
+    - key: s2
+      label: Security
+      type: number
+    - key: s3
+      label: Research
+      type: number
+  rows:
+    - - Q1
+      - 48
+      - 39
+      - 22
+      - 18
+    - - Q2
+      - 59
+      - 43
+      - 28
+      - 23
+    - - Q3
+      - 72
+      - 37
+      - 35
+      - 19
+    - - Q4
+      - 83
+      - 34
+      - 42
+      - 27
+encoding:
+  x: category
+  y:
+    - s0
+    - s1
+    - s2
+    - s3
+text:
+  headline:
+    text: Which projects consume capacity?
+  subheader:
+    text: Allocated engineer-days by quarter and project.
+  source:
+    text: "Source: fictional stacked bars example."
+parts:
+  - id: chart
+    kind: chart
+    width: full

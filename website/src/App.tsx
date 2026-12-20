@@ -1,56 +1,16 @@
-import { ArrowRight, ArrowUpRight, Box, Code2, Download, MessageSquare, GitBranch, Github, Layers3, LockKeyhole, Maximize2, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Box, Download, Github, Layers3, LockKeyhole, Maximize2, Sparkles } from "lucide-react";
 import { Button, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@elabs-ai/components-ui";
 import { CTASection } from "@elabs-ai/components-marketing";
 import { Hero } from "./Hero";
 import { AtlasArchitectureBlueprint, DraftingSheet } from "./DraftingSheet";
 import { Header, Footer } from "./SiteChrome";
 import { AssetLibrary } from "./AssetLibrary";
-import { FeaturedExamples } from "./FeaturedExamples";
 import { MissionTour } from "./MissionTour";
+import { LiveWorkflow } from "./LiveWorkflow";
+import { WorkflowFilm } from "./WorkflowFilm";
 import { atlasRelease, example, links } from "./content";
 
 const proof = (filename: string) => `/assets/example-proof/${filename}`;
-
-const yamlExcerpt = `zones:
-  - id: cloud
-    owner: saas
-    title: AWS account
-    children:
-      - id: etl
-        ref: catalog/aws/glue
-        subtitle: Nightly jobs
-      - id: lake
-        type: datastore
-        title: Data lake
-flows:
-  - etl -> lake: { label: Writes }`;
-
-function HowItWorks() {
-  return <section id="how-it-works" className="how-section page-width section-space" aria-labelledby="how-heading">
-    <div className="section-heading narrative-heading"><h2 id="how-heading">Describe the idea.<br />Atlas lays it out.</h2><p>Ask your AI assistant, write structured source or edit visually. Atlas renders the result in your organization's design.</p></div>
-    <div className="authoring-proof">
-      <div className="authoring-prompt">
-        <div className="authoring-prompt-identity"><MessageSquare size={23} /><div><strong>Ask in your own words</strong><small>Illustrative prompt</small></div></div>
-        <p>“Create an architecture diagram of an AWS account where AWS Glue runs nightly jobs and writes to a data lake.”</p>
-      </div>
-      <div className="authoring-source" data-theme="dark">
-        <div className="authoring-label"><Code2 size={18} /><strong>Structured source</strong><span>YAML excerpt</span></div>
-        <pre tabIndex={0} aria-label="YAML source excerpt for the AWS diagram"><code>{yamlExcerpt}</code></pre>
-      </div>
-      <div className="authoring-output">
-        <div className="authoring-label"><GitBranch size={18} /><strong>Atlas renders the diagram</strong></div>
-        <div className="authoring-image"><img src={proof("rendered-diagram.png")} alt="Actual Atlas-rendered AWS account diagram showing AWS Glue writing to a data lake" width={577} height={333} loading="lazy" /></div>
-        <a className="evidence-link" href={`${links.github}/blob/${atlasRelease.commit}/README.md#how-it-works`}>See the complete source example <ArrowUpRight size={15} /></a>
-      </div>
-    </div>
-    <div className="authoring-benefits">
-      <div><Sparkles size={22} /><h3>Focus on content.</h3><p>Atlas handles layouts, icons and styling. Your AI can focus on content.</p></div>
-      <div><Code2 size={22} /><h3>Edit your way.</h3><p>Use YAML, Markdown or visual editing. The source stays accessible.</p></div>
-      <div><GitBranch size={22} /><h3>Build on existing work.</h3><p>Reuse supported assets by reference and publish reviewed revisions.</p></div>
-    </div>
-    <div className="authoring-next"><Button asChild><a href={`${links.getStarted}#first-asset`}>Create your first Atlas asset <ArrowRight size={17} /></a></Button><a className="evidence-link" href={links.examples}>See real prompts and outputs <ArrowUpRight size={15} /></a></div>
-  </section>;
-}
 
 function DesignProof() {
   return <div className="organization-design">
@@ -126,10 +86,10 @@ export function App() {
     <Header />
     <main id="main">
       <Hero />
-      <MissionTour />
-      <FeaturedExamples />
+      <WorkflowFilm />
+      <LiveWorkflow />
       <AssetLibrary />
-      <HowItWorks />
+      <MissionTour />
       <Ownership />
       <GetStarted />
     </main>

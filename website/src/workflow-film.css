@@ -1,0 +1,48 @@
+/* A five-chapter motion illustration, presented as an editorial film on Atlas's plotting paper. */
+.workflow-film-section { position: relative; isolation: isolate; background: var(--background); color: var(--foreground); scroll-margin-top: 0; }
+.workflow-film-inner { padding-block: clamp(36px,3.3vw,52px) clamp(50px,5vw,76px); }
+.workflow-film-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: clamp(20px,2vw,30px); }
+.workflow-film-heading h2 { font: 740 clamp(2.65rem,4.1vw,4.35rem)/1.01 var(--site-display); letter-spacing: -.043em; color: var(--foreground); }
+.workflow-film-heading h2 span { color: var(--primary); }
+.workflow-film-heading > div > p { margin-top: 12px; font-size: clamp(16px,1.3vw,18px); line-height: 1.5; color: var(--foreground-2); max-width: 850px; }
+.workflow-film-duration { color: var(--foreground); font-weight: 650; font-size: 14px; text-align: right; flex-shrink: 0; }
+.workflow-film-duration span { font-weight: 450; color: var(--foreground-2); }
+.workflow-film-player { margin: 0; min-width: 0; border: 1px solid var(--border-strong); border-radius: 6px; overflow: hidden; background: var(--card); }
+.workflow-film-stage { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0,.67fr) minmax(0,1.33fr); align-items: center; min-height: clamp(390px,36vw,540px); background: var(--background); color: var(--foreground); overflow: hidden; }
+.workflow-film-stage::before { position: absolute; z-index: -1; content: ""; inset: 0; background-image: radial-gradient(circle, color-mix(in srgb,var(--foreground) 7%,transparent) .7px,transparent .9px); background-size: 14px 14px; mask-image: linear-gradient(90deg,transparent 2%,transparent 26%,black 52%,black 90%,transparent); pointer-events: none; }
+.workflow-film-scene-copy { min-width: 0; position: relative; z-index: 2; padding: clamp(24px,3.6vw,54px); padding-right: clamp(14px,2vw,28px); animation: workflow-scene-enter .3s ease-out both; }
+@keyframes workflow-scene-enter { from { opacity: .5; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+.workflow-film-chapter-label { display: inline-flex; align-items: center; gap: 9px; color: var(--primary-text); font-weight: 700; font-size: 14px; margin-bottom: 17px; }
+.workflow-film-chapter-label span { display: inline-block; width: 23px; height: 3px; background: var(--primary); }
+.workflow-film-scene-copy h3 { font: 760 clamp(2.2rem,4.15vw,4.45rem)/1.025 var(--site-display); letter-spacing: -.042em; color: var(--primary-foreground); text-wrap: balance; }
+.workflow-film-scene-copy > p { margin-top: 21px; font-size: clamp(15px,1.28vw,18px); line-height: 1.57; color: var(--foreground); }
+.workflow-film-context { margin-top: 22px; padding-top: 15px; border-top: 1px solid var(--border); font-size: 13px; line-height: 1.5; color: var(--foreground-2); }
+.workflow-film-art { min-width:0; display: grid; place-items:center; width:100%; padding: 8px 16px 8px 0; align-self: stretch; }
+.workflow-film-art > svg, .workflow-film-art > div { width: 100%; height: auto; min-width: 0; display: block; }
+.workflow-film-controls { display: grid; grid-template-columns: auto auto minmax(70px,1fr); align-items: center; column-gap: 12px; row-gap: 5px; padding: 10px 17px 15px; background: var(--card); }
+.workflow-film-play { width: 44px; height: 44px; color: var(--foreground); border: 1px solid var(--border-strong); border-radius: 4px; }
+.workflow-film-play:hover { background: var(--primary); color: var(--primary-foreground); }
+.workflow-film-time { color: var(--foreground-2); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.workflow-film-seek { width: 100%; min-width:0; height: 22px; cursor: pointer; accent-color: var(--primary); }
+.workflow-film-seek:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.workflow-film-chapters { grid-column: 1/-1; display: grid; grid-template-columns: 6fr 6fr 8fr 7fr 5fr; gap: 8px; }
+.workflow-film-chapter { position: relative; min-width: 0; min-height: 44px; padding: 3px 5px 2px; color: var(--foreground-2); font-size: 13px; line-height: 1.25; font-weight: 570; display:flex; flex-direction:column; align-items:start; justify-content:center; gap: 7px; text-align:left; }
+.workflow-film-chapter[aria-pressed="true"] { color: var(--primary); font-weight: 670; }
+.workflow-film-chapter-line { display: block; width: 100%; height: 3px; background: var(--border-strong); overflow: hidden; }
+.workflow-film-chapter-line > span { display: block; height: 100%; background: var(--primary); }
+.workflow-film-caption { padding: 12px 17px; border-top: 1px solid var(--border); color: var(--foreground-2); display: flex; align-items: start; justify-content: space-between; flex-wrap: wrap; gap: 10px 18px; font-size: 13px; line-height: 1.5; }
+.workflow-film-caption details { min-width: 145px; color: var(--foreground); }
+.workflow-film-caption summary { font-weight: 640; cursor: pointer; color: var(--foreground); min-height: 28px; }
+.workflow-film-caption details[open] { flex-basis:100%; }
+.workflow-film-caption ol { padding: 8px 0 0 22px; display:grid; gap:11px; }
+.workflow-film-caption li { color: var(--foreground-2); max-width: 85ch; }
+.workflow-film-caption strong { color: var(--foreground); }
+.workflow-film-next { display: flex; justify-content: space-between; align-items: center; flex-wrap:wrap; gap: 18px 30px; margin-top: 29px; }
+.workflow-film-next strong { font-family: var(--site-display); font-size: clamp(1.4rem,2.6vw,2rem); color: var(--foreground); line-height:1.1; }
+.workflow-film-next p { color:var(--foreground-2); font-size:14px; margin-top:5px; max-width: 630px; }
+.workflow-film-next > div:last-child { display:flex; gap: 9px; flex-wrap:wrap; }
+.workflow-film-next [data-slot="button"] { min-height: 48px; height:auto; white-space: normal; }
+@media(max-width: 1060px) { .workflow-film-stage { grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); min-height: 390px; } .workflow-film-scene-copy { padding: 25px 13px 25px 25px; } .workflow-film-scene-copy h3 { font-size:clamp(2rem,4vw,3.1rem); } .workflow-film-context { margin-top:15px; padding-top:10px; } }
+@media(max-width: 760px) { .workflow-film-heading { flex-direction:column; align-items:start; gap:12px; } .workflow-film-duration { text-align:left; } .workflow-film-stage { grid-template-columns: minmax(0,1fr); min-height:0; } .workflow-film-stage::before { mask-image:linear-gradient(180deg,transparent 20%,black 55%,black 90%,transparent); } .workflow-film-scene-copy { padding: 22px 22px 8px; } .workflow-film-scene-copy h3 { font-size:clamp(2.2rem,6.8vw,3.4rem); text-wrap:pretty; } .workflow-film-scene-copy > p { font-size:16px; margin-top:11px; } .workflow-film-context { margin-top:12px; padding-top:10px; } .workflow-film-chapter-label { margin-bottom:10px; } .workflow-film-art { padding: 8px 5px 14px; } .workflow-film-controls { padding:9px 11px 12px; gap: 4px 9px; } .workflow-film-chapters { grid-template-columns:repeat(5,minmax(0,1fr)); gap:5px; } .workflow-film-chapter { min-height:48px; font-size:12px; padding:3px 0; } }
+@media(max-width: 440px) { .workflow-film-heading h2 { font-size: clamp(2.5rem,10vw,3.1rem); } .workflow-film-caption { padding: 11px; } .workflow-film-next > div:last-child, .workflow-film-next [data-slot="button"] { width:100%; } .workflow-film-next [data-slot="button"] { justify-content:space-between; } }
+@media(prefers-reduced-motion: reduce) { .workflow-film-scene-copy { animation:none; } }

@@ -1,0 +1,86 @@
+chart: 1
+title: Cycle time varies more at one production line.
+form: box
+data:
+  columns:
+    - key: category
+      label: Category
+      type: text
+    - key: s0
+      label: Line A
+      type: number
+      unit: min
+    - key: s1
+      label: Line B
+      type: number
+      unit: min
+    - key: s2
+      label: Line C
+      type: number
+      unit: min
+  rows:
+    - - "1"
+      - 14
+      - 12
+      - 10
+    - - "2"
+      - 16
+      - 13
+      - 18
+    - - "3"
+      - 17
+      - 17
+      - 23
+    - - "4"
+      - 15
+      - 16
+      - 12
+    - - "5"
+      - 14
+      - 15
+      - 16
+    - - "6"
+      - 18
+      - 19
+      - 27
+    - - "7"
+      - 16
+      - 14
+      - 19
+    - - "8"
+      - 17
+      - 16
+      - 28
+    - - "9"
+      - 16
+      - 17
+      - 17
+    - - "10"
+      - 15
+      - 18
+      - 31
+    - - "11"
+      - 14
+      - 20
+      - 14
+    - - "12"
+      - 16
+      - 15
+      - 26
+encoding:
+  x: category
+  y:
+    - s0
+    - s1
+    - s2
+text:
+  headline:
+    text: Cycle time varies more at one production line.
+  subheader:
+    text: Twelve readings from three lines, minutes per operation.
+  source:
+    text: "Source: fictional box plot example."
+parts:
+  - id: chart
+    kind: chart
+    width: full
