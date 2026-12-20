@@ -1,6 +1,7 @@
 import { useId, type CSSProperties } from "react";
 import { Bot, UserRound, GitBranch, FileText, Presentation, LayoutGrid, Check } from "lucide-react";
 import { exposures, temperatures, thermalRuns, passMark } from "./MissionChart";
+import { BASE } from "./base";
 
 const ink = "var(--primary-foreground)";
 const accent = "var(--primary)";
@@ -147,7 +148,7 @@ function StoryPlane({ shade }: { shade: string }) {
       <rect x={6} y={7} width={241} height={138} rx={4} fill={ink} opacity={.09}/>
       <rect width={241} height={138} rx={4} fill={paper} stroke={ink} strokeOpacity={.66}/>
       <rect x={7} y={7} width={227} height={109} rx={2} fill={ink}/>
-      <image href="/assets/mission/first-light.webp" x={7} y={7} width={227} height={109} opacity={.73} preserveAspectRatio="xMidYMid slice"/>
+      <image href={`${BASE}assets/mission/first-light.webp`} x={7} y={7} width={227} height={109} opacity={.73} preserveAspectRatio="xMidYMid slice"/>
       <path d="M7 7h132v109H7Z" fill={`url(#${shade})`} />
       <text x={16} y={25} fontSize={10} fill={accent} fontWeight={650}>FIRST LIGHT</text>
       <text x={16} y={59} fontSize={36} fontWeight={760} fill={accent}>2s</text>

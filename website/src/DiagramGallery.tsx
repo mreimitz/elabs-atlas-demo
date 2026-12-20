@@ -2,8 +2,9 @@ import { useEffect, useId, useState } from "react";
 import { ArrowDownToLine, ArrowRight, BookOpen, Check, ChevronLeft, ChevronRight, Clipboard, Maximize2, Network } from "lucide-react";
 import { Button, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@elabs-ai/components-ui";
 import "./diagram-gallery.css";
+import { BASE } from "./base";
 
-const assetRoot = "/assets/gallery/diagrams/";
+const assetRoot = `${BASE}assets/gallery/diagrams/`;
 
 type Capture = { file: string; alt: string; caption: string };
 type ViewOption = { label: string; captures: Capture[]; source?: string; authoring?: string; dark?: boolean };

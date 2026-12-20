@@ -3,13 +3,14 @@ import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BarChart3, Check, Clipb
 import { Button, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@elabs-ai/components-ui";
 import { links } from "./content";
 import "./live-workflow.css";
+import { BASE } from "./base";
 
 type Revision = 1 | 2;
 type ViewMode = "live" | "pinned";
 type Scene = 0 | 1 | 2;
 type Detour = "outage" | "routing" | null;
-const diagramImage = (revision: Revision) => `/assets/gallery/diagrams/checkout-v${revision}.webp`;
-const chartImage = "/assets/gallery/charts/checkout-replay.webp";
+const diagramImage = (revision: Revision) => `${BASE}assets/gallery/diagrams/checkout-v${revision}.webp`;
+const chartImage = `${BASE}assets/gallery/charts/checkout-replay.webp`;
 const actions = ["Build", "Publish", "Reuse", "Update"];
 const sceneNames = ["The plan", "Routing diagram", "Recovery chart"];
 
@@ -197,12 +198,12 @@ export function LiveWorkflow() {
               <div className="workflow-source-heading"><div><span>Diagram · standalone asset</span><h4>Checkout routing</h4></div><ArtifactExpand title="Checkout routing diagram" description={`Native Atlas rendering of shared diagram revision ${revision}.`}><DiagramVisual revision={revision}/></ArtifactExpand></div>
               <DiagramVisual revision={revision}/>
               {placed && <div className="workflow-source-change"><span>{complete ? "Published source change" : "Proposed source change"}</span><code>{"router -> backup: { label: On timeout, emphasis: focal }"}</code></div>}
-              <div className="workflow-source-footer"><span><GitBranch size={15}/> Source v{revision}</span><a href={`/assets/gallery/diagrams/checkout-v${revision}.yaml`} download>Source YAML <ArrowUpRight size={14}/></a></div>
+              <div className="workflow-source-footer"><span><GitBranch size={15}/> Source v{revision}</span><a href={`${BASE}assets/gallery/diagrams/checkout-v${revision}.yaml`} download>Source YAML <ArrowUpRight size={14}/></a></div>
             </section>
             <section className="workflow-source-asset" aria-label="Shared recovery test chart">
               <div className="workflow-source-heading"><div><span>Chart · standalone asset</span><h4>Recovery replay</h4></div><ArtifactExpand title="Recovery replay chart" description="Native Atlas rendering of the fictional checkout test chart."><ChartVisual/></ArtifactExpand></div>
               <ChartVisual/>
-              <div className="workflow-source-footer"><span><BarChart3 size={15}/> 8 test checkpoints</span><a href="/assets/gallery/charts/checkout-replay.yaml" download>Source YAML <ArrowUpRight size={14}/></a></div>
+              <div className="workflow-source-footer"><span><BarChart3 size={15}/> 8 test checkpoints</span><a href={`${BASE}assets/gallery/charts/checkout-replay.yaml`} download>Source YAML <ArrowUpRight size={14}/></a></div>
             </section>
           </div>
           <div className="workflow-output-column">

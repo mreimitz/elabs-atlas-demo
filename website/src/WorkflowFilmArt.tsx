@@ -1,13 +1,14 @@
 import { useId, type ReactNode } from "react";
 import { Bot, Check, FileText, GitBranch, Link2, LockKeyhole, Presentation, UserRound, ChartNoAxesCombined } from "lucide-react";
+import { BASE } from "./base";
 
 const ink = "var(--primary-foreground)";
 const paper = "var(--card)";
 const lime = "var(--primary)";
 const muted = "var(--foreground-2)";
 const blue = "var(--chart-2)";
-const diagram = (revision: 1 | 2) => `/assets/gallery/diagrams/checkout-v${revision}.webp`;
-const chart = "/assets/gallery/charts/checkout-replay.webp";
+const diagram = (revision: 1 | 2) => `${BASE}assets/gallery/diagrams/checkout-v${revision}.webp`;
+const chart = `${BASE}assets/gallery/charts/checkout-replay.webp`;
 const clamp = (n: number) => Math.max(0, Math.min(1, n));
 const beat = (t: number, start: number, end: number) => {
   const p = clamp((t - start) / (end - start));

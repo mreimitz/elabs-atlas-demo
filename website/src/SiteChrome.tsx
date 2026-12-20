@@ -4,11 +4,12 @@ import { Button } from "@elabs-ai/components-ui";
 import { BrandLogo } from "@elabs-ai/components-icons";
 import { links } from "./content";
 import "./narrative-rebuild.css";
+import { BASE } from "./base";
 
 export function Header({ page = "home" }: { page?: "home" | "examples" | "start" }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuToggle = useRef<HTMLButtonElement>(null);
-  const home = page === "home" ? "" : "/";
+  const home = page === "home" ? "" : BASE;
   const nav = [
     { label: "Public tour", href: `${home}#live-workflow` },
     { label: "Examples", href: links.examples, current: page === "examples" },
@@ -18,7 +19,7 @@ export function Header({ page = "home" }: { page?: "home" | "examples" | "start"
 
   return <header className="site-header" onKeyDown={event => { if (menuOpen && event.key === "Escape") { setMenuOpen(false); menuToggle.current?.focus(); } }}>
     <div className="site-nav page-width">
-      <a className="brand-link focus-ring" href={page === "home" ? "#top" : "/"} aria-label="Atlas home">
+      <a className="brand-link focus-ring" href={page === "home" ? "#top" : BASE} aria-label="Atlas home">
         <BrandLogo variant="mark" height={39} aria-hidden="true" title="Atlas" /><span>Atlas</span>
       </a>
       <nav aria-label="Primary navigation" className="desktop-nav">
@@ -40,7 +41,7 @@ export function Header({ page = "home" }: { page?: "home" | "examples" | "start"
 
 export function Footer({ page = "home" }: { page?: "home" | "examples" | "start" }) {
   return <footer className="site-footer page-width">
-    <div className="footer-brand"><a href={page === "home" ? "#top" : "/"} className="brand-link focus-ring"><BrandLogo variant="mark" height={34} aria-hidden="true" title="Atlas" /><span>Atlas</span></a><p>Open-source knowledge that belongs to you.</p></div>
+    <div className="footer-brand"><a href={page === "home" ? "#top" : BASE} className="brand-link focus-ring"><BrandLogo variant="mark" height={34} aria-hidden="true" title="Atlas" /><span>Atlas</span></a><p>Open-source knowledge that belongs to you.</p></div>
     <div className="footer-links"><a href={links.examples}><BookOpen size={17} /> Examples</a><a href={links.getStarted}>Get started</a><a href={links.github}><Github size={17} /> Source code</a><a href={links.install}>Deployment docs</a><a href={`${links.github}/blob/main/LICENSE`}>Apache 2.0</a><a href="https://elabs-ai.com/">Built with Elabs components</a></div>
     <div className="footer-sign-in"><Button variant="outline" asChild className="sign-in-link"><a href={links.app}><span>Workspace sign-in<small>Invitation only</small></span><ArrowUpRight size={15} /></a></Button></div>
   </footer>;

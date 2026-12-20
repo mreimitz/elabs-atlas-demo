@@ -9,6 +9,7 @@ import { MissionStory } from "./MissionStory";
 import { temperatures, exposures, thermalRuns, passMark } from "./MissionChart";
 import rawRecipes from "./examples-data.json";
 import "./artifact-gallery.css";
+import { BASE } from "./base";
 
 type Exhibit = { name: string; subtitle: string; title: string; description: string; prompt: string };
 
@@ -89,7 +90,7 @@ function FieldGuide() {
           <span>Illustrated service overview</span>
         </div>
         <figure>
-          <img src="/assets/examples/repair-teardown-dark.jpg" alt="Exploded native Atlas illustration of a fictional repairable handheld with separate display, battery, logic board and charging module." loading="lazy"/>
+          <img src={`${BASE}assets/examples/repair-teardown-dark.jpg`} alt="Exploded native Atlas illustration of a fictional repairable handheld with separate display, battery, logic board and charging module." loading="lazy"/>
           <figcaption><span>Fig. 01 · Serviceable assembly</span><FigureLink>Illustration reference</FigureLink></figcaption>
         </figure>
         <p>Design the return, repair and reuse path into the device itself. Separate assemblies allow the service team to inspect individual parts and record the next action.</p>
@@ -104,7 +105,7 @@ function FieldGuide() {
           <div><span>C</span><div><strong>Charging module</strong><p>Assess the connection and verify the repair.</p></div></div>
         </div>
         <figure className="artifact-manual-process">
-          <img src="/assets/examples/repair-flow.jpg" alt="Native Atlas process diagram for intake, safety assessment, repair, verification, rework and final return, reuse or recycling." loading="lazy"/>
+          <img src={`${BASE}assets/examples/repair-flow.jpg`} alt="Native Atlas process diagram for intake, safety assessment, repair, verification, rework and final return, reuse or recycling." loading="lazy"/>
           <figcaption><span>Fig. 02 · Repair workflow</span><FigureLink>Diagram reference</FigureLink></figcaption>
         </figure>
         <blockquote><strong>Verification before release.</strong> If a retest fails, record the exception. Route unsafe devices to an approved recycler.</blockquote>
@@ -136,7 +137,7 @@ function DecisionBrief() {
         <h3>Open three.<br/>Hold East.</h3>
         <p className="artifact-decision-summary">At 05:50, North, West and Central have each cleared all eight checks. East has cleared six. Authorize the three ready corridors and retain the East hold.</p>
         <figure className="artifact-decision-chart">
-          <img src="/assets/examples/rail-readiness.jpg" alt="Native Atlas chart showing North, West and Central reaching eight checks, while East rises to six and stops." loading="lazy"/>
+          <img src={`${BASE}assets/examples/rail-readiness.jpg`} alt="Native Atlas chart showing North, West and Central reaching eight checks, while East rises to six and stops." loading="lazy"/>
           <figcaption><span>Fig. 01 · 05:05–05:50 release evidence</span><FigureLink>Chart reference</FigureLink></figcaption>
         </figure>
         <div className="artifact-decision-action">
@@ -220,7 +221,7 @@ function GalleryStoryPlayer({ story }: { story: SampleStory }) {
   return <section className="artifact-story-player" aria-label={story.name + " story player"}>
     <div className="artifact-story-meta"><span><Presentation size={17} aria-hidden="true"/> {story.name} · Story</span></div>
     <article className={"artifact-story-scene artifact-story-" + slide.type} data-theme="dark" key={detour ?? index}>
-      {slide.type === "cover" && slide.image && <div className="artifact-story-hero-art"><img src={"/assets/examples/" + slide.image} alt={slide.alt} loading="lazy"/></div>}
+      {slide.type === "cover" && slide.image && <div className="artifact-story-hero-art"><img src={`${BASE}assets/examples/` + slide.image} alt={slide.alt} loading="lazy"/></div>}
       <div className="artifact-story-text">
         <span className="artifact-story-kicker">{slide.kicker}</span>
         {slide.metric && <div className="artifact-story-stat"><strong>{slide.metric}</strong><span>{slide.metricLabel}</span></div>}
@@ -228,7 +229,7 @@ function GalleryStoryPlayer({ story }: { story: SampleStory }) {
         <p>{slide.body}</p>
         {slide.secondary && <div className="artifact-story-secondary"><strong>{slide.secondary.value}</strong><span>{slide.secondary.label}</span></div>}
       </div>
-      {slide.type === "visual" && slide.image && <figure className="artifact-story-figure"><img src={"/assets/examples/" + slide.image} alt={slide.alt} loading="lazy"/><figcaption><Link2 size={14} aria-hidden="true"/>{slide.asset} · Atlas source asset</figcaption></figure>}
+      {slide.type === "visual" && slide.image && <figure className="artifact-story-figure"><img src={`${BASE}assets/examples/` + slide.image} alt={slide.alt} loading="lazy"/><figcaption><Link2 size={14} aria-hidden="true"/>{slide.asset} · Atlas source asset</figcaption></figure>}
       {showDetour && <div className="artifact-story-detour"><Button ref={triggerRef} type="button" variant="outline" onClick={() => setDetour(slide.detour!)}><CornerDownRight size={17} aria-hidden="true"/>{story.detours[slide.detour!].name}<ArrowRight size={17} aria-hidden="true"/></Button></div>}
     </article>
     <div className="artifact-story-navigation">

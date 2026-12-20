@@ -2,7 +2,7 @@
 
 This repository is a working **Atlas edition**: an organization pack plus a declaration that pins one released Atlas, built into one container image. It runs at <https://atlas.elabs-ai.com> on Vercel's Container Runtime (beta) with a Neon PostgreSQL database.
 
-The repository also contains a standalone [public Atlas website](website/README.md). It introduces Atlas and presents interactive examples without a visitor account. It is built and hosted separately from the authenticated workspace.
+The repository also contains a standalone [public Atlas website](website/README.md). It introduces Atlas and presents interactive examples without a visitor account. It is built and deployed separately from the authenticated workspace, and served on the same address at <https://atlas.elabs-ai.com/welcome/>.
 
 It is also a tutorial. Follow the steps below to make your own edition repository. Nothing here contains Atlas source code. The build pulls the released Atlas builder image by digest, and the pack in `pack/atlas-demo/` is the only thing this repository adds.
 
@@ -26,10 +26,11 @@ It is also a tutorial. Follow the steps below to make your own edition repositor
 | `Dockerfile`, `.dockerignore`      | The edition image (two stages: the builder builds the pack, the runtime runs it). Unchanged template. |
 | `build.sh`, `smoke.sh`, `push.sh`  | Steps 1–4 of the edition contract: check and build, start and answer ready, push.                  |
 | `deploy/deploy.sh`                 | Step 5, the deploy kit: `./deploy/deploy.sh <target>`.                                             |
-| `deploy/vercel/`                   | **The target this edition uses**: database jobs, candidate deployment, check, promote. `env.example` lists every key. |
+| `deploy/vercel/`                   | **The target this edition uses**: database jobs, candidate deployment, check, promote. `env.example` lists every key. `website.sh` deploys the public website, which the workspace serves under `/welcome/`. |
 | `deploy/compose/`                  | The reference target on one machine. Kept because `smoke.sh` uses it for step 3.                   |
 | `scripts/smoke-env.sh`             | Writes a throwaway env file so `smoke.sh` runs on a CI runner.                                    |
 | `.github/workflows/release.yml`    | Push to `main` or manual dispatch: build, smoke, push to ghcr.io, deploy to Vercel.                |
+| `.github/workflows/website-release.yml` | Push to `main` touching `website/`, or manual dispatch: build, test and deploy the public website. |
 | `.github/workflows/check.yml`      | Pull requests: check and build only. No secrets.                                                   |
 | `.github/workflows/daily-jobs.yml` | Once a day: `POST /internal/jobs/run-due` (Atlas's daily jobs, since the container sleeps).        |
 | `docs/dg-404-vercel-results.md`    | What was observed running Atlas on Vercel (cold start, stream cut, daily jobs, fit).              |

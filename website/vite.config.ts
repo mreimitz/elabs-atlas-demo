@@ -3,7 +3,11 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath } from "node:url";
 
+/** The public site is served under this path of the Atlas workspace's address (atlas.elabs-ai.com/welcome/). */
+export const siteBase = "/welcome/";
+
 export default defineConfig(({ isSsrBuild }) => ({
+  base: siteBase,
   plugins: [react(), tailwindcss()],
   publicDir: isSsrBuild ? false : "public",
   ssr: { noExternal: [/^@elabs-ai\//] },

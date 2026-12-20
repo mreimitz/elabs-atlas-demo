@@ -9,8 +9,9 @@ import { MissionTour } from "./MissionTour";
 import { LiveWorkflow } from "./LiveWorkflow";
 import { WorkflowFilm } from "./WorkflowFilm";
 import { atlasRelease, example, links } from "./content";
+import { BASE } from "./base";
 
-const proof = (filename: string) => `/assets/example-proof/${filename}`;
+const proof = (filename: string) => `${BASE}assets/example-proof/${filename}`;
 
 function DesignProof() {
   return <div className="organization-design">

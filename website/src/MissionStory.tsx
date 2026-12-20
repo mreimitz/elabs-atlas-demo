@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, GitBranch, CornerDownRight, ScanLine, Presentati
 import { Button } from "@elabs-ai/components-ui";
 import { ThermalChart, passMark, temperatures, thermalRuns, type MissionRevision } from "./MissionChart";
 import "./mission-story.css";
+import { BASE } from "./base";
 
 const storyScenes = ["The decision", "The evidence", "The first image"] as const;
 type Detour = "exposure" | "camera";
@@ -90,9 +91,9 @@ export function MissionStory({ revision, onInspectChart }: { revision: MissionRe
         <ExposureComparison revision={revision} />
       </article> : detour === "camera" ? <article key="camera" className="mission-scene mission-scene-camera" data-theme="light">
         <div className="mission-scene-camera-copy"><span className="mission-scene-kicker">Engineering detour</span><h3>Inside the camera.</h3><p>From the lens and pixel array to the processor and downlink, every captured frame travels through the imaging payload.</p><dl className="mission-camera-spec"><div><dt>01</dt><dd>Gather light</dd></div><div><dt>02</dt><dd>Record pixels</dd></div><div><dt>03–04</dt><dd>Process and transmit</dd></div></dl><span className="mission-source-caption"><ScanLine size={15} aria-hidden="true" /> Illustration asset in Atlas</span></div>
-        <figure className="mission-camera-drawing"><img src="/assets/examples/imaging-payload-light.jpg" alt="Actual Atlas exploded technical illustration of the imaging payload, annotated with lens, pixel array, frame processor and downlink ports" /></figure>
+        <figure className="mission-camera-drawing"><img src={`${BASE}assets/examples/imaging-payload-light.jpg`} alt="Actual Atlas exploded technical illustration of the imaging payload, annotated with lens, pixel array, frame processor and downlink ports" /></figure>
       </article> : scene === 0 ? <article key="decision" className="mission-scene mission-scene-decision">
-        <div className="mission-scene-decision-art"><img src="/assets/mission/first-light.webp" alt="Illustration of the fictional First Light imaging satellite above Earth" /></div>
+        <div className="mission-scene-decision-art"><img src={`${BASE}assets/mission/first-light.webp`} alt="Illustration of the fictional First Light imaging satellite above Earth" /></div>
         <div className="mission-scene-decision-copy"><span className="mission-scene-kicker">First Light · Exposure decision</span><h3><span className="mission-story-stat">2<span>s</span></span><span className="mission-decision-title">{completed ? "Ready across every test temperature." : "The leading exposure candidate."}</span></h3><p>{completed ? "All five temperatures meet the qualification threshold at a two-second exposure." : "Four completed temperature runs meet the pass mark. The final +25°C test will confirm the setting."}</p><div className="mission-qualification-mark"><span>{tested}/5</span><div><strong>Thermal tests passed</strong><small>{completed ? "−15°C to +25°C" : "+25°C pending"}</small></div></div></div>
         <div className="mission-scene-actions">{detourButton("exposure")}{detourButton("camera")}</div>
       </article> : scene === 1 ? <article key="evidence" className="mission-scene mission-scene-evidence" data-theme="light">
@@ -101,7 +102,7 @@ export function MissionStory({ revision, onInspectChart }: { revision: MissionRe
         <footer><span className="mission-source-caption"><Link2 size={15} aria-hidden="true" /> Linked chart · v{revision}</span><div>{detourButton("exposure")}{onInspectChart && <Button variant="ghost" type="button" onClick={onInspectChart}>Inspect source chart <ArrowRight size={15} /></Button>}</div></footer>
       </article> : <article key="first-image" className="mission-scene mission-scene-architecture">
         <header><span className="mission-scene-kicker">From capture to catalogue</span><h3>A trustworthy first image.</h3><p>Capture, preserve, validate, publish. A quality gate checks every image and sends exceptions for review.</p></header>
-        <figure className="mission-scene-architecture-figure"><img src="/assets/examples/orbit-architecture.jpg" alt="Actual Atlas architecture diagram showing the spacecraft, ground station, processing and science access, with the image quality gate highlighted" /></figure>
+        <figure className="mission-scene-architecture-figure"><img src={`${BASE}assets/examples/orbit-architecture.jpg`} alt="Actual Atlas architecture diagram showing the spacecraft, ground station, processing and science access, with the image quality gate highlighted" /></figure>
         <footer><span className="mission-source-caption"><GitBranch size={15} aria-hidden="true" /> Architecture diagram asset in Atlas</span>{detourButton("camera")}</footer>
       </article>}
     </div>

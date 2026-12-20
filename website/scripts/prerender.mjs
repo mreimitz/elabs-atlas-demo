@@ -1,7 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { pages } from "../.prerender/prerender.js";
+import { base, pages } from "../.prerender/prerender.js";
 
 const dist = fileURLToPath(new URL("../dist/", import.meta.url));
 
@@ -47,7 +47,7 @@ for (const page of pages) {
 
 const robots = ["User-agent: *", "Allow: /"];
 if (origin) {
-  robots.push(`Sitemap: ${new URL("/sitemap.xml", origin).href}`);
+  robots.push(`Sitemap: ${new URL(`${base}sitemap.xml`, origin).href}`);
   const urls = pages.map(page => `  <url><loc>${escapeAttribute(new URL(page.route, origin).href)}</loc></url>`);
   await writeFile(resolve(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`);
 }

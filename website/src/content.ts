@@ -2,6 +2,7 @@ import {
   ChartNoAxesCombined, FileText, GitBranch, Image as ImageIcon,
   LayoutGrid, Presentation, Shapes, Table2,
 } from "lucide-react";
+import { BASE } from "./base";
 
 export const atlasRelease = {
   version: "0.1.0-rc.5",
@@ -16,8 +17,8 @@ export const links = {
   install: `${repository}/blob/main/docs/run-and-deploy.md`,
   quickstart: `${repository}/blob/main/docs/run-and-deploy.md#try-atlas-on-docker-desktop-published-images`,
   app: "https://atlas.elabs-ai.com/",
-  examples: "/examples/",
-  getStarted: "/get-started/",
+  examples: `${BASE}examples/`,
+  getStarted: `${BASE}get-started/`,
   release: `${repository}/blob/main/docs/releases/${atlasRelease.version}/release-note.md`,
   releaseManifest: `${repository}/blob/main/docs/releases/${atlasRelease.version}/release-manifest.json`,
   mcpSetup: `${releasedDocs}/managed-mcp.md#client-setup`,
@@ -27,8 +28,8 @@ export const links = {
   edition: "https://github.com/mreimitz/elabs-atlas-demo",
 };
 
-export const example = (file: string) => `/assets/examples/${file}`;
-export const exampleThumbnail = (file: string, size: 360 | 720 = 720) => `/assets/thumbnails/${file.replace(/\.[^.]+$/, "")}-${size}.webp`;
+export const example = (file: string) => `${BASE}assets/examples/${file}`;
+export const exampleThumbnail = (file: string, size: 360 | 720 = 720) => `${BASE}assets/thumbnails/${file.replace(/\.[^.]+$/, "")}-${size}.webp`;
 export const setupForExample = (recipe: string) => `${links.getStarted}?example=${encodeURIComponent(recipe)}`;
 
 

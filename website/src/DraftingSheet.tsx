@@ -1,3 +1,5 @@
+import { BASE } from "./base";
+
 /** Registration marks echo the ruled sheet in Atlas Home and sign-in. */
 function RegistrationTarget({ className }: { className: string }) {
   return <svg className={className} aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke="currentColor" strokeWidth="1">
@@ -23,8 +25,8 @@ export function DraftingSheet({ className = "" }: { className?: string }) {
 export function AtlasArchitectureBlueprint() {
   return <figure className="closing-blueprint blueprint-paper">
     <picture>
-      <source media="(max-width: 560px)" srcSet="/assets/brand/atlas-blueprint-detail.svg" />
-      <img src="/assets/brand/atlas-blueprint.svg" alt="Atlas blueprint of YAML compiling into an architecture linking sources, an engine, apps and people." loading="lazy" width="520" height="400" />
+      <source media="(max-width: 560px)" srcSet={`${BASE}assets/brand/atlas-blueprint-detail.svg`} />
+      <img src={`${BASE}assets/brand/atlas-blueprint.svg`} alt="Atlas blueprint of YAML compiling into an architecture linking sources, an engine, apps and people." loading="lazy" width="520" height="400" />
     </picture>
   </figure>;
 }

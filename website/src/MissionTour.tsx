@@ -7,6 +7,7 @@ import { MissionStory } from "./MissionStory";
 import { DraftingSheet } from "./DraftingSheet";
 import { example, links } from "./content";
 import "./mission-tour.css";
+import { BASE } from "./base";
 
 const steps = ["Build", "Publish", "Reuse", "Share", "Update"];
 type Output = "chart" | "document" | "story" | "board";
@@ -184,7 +185,7 @@ export function MissionTour() {
     <DraftingSheet />
     <div className="page-width mission-tour-shell">
       <div className="mission-cover">
-        <img src="/assets/mission/first-light.webp" alt="Fictional Earth-observation satellite illuminated above the blue curve of the Earth" width={1440} height={810} loading="lazy" />
+        <img src={`${BASE}assets/mission/first-light.webp`} alt="Fictional Earth-observation satellite illuminated above the blue curve of the Earth" width={1440} height={810} loading="lazy" />
         <div className="mission-cover-copy">
           <p className="mission-cover-label">First Light · The interactive Atlas tour</p>
           <h2 id="mission-tour-title">Build a mission<br/><span>briefing.</span></h2>

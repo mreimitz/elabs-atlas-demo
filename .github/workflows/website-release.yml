@@ -1,0 +1,50 @@
+# The public website (website/) to Vercel, at https://atlas.elabs-ai.com/welcome/.
+#
+# Triggers: a push to main that touches the website, and a manual dispatch ONLY. Never
+# pull_request or pull_request_target: this job holds VERCEL_TOKEN from the GitHub environment
+# `production`. Pull requests run website-check.yml instead, which has no secrets.
+#
+# The website is its own static Vercel project (deploy/vercel/settings.json, websiteProject).
+# The workspace deployment (release.yml, deploy/vercel/deploy.sh) passes /welcome/ through to
+# it, so a website-only change never rebuilds or redeploys the workspace.
+name: Website release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'website/**'
+      - 'pack/atlas-demo/theme/**'
+      - 'deploy/vercel/website.sh'
+      - 'deploy/vercel/settings.json'
+      - '.github/workflows/website-release.yml'
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: website-release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    environment: production
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@11.8.0 vercel@69.0.0
+      - name: Build for atlas.elabs-ai.com/welcome/
+        working-directory: website
+        run: |
+          pnpm install --frozen-lockfile
+          ATLAS_PUBLIC_SITE_URL="$(sed -n 's/^[[:space:]]*"origin":[[:space:]]*"\([^"]*\)".*/\1/p' ../deploy/vercel/settings.json)" pnpm build
+      - name: Browser tests
+        working-directory: website
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          pnpm test
+      - name: Deploy and check
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: ./deploy/vercel/website.sh --skip-build

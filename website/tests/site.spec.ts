@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("the animated Atlas blueprint can be paused and respects motion preferences", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/");
+  await page.goto("/welcome/");
   const blueprint = page.getByRole("img", { name: /A living Atlas blueprint/ });
   await expect(blueprint).toBeVisible();
   const particle = blueprint.locator(".living-drawing-wide .living-particle").first();
@@ -29,7 +29,7 @@ test("the animated Atlas blueprint can be paused and respects motion preferences
 
 test("the homepage workflow film plays, seeks, pauses and respects motion preferences", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/#how-it-works");
+  await page.goto("/welcome/#how-it-works");
   const film = page.getByRole("figure", { name: "Illustrated Atlas workflow film" });
   const seek = film.getByRole("slider", { name: "Seek through illustrated workflow" });
   await expect.poll(async () => Number(await seek.inputValue())).toBeGreaterThan(.05);
@@ -53,7 +53,7 @@ test("the homepage workflow film plays, seeks, pauses and respects motion prefer
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(film.getByRole("button", { name: "Play workflow film" })).toBeVisible();
-  await page.goto("/#how-it-works");
+  await page.goto("/welcome/#how-it-works");
   await page.reload();
   await expect(film.getByRole("button", { name: "Play workflow film" })).toBeVisible();
   const still = await seek.inputValue();
@@ -75,7 +75,7 @@ test("the mission tour builds, publishes, reuses and shares a chart", async ({ p
   const errors: string[] = [];
   page.on("pageerror", error => errors.push(error.message));
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/#shared-asset");
+  await page.goto("/welcome/#shared-asset");
   const tour = page.locator("#shared-asset");
   await expect(tour.getByRole("heading", { name: /Build a mission briefing/ })).toBeVisible();
   await tour.getByRole("button", { name: "Start building" }).click();
@@ -111,7 +111,7 @@ test("the mission tour builds, publishes, reuses and shares a chart", async ({ p
 
 test("native diagram gallery switches forms, lenses, walkthrough steps and copyable sources", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/#assets");
+  await page.goto("/welcome/#assets");
   const library = page.locator("#assets");
   await expect(library.getByRole("heading", { name: "Diagram forms" })).toBeVisible();
   await library.getByRole("button", { name: "Visual lens", exact: true }).click();
@@ -132,7 +132,7 @@ test("native diagram gallery switches forms, lenses, walkthrough steps and copya
 
 test("native chart forms are explorable and their sources are copyable from the examples page", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/examples/?asset=charts#assets");
+  await page.goto("/welcome/examples/?asset=charts#assets");
   const gallery = page.locator(".chart-gallery");
   await expect(gallery).toBeVisible();
   await gallery.getByRole("button", { name: /^Comparisons/ }).click();
@@ -150,7 +150,7 @@ test("native chart forms are explorable and their sources are copyable from the 
 });
 
 test("table use cases expose named views, sort, search and sample exports", async ({ page }) => {
-  await page.goto("/#assets");
+  await page.goto("/welcome/#assets");
   const library = page.locator("#assets");
   await library.getByRole("tab", { name: /Tables/ }).click();
   const thermal = library.getByRole("table", { name: "Thermal test results records" });
@@ -178,7 +178,7 @@ test("table use cases expose named views, sort, search and sample exports", asyn
 
 test("editing one source redraws the document and story live references together", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/#live-workflow");
+  await page.goto("/welcome/#live-workflow");
   const flow = page.locator("#live-workflow");
   await expect(flow.getByLabel("Peak checkout readiness plan document")).toContainText("Preview · Diagram v1");
   await flow.getByRole("button", { name: "Create diagram & chart" }).click();
@@ -211,7 +211,7 @@ test("editing one source redraws the document and story live references together
 
 test("mobile navigation works without horizontal overflow", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
+  await page.goto("/welcome/");
   const menuToggle = page.getByRole("button", { name: "Open navigation" });
   await menuToggle.click();
   await page.getByRole("navigation", { name: "Mobile navigation" }).getByRole("link", { name: "Public tour" }).focus();
@@ -242,7 +242,7 @@ test("mobile navigation works without horizontal overflow", async ({ page }) => 
 
 test("examples page supports workflows, search, preview views and copying a prompt", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/");
+  await page.goto("/welcome/");
   await page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: "Examples" }).click();
   await expect(page).toHaveURL(/\/examples\/$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("What will you make next?");
@@ -270,7 +270,7 @@ test("examples page supports workflows, search, preview views and copying a prom
 
 test("examples page fits mobile and links to the table preview", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/examples/");
+  await page.goto("/welcome/examples/");
   await page.getByRole("button", { name: "Explore The 06:00 decision", exact: true }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.keyboard.press("Escape");
@@ -281,7 +281,7 @@ test("examples page fits mobile and links to the table preview", async ({ page }
 });
 
 test("direct examples and type filters help visitors find reusable assets", async ({ page }) => {
-  await page.goto("/examples/?example=rail-chart");
+  await page.goto("/welcome/examples/?example=rail-chart");
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
   await expect(dialog.getByRole("heading", { name: "Three corridors cleared. East stopped at six." })).toBeVisible();
@@ -297,7 +297,7 @@ test("direct examples and type filters help visitors find reusable assets", asyn
 test("both public pages fit at narrow and intermediate widths", async ({ page }) => {
   for (const width of [320, 390, 768, 1280]) {
     await page.setViewportSize({ width, height: 800 });
-    for (const path of ["/", "/examples/", "/get-started/"]) {
+    for (const path of ["/welcome/", "/welcome/examples/", "/welcome/get-started/"]) {
       await page.goto(path);
       expect(await page.evaluate(() => document.documentElement.scrollWidth), path + " at " + width).toBe(width);
     }
@@ -306,7 +306,7 @@ test("both public pages fit at narrow and intermediate widths", async ({ page })
 
 test("one approved source update reaches the board and is available to refresh pinned deliverables", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/?tour=briefing#shared-asset");
+  await page.goto("/welcome/?tour=briefing#shared-asset");
   const tour = page.locator("#shared-asset");
   await tour.getByRole("button", { name: "Share with mission team" }).click();
   await tour.getByRole("button", { name: "Add final thermal test" }).click();
@@ -343,11 +343,11 @@ test("one approved source update reaches the board and is available to refresh p
 
 test("the rail recipe exposes exact data and preserves the setup return path", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/examples/?example=rail-chart");
+  await page.goto("/welcome/examples/?example=rail-chart");
   const modal = page.getByRole("dialog");
   await modal.getByRole("slider", { name: "Checkpoint" }).press("Home");
   await expect(modal.getByRole("slider", { name: "Checkpoint" })).toHaveAttribute("aria-valuetext", "05:05");
-  const csv = await page.request.get("/assets/data/rail-readiness.csv");
+  const csv = await page.request.get("/welcome/assets/data/rail-readiness.csv");
   expect(csv.ok()).toBe(true);
   expect(await csv.text()).toContain("05:50,8,8,8,6");
   await modal.getByRole("button", { name: "Next: Make the 06:00 call" }).click();
@@ -356,14 +356,14 @@ test("the rail recipe exposes exact data and preserves the setup return path", a
   await expect(modal.getByRole("textbox", { name: "Prompt for The decision people can audit tomorrow" })).toHaveValue(/12.minute/);
   await modal.getByRole("link", { name: "Set up Atlas and connect your AI" }).click();
   await expect(page).toHaveURL(/\/get-started\/\?example=rail-document$/);
-  await expect(page.getByRole("link", { name: "Return to recipe" })).toHaveAttribute("href", "/examples/?example=rail-document");
+  await expect(page.getByRole("link", { name: "Return to recipe" })).toHaveAttribute("href", "/welcome/examples/?example=rail-document");
   await page.getByRole("link", { name: "Return to recipe" }).click();
   await expect(page.getByRole("dialog").getByRole("heading", { name: "The decision people can audit tomorrow" })).toBeVisible();
 });
 
 test("getting started has a copyable first prompt and distinct deployment pathways", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/get-started/");
+  await page.goto("/welcome/get-started/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Create your first Atlas asset.");
   await expect(page.getByText("Single owner · No sign-in")).toBeVisible();
   await expect(page.getByText("Managed deployment", { exact: true })).toBeVisible();
@@ -377,16 +377,34 @@ test("public pages prerender real content before JavaScript runs", async ({ brow
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   for (const [route, heading] of [
-    ["/", "Your work with AI belongs to you."],
-    ["/examples/", "What will you make next?"],
-    ["/get-started/", "Create your first Atlas asset."],
+    ["/welcome/", "Your work with AI belongs to you."],
+    ["/welcome/examples/", "What will you make next?"],
+    ["/welcome/get-started/", "Create your first Atlas asset."],
   ]) {
     await page.goto(route);
     await expect(page.locator("#root")).toHaveAttribute("data-prerendered", "true");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(heading);
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /\/assets\/examples\//);
   }
-  await page.goto("/examples/");
+  await page.goto("/welcome/examples/");
   await expect(page.locator(".recipe-card")).toHaveCount(25);
   await context.close();
+});
+
+test("every page loads its files from under the /welcome/ sub-page", async ({ page }) => {
+  // The site shares atlas.elabs-ai.com with the Atlas workspace, which owns every other path.
+  const outside: string[] = [];
+  const failed: string[] = [];
+  page.on("request", request => {
+    const url = new URL(request.url());
+    if (url.host === "127.0.0.1:4179" && !url.pathname.startsWith("/welcome/")) outside.push(url.pathname);
+  });
+  page.on("response", response => { if (response.status() >= 400) failed.push(`${response.status()} ${response.url()}`); });
+  for (const path of ["/welcome/", "/welcome/examples/", "/welcome/get-started/"]) {
+    await page.goto(path);
+    await page.mouse.wheel(0, 20000);
+    await page.waitForLoadState("networkidle");
+  }
+  expect(outside).toEqual([]);
+  expect(failed).toEqual([]);
 });

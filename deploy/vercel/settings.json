@@ -1,9 +1,13 @@
 {
-  "$comment": "deploy/vercel: the Vercel Container Runtime target. Names only, no secret, no image. orgId and projectId are the IDs Vercel shows in Project Settings (they are not secrets); origin is the production address people open.",
+  "$comment": "deploy/vercel: the Vercel Container Runtime target. Names only, no secret, no image. orgId and projectId are the IDs Vercel shows in Project Settings (they are not secrets); origin is the production address people open. The public website (website/, deployed by website.sh) is its own static project; the workspace deployment passes websitePath (and /robots.txt) through to its production address, websiteUpstream.",
   "target": "vercel",
   "team": "elabs-ai",
   "project": "elabs-atlas-demo",
   "orgId": "team_CREpBGwTjqJ21Rj1cpNRTPCv",
   "projectId": "prj_89D5Jm1F8GGaaha24VpXQifJkbYD",
-  "origin": "https://atlas.elabs-ai.com"
+  "origin": "https://atlas.elabs-ai.com",
+  "websiteProject": "atlas-public-website",
+  "websiteProjectId": "prj_fKSiFK57SAa2d0aNA9E73iI5jg7p",
+  "websitePath": "/welcome",
+  "websiteUpstream": "https://atlas-public-website.vercel.app"
 }

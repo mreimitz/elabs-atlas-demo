@@ -2,6 +2,7 @@ import { useEffect, useId, useState } from "react";
 import { ArrowDownToLine, ArrowUpRight, Check, Copy, Maximize2 } from "lucide-react";
 import { Button, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@elabs-ai/components-ui";
 import "./chart-gallery.css";
+import { BASE } from "./base";
 
 type ChartExample = {
   id: string;
@@ -69,7 +70,7 @@ const examples: ChartExample[] = [
 ];
 
 const groups = ["Trends", "Comparisons", "Targets", "Composition", "Distributions", "Patterns", "Networks & flows", "Key figures"];
-const base = "/assets/gallery/charts";
+const base = `${BASE}assets/gallery/charts`;
 const image = (id: string) => `${base}/${id}.webp`;
 const sourceFile = (example: ChartExample) => `${base}/${example.id}.${example.library ? "txt" : "yaml"}`;
 
