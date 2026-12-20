@@ -2,6 +2,8 @@
 
 This repository is a working **Atlas edition**: an organization pack plus a declaration that pins one released Atlas, built into one container image. It runs at <https://atlas.elabs-ai.com> on Vercel's Container Runtime (beta) with a Neon PostgreSQL database.
 
+The repository also contains a standalone [public Atlas website](website/README.md). It introduces Atlas and presents interactive examples without a visitor account. It is built and hosted separately from the authenticated workspace.
+
 It is also a tutorial. Follow the steps below to make your own edition repository. Nothing here contains Atlas source code. The build pulls the released Atlas builder image by digest, and the pack in `pack/atlas-demo/` is the only thing this repository adds.
 
 | What                | Value                                                             |

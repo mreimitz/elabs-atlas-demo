@@ -1,0 +1,134 @@
+/* Atlas drawing-sheet furniture: the same rule ink, ticks and registration
+   targets used by the application. Marks never participate in interaction. */
+.drafting-sheet {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+  --sheet-rule: color-mix(in srgb, var(--hairline-ink-strong) 53%, transparent);
+  --sheet-inset: 14px;
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--hairline-ink-strong) 19%, transparent) .65px, transparent .8px);
+  background-size: 12px 12px;
+}
+.drafting-sheet-rule {
+  position: absolute;
+  inset: var(--sheet-inset);
+  border: 1px solid var(--sheet-rule);
+  color: var(--sheet-rule);
+}
+.drafting-ruler-x, .drafting-ruler-y {
+  position: absolute;
+  display: block;
+  color: var(--sheet-rule);
+  pointer-events: none;
+}
+.drafting-ruler-x {
+  height: 7px;
+  top: 0;
+  left: 17px;
+  right: 17px;
+  background: repeating-linear-gradient(to right, currentColor 0 1px, transparent 1px 10px);
+  mask-image: linear-gradient(to right, black, transparent 60%);
+}
+.drafting-ruler-y {
+  width: 7px;
+  top: 17px;
+  bottom: 17px;
+  left: 0;
+  background: repeating-linear-gradient(to bottom, currentColor 0 1px, transparent 1px 10px);
+  mask-image: linear-gradient(to bottom, black, transparent 75%);
+}
+.drafting-register { position: absolute; width: 27px; height: 27px; }
+.drafting-register-start { top: -14px; left: -14px; }
+.drafting-register-end { bottom: -14px; right: -14px; }
+
+.blueprint-paper {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  overflow: hidden;
+  --blueprint-grid: color-mix(in srgb, var(--primary-foreground) 9%, transparent);
+  --blueprint-grid-major: color-mix(in srgb, var(--primary-foreground) 14%, transparent);
+  background-image:
+    linear-gradient(to right, var(--blueprint-grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--blueprint-grid-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--blueprint-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--blueprint-grid) 1px, transparent 1px);
+  background-size: 60px 60px,60px 60px,12px 12px,12px 12px;
+}
+/* Closing sheet uses the actual Atlas sign-in art on the brand's lime paper. */
+.closing-drafting-layout {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0,1.12fr) minmax(0,1fr);
+  gap: 22px;
+  align-items: center;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border: 1px solid color-mix(in srgb, var(--primary-foreground) 25%, transparent);
+  border-radius: 5px;
+  padding: 15px 22px;
+  overflow: hidden;
+}
+.closing-drafting-layout > .drafting-sheet {
+  --sheet-rule: color-mix(in srgb, var(--primary-foreground) 32%, transparent);
+  --sheet-inset: 11px;
+  background-image: none;
+}
+.closing-drafting-layout .closing-band {
+  background: transparent;
+  border-radius: 0;
+  text-align: left;
+  align-items: flex-start;
+  padding: clamp(26px,3vw,44px) clamp(16px,2.5vw,36px);
+  color: var(--primary-foreground);
+}
+.closing-drafting-layout .closing-band > div { justify-content: flex-start; }
+.closing-drafting-layout .closing-band a { min-height: 44px; }
+.closing-drafting-layout .closing-band h2 { font-size: clamp(2.4rem,4.35vw,4.2rem); }
+.closing-drafting-layout .closing-band p { max-width: 505px; }
+.closing-blueprint {
+  border-left: 1px solid color-mix(in srgb, var(--primary-foreground) 27%, transparent);
+  color: var(--primary-foreground);
+  padding: clamp(14px,2.2vw,30px);
+}
+.closing-blueprint picture, .closing-blueprint img { display: block; width: 100%; height: auto; }
+
+/* The examples guide borrows the ruled paper edge without delaying the controls. */
+.guide-page .guide-intro { position: relative; isolation: isolate; }
+.guide-intro > .drafting-sheet { --sheet-inset: 12px; opacity: .62; mask-image: linear-gradient(90deg, transparent 34%, black); }
+.guide-discovery { position: relative; }
+.guide-discovery::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: 14px;
+  width: min(200px,35%);
+  height: 6px;
+  background: repeating-linear-gradient(to right, var(--hairline-ink-strong) 0 1px, transparent 1px 10px);
+  mask-image: linear-gradient(to left, black, transparent);
+  opacity: .6;
+  pointer-events: none;
+}
+
+@media (max-width: 850px) {
+  .drafting-sheet { --sheet-inset: 9px; }
+  .drafting-register { width: 20px; height: 20px; }
+  .drafting-register-start { top: -10px; left: -10px; }
+  .drafting-register-end { bottom: -10px; right: -10px; }
+  .closing-drafting-layout { gap: 0; padding: 12px; grid-template-columns: minmax(0,1fr); }
+  .closing-drafting-layout .closing-band { padding: 26px 14px 22px; }
+  .closing-blueprint { border-left: 0; border-top: 1px solid color-mix(in srgb, var(--primary-foreground) 27%, transparent); padding: 10px 8px; }
+  .closing-blueprint img { margin-inline: auto; max-width: 460px; }
+}
+@media (max-width: 620px) {
+  .guide-intro > .drafting-sheet { --sheet-inset: 9px; }
+  .closing-drafting-layout .closing-band > div { align-items: flex-start; flex-direction: column; width: 100%; }
+  .closing-drafting-layout .closing-band > div a { width: 100%; justify-content: center; }
+  .closing-blueprint picture { aspect-ratio: 500/170; }
+  .closing-blueprint img { height: 100%; object-fit: contain; }
+}
+
+/* The meaningful ownership schematic remains visible at narrow widths. */

@@ -1,0 +1,125 @@
+/* A short editorial gallery that lets the underlying Atlas work fill the frame. */
+.featured-examples {
+  background: var(--background);
+  color: var(--foreground);
+}
+.featured-examples-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(24px, 5vw, 72px);
+  margin-bottom: clamp(28px, 4vw, 56px);
+}
+.featured-examples-heading h2 {
+  color: var(--site-ink);
+  font-size: clamp(2.5rem, 4.6vw, 4.25rem);
+  font-weight: 740;
+  line-height: 1.02;
+  letter-spacing: -.045em;
+}
+.featured-examples-heading p {
+  max-width: 620px;
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+  color: var(--foreground-2);
+  margin-top: 15px;
+}
+.featured-examples-heading [data-slot="button"] {
+  flex: 0 0 auto;
+  min-height: 48px;
+}
+.featured-chart {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  align-items: center;
+  background: var(--muted);
+  border: 1px solid var(--border);
+}
+.featured-example-media {
+  border-radius: 0;
+  width: 100%;
+  background: var(--card);
+  overflow: hidden;
+}
+.featured-example-media > picture { height: auto; }
+.featured-example-media > picture > img { width: 100%; height: auto; }
+.featured-chart-media { background: var(--primary-foreground); }
+.featured-chart-copy { padding: clamp(24px, 3vw, 50px); }
+.featured-example-kind {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--muted-foreground);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: .015em;
+}
+.featured-chart h3,
+.featured-example h3 {
+  color: var(--site-ink);
+  letter-spacing: -.03em;
+  line-height: 1.08;
+  font-size: clamp(1.7rem, 2.8vw, 2.8rem);
+  font-weight: 690;
+}
+.featured-chart-metric {
+  font-family: var(--site-display);
+  font-size: clamp(3.75rem, 6vw, 6rem);
+  font-weight: 750;
+  letter-spacing: -.075em;
+  line-height: 1;
+  margin-block: 20px 14px;
+  color: var(--primary-text);
+}
+.featured-chart-metric span {
+  font-size: .38em;
+  letter-spacing: -.025em;
+  font-weight: 650;
+}
+.featured-chart p, .featured-example p {
+  color: var(--foreground-2);
+  font-size: 16px;
+  line-height: 1.55;
+}
+.featured-example-link {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 16px;
+  color: var(--primary-text);
+  font-size: 15px;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.featured-example-link svg { flex-shrink: 0; transition: transform 160ms ease; }
+.featured-example-link:hover svg { transform: translate(2px,-2px); }
+.featured-examples-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 42px);
+  margin-top: clamp(30px, 4vw, 55px);
+}
+.featured-example { min-width: 0; border-top: 1px solid var(--border-strong); padding-top: 20px; }
+.featured-story-media, .featured-report-media { aspect-ratio: 16/9; border: 1px solid var(--border); }
+.featured-story-media { background: var(--primary-foreground); }
+.featured-story-media > picture, .featured-report-media > picture { width: 100%; height: 100%; }
+.featured-story-media > picture > img, .featured-report-media > picture > img { width: 100%; height: 100%; object-fit: contain; }
+.featured-example-copy { padding-block: 24px 0; max-width: 610px; }
+.featured-example h3 { font-size: clamp(1.65rem, 2.6vw, 2.5rem); }
+.featured-example p { margin-top: 12px; }
+@media (max-width: 960px) {
+  .featured-chart { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .featured-chart-copy { padding: 24px; }
+  .featured-chart-metric { margin-block: 12px; }
+}
+@media (max-width: 720px) {
+  .featured-examples-heading { align-items: flex-start; flex-direction: column; gap: 17px; }
+  .featured-examples-heading p { margin-top: 10px; }
+  .featured-chart, .featured-examples-pair { grid-template-columns: minmax(0,1fr); }
+  .featured-examples-pair { gap: 28px; }
+  .featured-example-copy { padding-top: 17px; }
+  .featured-example { padding-top: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .featured-example-link svg { transition: none; }
+}

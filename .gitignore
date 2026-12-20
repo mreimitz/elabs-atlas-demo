@@ -2,3 +2,8 @@
 /.atlas-release/
 # Vercel CLI link folder (holds only IDs, but it is per machine).
 .vercel/
+# Local design exploration and browser-review evidence for the public website.
+/.impeccable/build/
+/.impeccable/mocks/
+/.impeccable/questions/
+/.impeccable/review/

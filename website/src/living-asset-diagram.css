@@ -1,0 +1,76 @@
+/* Open plotted art: the chart is the focal object, the paper remains the page. */
+.living-asset-diagram { color: var(--primary-foreground); }
+.living-blueprint { position: relative; isolation: isolate; min-width: 0; pointer-events: none; }
+.living-drawing { display: block; width: 100%; height: auto; font-family: var(--site-display); }
+.living-drawing-wide { mask-image: linear-gradient(90deg,transparent 1%,transparent 10%,rgba(0,0,0,.42) 20%,black 34%,black 79%,transparent 100%); }
+.living-drawing-compact { display: none; }
+.living-drawing-label { font-size: 12px; font-weight: 650; letter-spacing: .055em; text-transform: uppercase; }
+.living-diagram-caption { display: flex; align-items: center; justify-content: flex-end; gap: 11px; margin-top: -10px; padding-inline: 12% 12%; min-height: 44px; }
+.living-diagram-caption strong { font-size: 13px; font-weight: 620; color: var(--foreground-2); line-height: 1.4; }
+.living-motion-control { flex: none; width: 44px; height: 44px; color: var(--foreground-2); border-radius: 4px; }
+.living-motion-control:hover { background: color-mix(in srgb,var(--foreground) 7%,transparent); color: var(--foreground); }
+.living-motion-control:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.living-reference-preview { --reference-paper: color-mix(in srgb,var(--primary) 12%,var(--background)); fill: var(--reference-paper); }
+.living-particle { visibility: hidden; opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .living-particle { visibility: visible; offset-rotate: 0deg; animation: living-travel-in 8s var(--flow-delay) linear infinite both; }
+  .living-particle-out { animation-name: living-travel-out; }
+  .landscape-route-halo, .landscape-route-trace { animation: landscape-route-travel 1.65s var(--flow-delay) linear infinite, landscape-input-phase 8s var(--flow-delay) ease-in-out infinite both; }
+  .landscape-route-out .landscape-route-halo, .landscape-route-out .landscape-route-trace { animation-name: landscape-route-travel, landscape-output-phase; }
+  .landscape-contributor { animation: landscape-contribution 8s var(--flow-delay) ease-in-out infinite both; }
+  .landscape-source-active { animation: landscape-source 8s ease-in-out infinite; }
+  .landscape-caret { animation: landscape-caret 1.15s steps(1) infinite; }
+  .landscape-heat-row { animation: landscape-heat 8s var(--row-delay) ease-in-out infinite both; }
+  .landscape-selection { animation: landscape-select 8s ease-in-out infinite; }
+  .landscape-editor-cursor { animation: landscape-cursor 8s ease-in-out infinite; }
+  .landscape-reference-sheet { animation: landscape-reference-arrival 8s var(--flow-delay) ease-in-out infinite both; }
+  .landscape-ref-tint { animation: landscape-reference-tint 8s var(--flow-delay) ease-in-out infinite both; }
+  .landscape-payload-top { animation: landscape-payload-lift 8s ease-in-out infinite; }
+  .landscape-payload-middle { animation: landscape-payload-mid 8s ease-in-out infinite; }
+  .living-selection { animation: landscape-select 8s ease-in-out infinite; }
+  .living-contribution-mark { animation: landscape-contribution 8s var(--flow-delay) ease-in-out infinite both; }
+  .living-editor-cursor { animation: landscape-cursor 8s ease-in-out infinite; }
+  .living-reference-preview { animation: landscape-compact-reference 8s var(--flow-delay) ease-in-out infinite both; }
+  .living-asset-diagram[data-paused="true"] .living-drawing * { animation-play-state: paused; }
+}
+@keyframes living-travel-in {
+  0%, 3% { offset-distance: 0%; opacity: 0; }
+  6% { opacity: 1; }
+  28% { opacity: 1; }
+  33%, 100% { offset-distance: 100%; opacity: 0; }
+}
+@keyframes living-travel-out {
+  0%, 43% { offset-distance: 0%; opacity: 0; }
+  47% { opacity: 1; }
+  79% { opacity: 1; }
+  84%, 100% { offset-distance: 100%; opacity: 0; }
+}
+@keyframes landscape-route-travel { to { stroke-dashoffset: -108; } }
+@keyframes landscape-input-phase { 0%, 37%, 100% { opacity: .22; } 6%, 27% { opacity: .95; } 43%, 83% { opacity: .1; } }
+@keyframes landscape-output-phase { 0%, 30%, 100% { opacity: .17; } 41%, 78% { opacity: .97; } 89% { opacity: .26; } }
+@keyframes landscape-contribution { 0%, 23%, 100% { opacity: 0; } 5%, 14% { opacity: .52; } }
+@keyframes landscape-source { 0%, 38%, 100% { opacity: .18; } 9%, 29% { opacity: .55; } }
+@keyframes landscape-caret { 50% { opacity: 0; } }
+@keyframes landscape-heat { 0%, 28%, 58%, 100% { opacity: 0; } 37%, 43% { opacity: .34; } }
+@keyframes landscape-select { 0%, 30%, 67%, 100% { stroke-opacity: .52; stroke-dashoffset: 0; } 36%, 53% { stroke-opacity: 1; stroke-dashoffset: -20; } }
+@keyframes landscape-cursor { 0%, 30%, 65%, 100% { translate: 0 0; } 40%, 52% { translate: -13px -14px; } }
+@keyframes landscape-reference-arrival { 0%, 53%, 94%, 100% { translate: 0 0; } 72%, 84% { translate: 0 -8px; } }
+@keyframes landscape-reference-tint { 0%, 60%, 92%, 100% { opacity: 0; } 73%, 81% { opacity: .43; } }
+@keyframes landscape-payload-lift { 0%, 100% { translate: 0 0; } 40%, 62% { translate: 0 -8px; } }
+@keyframes landscape-payload-mid { 0%, 100% { translate: 0 0; } 40%, 62% { translate: 0 -4px; } }
+@keyframes landscape-compact-reference { 0%, 67%, 92%, 100% { fill: var(--reference-paper); } 76%, 82% { fill: color-mix(in srgb,var(--primary) 55%,var(--background)); } }
+@media (max-width: 900px) {
+  .living-drawing-wide { mask-image: linear-gradient(90deg,transparent,black 12%,black 92%,transparent); }
+  .living-diagram-caption { margin-top: 0; padding-inline: var(--site-gutter); }
+}
+@media (max-width: 620px) {
+  .living-blueprint::before { content: ""; position: absolute; inset: -5%; z-index: -1; background: radial-gradient(ellipse at 50% 52%,color-mix(in srgb,var(--primary) 20%,transparent),transparent 70%); pointer-events: none; }
+  .living-drawing-wide { display: none; }
+  .living-drawing-compact { display: block; }
+  .living-drawing-label { letter-spacing: .025em; }
+  .living-diagram-caption { justify-content: space-between; margin-top: 2px; padding: 0; gap: 6px; }
+  .living-diagram-caption strong { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .living-motion-control { display: none; }
+}

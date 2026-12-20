@@ -1,0 +1,59 @@
+.thermal-chart { min-width: 0; color: inherit; container-type: inline-size; }
+.thermal-chart[data-variant="full"] { padding: clamp(20px,3.1vw,40px); border: 1px solid var(--border-strong); border-radius: 6px; background: var(--card); color: var(--foreground); }
+.thermal-header { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: clamp(18px,2.7vw,36px); }
+.thermal-kicker { display: flex; align-items: center; gap: 7px; color: var(--foreground-2); font-size: 13px; font-weight: 600; margin-bottom: 14px; }
+.thermal-header h3 { font-size: clamp(1.6rem,3.1vw,2.85rem); letter-spacing: -.035em; font-weight: 730; line-height: 1.08; }
+.thermal-header p:last-child { color: var(--foreground-2); font-size: 14px; margin-top: 8px; }
+.thermal-result { display: grid; justify-items: end; text-align: right; flex-shrink: 0; max-width: 160px; line-height: 1.22; }
+.thermal-result strong { font-family: var(--site-display); font-size: clamp(2.5rem,4.75vw,4.4rem); line-height: 1; letter-spacing: -.06em; color: var(--primary); }
+.thermal-result span { font-size: 13px; color: var(--foreground-2); margin-top: 7px; }
+.thermal-table-wrap { min-width: 0; }
+.thermal-matrix { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 4px; font-variant-numeric: tabular-nums; text-align: center; }
+.thermal-matrix th, .thermal-matrix td { font-size: clamp(12px,1.18vw,17px); line-height: 1.15; font-weight: 650; white-space: nowrap; }
+.thermal-matrix th { color: var(--foreground-2); }
+.thermal-matrix thead th:first-child { width: 12%; }
+.thermal-matrix thead th { vertical-align: bottom; height: 43px; padding-bottom: 5px; }
+.thermal-matrix tbody th { text-align: right; padding-right: 6px; }
+.thermal-matrix td { position: relative; border-radius: 3px; height: clamp(35px,4.75vw,70px); transition: opacity 220ms, background-color 300ms, box-shadow 200ms; }
+.thermal-matrix td[data-selected="true"] { outline: 1px solid var(--primary); outline-offset: 2px; }
+.thermal-exposure { width: 100%; min-height: 42px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border: 1px solid transparent; color: inherit; font-weight: 680; background: transparent; border-radius: 3px; }
+.thermal-exposure[aria-pressed="true"] { border-color: var(--primary); color: var(--primary); background: color-mix(in srgb,var(--primary) 10%,transparent); }
+.thermal-exposure:hover { border-color: var(--primary); }
+.thermal-cell-check { position: absolute; bottom: 5px; right: 5px; opacity: .75; }
+.thermal-chart [data-band] { color: var(--primary); background: color-mix(in srgb,var(--primary) var(--thermal-intensity),var(--primary-foreground)); }
+.thermal-chart [data-band="0"] { --thermal-intensity: 10%; }
+.thermal-chart [data-band="1"] { --thermal-intensity: 20%; }
+.thermal-chart [data-band="2"] { --thermal-intensity: 32%; }
+.thermal-chart [data-band="3"] { --thermal-intensity: 69%; color: var(--primary-foreground); }
+.thermal-chart [data-band="4"] { --thermal-intensity: 87%; color: var(--primary-foreground); }
+.thermal-chart [data-band="5"] { --thermal-intensity: 100%; color: var(--primary-foreground); }
+.thermal-chart td[data-pending="true"] { border: 1px dashed var(--border-strong); color: var(--muted-foreground); background: color-mix(in srgb,var(--foreground) 3%, transparent); }
+.thermal-chart tr[data-new-row="true"] td { animation: thermal-row-arrival 600ms ease-out both; }
+@keyframes thermal-row-arrival { from { opacity: .25; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+.thermal-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 20px; color: var(--foreground-2); font-size: 12px; margin-top: 12px; }
+.thermal-legend > span, .thermal-scale { display: inline-flex; align-items: center; gap: 5px; }
+.thermal-scale i { width: 15px; height: 10px; border-radius: 1px; }
+.thermal-scale i + i { margin-left: -4px; }
+.thermal-insight { font-size: 15px; color: var(--foreground); line-height: 1.5; padding-top: 14px; margin-top: 13px; border-top: 1px solid var(--border); }
+.thermal-visually-hidden { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); clip: rect(0,0,0,0); overflow: hidden; white-space: nowrap; }
+.thermal-embed-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 9px; flex-wrap: wrap; font-size: 13px; }
+.thermal-embed-heading span { font-size: 12px; color: var(--foreground-2); }
+.thermal-chart[data-variant="embedded"] .thermal-matrix { border-spacing: 3px; margin-block: 4px; }
+.thermal-chart[data-variant="embedded"] .thermal-matrix th, .thermal-chart[data-variant="embedded"] .thermal-matrix td { font-size: 12px; }
+.thermal-chart[data-variant="embedded"] .thermal-matrix thead th { height: 26px; padding-bottom: 3px; }
+.thermal-chart[data-variant="embedded"] .thermal-matrix td { height: clamp(23px,6cqw,41px); }
+.thermal-chart[data-variant="embedded"] .thermal-matrix td[data-selected="true"] { outline-color: var(--primary-text); outline-offset: 1px; }
+.thermal-chart[data-variant="embedded"] .thermal-insight { font-size: 12px; padding-top: 7px; margin-top: 7px; }
+@container (max-width: 415px) {
+  .thermal-header { align-items: start; flex-direction: column; }
+  .thermal-result { display: flex; justify-content: start; text-align: left; align-items: end; max-width: none; gap: 9px; }
+  .thermal-result strong { font-size: 2.3rem; }
+  .thermal-result span { max-width: 150px; }
+  .thermal-matrix { border-spacing: 3px; }
+  .thermal-matrix td { font-size: 12px; height: 37px; }
+  .thermal-matrix tbody th { padding-right: 1px; }
+  .thermal-cell-check { display: none; }
+  .thermal-chart[data-variant="embedded"] .thermal-matrix { border-spacing: 2px; }
+  .thermal-chart[data-variant="embedded"] .thermal-matrix td { font-size: 12px; min-height: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .thermal-chart tr[data-new-row="true"] td { animation: none; } }

@@ -1,0 +1,33 @@
+name: Public website check
+on:
+  pull_request:
+    paths:
+      - 'website/**'
+      - 'pack/atlas-demo/theme/**'
+      - '.github/workflows/website-check.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'website/**'
+      - 'pack/atlas-demo/theme/**'
+      - '.github/workflows/website-check.yml'
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  website:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@11.8.0
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test

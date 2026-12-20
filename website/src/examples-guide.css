@@ -1,0 +1,627 @@
+/* The public guide shares Atlas's type, surfaces and component controls. */
+.guide-page {
+  --guide-gap: 16px;
+}
+.guide-page .guide-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 30px;
+  padding-block: clamp(30px, 3.4vw, 52px) 30px;
+}
+.guide-intro h1 {
+  font-size: clamp(2.65rem, 4.55vw, 4.75rem);
+  font-weight: 765;
+  line-height: 1.02;
+  color: var(--site-ink);
+}
+.guide-intro p {
+  max-width: 760px;
+  margin-top: 13px;
+  color: var(--foreground-2);
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  line-height: 1.48;
+}
+.guide-setup {
+  border-left: 2px solid var(--primary);
+  padding-left: 17px;
+  color: var(--foreground-2);
+  font-size: 14px;
+}
+.guide-setup strong {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--site-ink);
+  font-weight: 650;
+}
+.guide-setup > div {
+  display: flex;
+  gap: 13px;
+  flex-wrap: wrap;
+}
+.guide-setup a,
+.guide-prerequisites a,
+.guide-full-image {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--primary-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.guide-setup a:hover,
+.guide-prerequisites a:hover,
+.guide-full-image:hover { text-decoration-thickness: 2px; }
+.guide-setup a.guide-starter-action { min-height: 44px; text-decoration: none; color: var(--primary-foreground); }
+.guide-setup > p { margin: 5px 0 0; font-size: 12px; line-height: 1.4; }
+.guide-library { padding-bottom: clamp(48px, 5vw, 83px); }
+.guide-discovery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(205px, 27%, 370px);
+  gap: 13px;
+  padding: 21px;
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px 8px 0 0;
+}
+.guide-discovery label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--site-ink);
+}
+.guide-search { position: relative; }
+.guide-search > svg {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  translate: 0 -50%;
+  z-index: 1;
+  color: var(--muted-foreground);
+  pointer-events: none;
+}
+.guide-search input,
+.guide-type-select {
+  min-height: 48px !important;
+  width: 100%;
+  font-size: 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--background);
+  color: var(--foreground);
+}
+.guide-search input { padding-left: 44px; }
+.guide-type-select { padding: 0 13px; }
+.guide-workflows {
+  display: grid;
+  grid-template-columns: .72fr repeat(3, minmax(0, 1fr));
+  background: var(--sidebar);
+  color: var(--sidebar-foreground);
+  gap: 8px;
+  padding: 14px;
+  border-radius: 0 0 8px 8px;
+}
+.guide-workflow {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  min-height: 70px;
+  text-align: left;
+  color: inherit;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+.guide-workflow > img {
+  flex: 0 0 76px;
+  width: 76px;
+  height: 52px;
+  border-radius: 3px;
+  object-fit: contain;
+  background: var(--sidebar-accent);
+}
+.guide-workflow > svg { margin-inline: 12px 1px; flex-shrink: 0; }
+.guide-workflow > span { min-width: 0; display: grid; gap: 3px; }
+.guide-workflow strong { font-weight: 680; font-size: 14px; line-height: 1.22; }
+.guide-workflow small { font-size: 12px; line-height: 1.25; opacity: .84; }
+.guide-workflow:hover { border-color: var(--sidebar-border); background: var(--sidebar-accent); color: var(--sidebar-accent-foreground); }
+.guide-workflow[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.guide-workflow[aria-pressed="true"]:focus-visible { outline: 2px solid var(--sidebar-foreground); outline-offset: 2px; }
+.guide-workflow-detail {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0,.75fr) minmax(0,1.4fr);
+  align-items: center;
+  border: 1px solid var(--border-strong);
+  border-left: 1px solid var(--border-strong);
+  background: var(--card);
+  margin-top: 15px;
+  padding: 17px 19px;
+  border-radius: 5px;
+}
+.guide-workflow-detail h2 { font-size: clamp(1.2rem, 2vw, 1.7rem); font-weight: 700; line-height: 1.12; }
+.guide-workflow-detail p { margin-top: 6px; color: var(--foreground-2); font-size: 14px; }
+.guide-workflow-detail ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 6px;
+}
+.guide-step {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  text-align: left;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--foreground);
+  font-size: 13px;
+  font-weight: 550;
+  background: var(--background);
+}
+.guide-step:hover { border-color: var(--primary-text); }
+.guide-step > span {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  flex: 0 0 23px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-radius: 3px;
+  font-weight: 650;
+}
+.guide-step > svg { margin-left: auto; flex-shrink: 0; color: var(--primary-text); }
+.guide-result-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block: 32px 17px;
+}
+.guide-result-heading h2 { font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 730; line-height: 1; }
+.guide-result-heading .example-results { margin: 7px 0 0; font-size: 14px; }
+.guide-clear { min-height: 44px; flex-shrink: 0; }
+.guide-example-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: var(--guide-gap);
+  align-items: stretch;
+}
+.guide-page .guide-recipe-card {
+  min-width: 0;
+  border-radius: 7px;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  color: var(--foreground);
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  transition: border-color 150ms ease, translate 190ms cubic-bezier(.16,1,.3,1);
+}
+.guide-page .guide-recipe-card:hover { translate: 0 -2px; border-color: var(--primary-text); }
+.guide-page .guide-recipe-featured { border-color: var(--primary-text); }
+.guide-recipe-featured .guide-card-content { background: var(--muted); }
+.guide-card-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  aspect-ratio: 2.1;
+  overflow: hidden;
+  background: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+.guide-card-image img { width: 100%; height: 100%; object-fit: contain; }
+.guide-card-photo img { object-fit: cover; }
+.guide-card-content {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  min-width: 0;
+  gap: 7px;
+  padding: 16px;
+}
+.guide-card-content > strong {
+  font-family: var(--site-display);
+  color: var(--site-ink);
+  font-size: clamp(1.22rem, 1.7vw, 1.5rem);
+  font-weight: 710;
+  letter-spacing: -.025em;
+  line-height: 1.12;
+}
+.guide-card-summary {
+  color: var(--foreground-2);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.guide-card-action {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-top: 6px;
+  margin-top: auto;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--primary-text);
+}
+.guide-card-action svg { transition: translate 180ms ease; }
+.guide-recipe-card:hover .guide-card-action svg { translate: 3px 0; }
+.guide-empty {
+  padding: 40px 18px;
+  text-align: center;
+  border: 1px dashed var(--border-strong);
+  border-radius: 6px;
+}
+.guide-empty > svg { color: var(--muted-foreground); margin: 0 auto 13px; }
+.guide-empty h3 { font-size: 1.4rem; font-weight: 680; }
+.guide-empty p { margin-top: 7px; color: var(--foreground-2); }
+.guide-tables {
+  padding: 20px 0 0;
+  margin-top: 35px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.guide-tables h3 { font-size: 1.2rem; font-weight: 700; }
+.guide-tables p { color: var(--foreground-2); font-size: 14px; margin-top: 3px; }
+.guide-tables [data-slot="button"] { flex-shrink: 0; min-height: 44px; }
+.guide-table-concept {
+  padding: 27px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  background: var(--card);
+}
+.guide-table-concept h3 { font-size: 1.45rem; font-weight: 720; margin-top: 7px; }
+.guide-table-concept p { color: var(--foreground-2); max-width: 620px; margin-top: 6px; font-size: 14px; }
+.guide-table-concept [data-slot="button"] { min-height: 44px; flex-shrink: 0; }
+.guide-start { background: var(--background); color: var(--foreground); }
+.guide-start > .page-width {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding-block: clamp(35px,4vw,60px);
+}
+.guide-start h2 { font-size: clamp(1.8rem,3.5vw,3.3rem); line-height: 1; font-weight: 730; }
+.guide-start p { margin-top: 12px; color: var(--foreground-2); font-size: 15px; }
+.guide-start > .page-width > div:last-child { display: flex; gap: 10px; flex-wrap: wrap; }
+.guide-start [data-slot="button"] { min-height: 44px; }
+
+/* The dialog's header and footer remain outside its scrolling DialogBody. */
+.guide-dialog[data-slot="dialog-content"] {
+  width: min(94vw, 1160px) !important;
+  max-width: min(94vw, 1160px) !important;
+  max-height: 92dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0 !important;
+}
+.guide-dialog-header {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 6px;
+  padding: 24px 70px 20px 26px;
+  border-bottom: 1px solid var(--border);
+}
+.guide-dialog-header [data-slot="dialog-title"] {
+  font-family: var(--site-display);
+  font-weight: 720;
+  font-size: clamp(1.5rem, 2.4vw, 2.35rem);
+  line-height: 1.1;
+  color: var(--site-ink);
+  letter-spacing: -.02em;
+}
+.guide-dialog-header [data-slot="dialog-title"]:focus-visible {
+  outline: 2px solid var(--primary-text);
+  outline-offset: 3px;
+}
+.guide-dialog-header [data-slot="dialog-description"] { font-size: 15px; line-height: 1.4; }
+.guide-dialog [data-slot="dialog-close"] {
+  width: 44px;
+  height: 44px;
+  top: 12px;
+  right: 12px;
+  border-radius: 5px;
+}
+.guide-dialog [data-slot="dialog-close"]:hover { background: var(--muted); }
+.guide-dialog .guide-dialog-body {
+  margin: 0;
+  padding: 20px 26px 24px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.guide-dialog-grid {
+  display: grid;
+  grid-template-columns: minmax(0,1.35fr) minmax(0,1fr);
+  gap: 23px;
+  align-items: start;
+}
+.guide-preview, .guide-prompt-pane { min-width: 0; }
+.guide-preview-frame {
+  padding: 10px;
+  background: var(--background);
+  color: var(--foreground);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+}
+.guide-detail-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1.65;
+  min-height: 0;
+  overflow: hidden;
+}
+.guide-detail-image img {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+  animation: guide-image-in 170ms ease both;
+}
+.guide-detail-image.is-enlarged { display: block; overflow: auto; overscroll-behavior: contain; max-height: 48dvh; }
+.guide-detail-image.is-enlarged img { width: max(100%, 900px); height: auto; max-width: none; object-fit: initial; }
+.guide-detail-image.is-enlarged:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+@keyframes guide-image-in { from { opacity: .6; } to { opacity: 1; } }
+.guide-view-caption {
+  display: flex;
+  gap: 7px;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--foreground-2);
+  margin-top: 9px;
+}
+.guide-view-caption > span:first-child { font-weight: 650; color: var(--foreground); }
+.guide-variants { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.guide-variants button { min-height: 44px !important; font-size: 13px; }
+.guide-full-image { min-height: 44px; font-size: 13px; }
+.guide-preview-actions { display: flex; align-items: center; gap: 8px 13px; flex-wrap: wrap; margin-top: 5px; }
+.guide-preview-actions button { min-height: 44px; }
+.guide-data-preview { margin-top: 13px; padding: 15px; background: var(--card); border: 1px solid var(--border-strong); border-radius: 5px; }
+.guide-data-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 9px; }
+.guide-data-heading h3 { font-size: 1rem; font-weight: 700; }
+.guide-data-heading p, .guide-data-preview > p { margin: 4px 0; color: var(--foreground-2); font-size: 12px; line-height: 1.45; }
+.guide-data-heading > a { flex-shrink: 0; }
+.guide-data-time, .guide-data-axis { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; color: var(--foreground-2); font-size: 12px; }
+.guide-data-time { margin-top: 9px; }
+.guide-data-time output { font-weight: 700; color: var(--foreground); }
+.guide-data-range { width: 100%; accent-color: var(--primary-text); margin-top: 4px; min-height: 36px; cursor: pointer; }
+.guide-data-range:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 3px; }
+.guide-data-bars { display: grid; gap: 9px; margin: 13px 0; }
+.guide-data-row { display: grid; grid-template-columns: 52px minmax(0,1fr) 32px; align-items: center; gap: 8px; font-size: 12px; }
+.guide-data-track { height: 11px; display: block; overflow: hidden; background: var(--muted); border-radius: 2px; }
+.guide-data-track > span { height: 100%; display: block; background: var(--chart-2); border-radius: 2px; }
+.guide-data-track > span[data-complete="true"] { background: var(--primary-text); }
+.guide-data-row strong { text-align: right; font-variant-numeric: tabular-nums; }
+.guide-prompt-pane h3 { font-size: 1.45rem; font-weight: 710; line-height: 1.1; color: var(--site-ink); }
+.guide-prompt-pane > p { margin-top: 8px; font-size: 14px; color: var(--foreground-2); line-height: 1.45; }
+.guide-prerequisites {
+  background: var(--muted);
+  border-left: 1px solid var(--border-strong);
+  padding: 12px 14px;
+  margin-block: 13px;
+  border-radius: 0 4px 4px 0;
+  font-size: 13px;
+  color: var(--foreground-2);
+}
+.guide-prerequisites strong { color: var(--site-ink); font-size: 14px; font-weight: 650; }
+.guide-prerequisites p { margin-top: 5px; }
+.guide-prerequisites > div { display: flex; flex-wrap: wrap; gap: 0 15px; }
+.guide-prerequisites a { min-height: 36px; }
+.guide-prompt {
+  width: 100%;
+  height: clamp(180px, 34dvh, 360px);
+  min-height: 160px !important;
+  max-height: min(420px, 60dvh);
+  overflow-y: auto;
+  resize: vertical;
+  field-sizing: fixed;
+  padding: 13px !important;
+  font-size: 14px !important;
+  line-height: 1.6;
+}
+.guide-recipe-navigation { display: grid; grid-template-columns: minmax(0,.65fr) minmax(0,1.35fr); align-items: center; gap: 13px; padding-top: 18px; margin-top: 18px; border-top: 1px solid var(--border); }
+.guide-recipe-navigation > div:first-child { display: grid; gap: 3px; }
+.guide-recipe-navigation strong { font-size: 14px; }
+.guide-recipe-navigation > div:first-child > span { font-size: 12px; color: var(--foreground-2); }
+.guide-recipe-nav-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 6px; }
+.guide-recipe-nav-actions button { min-height: 44px; height: auto; white-space: normal; text-align: left; font-size: 12px; max-width: 100%; }
+.guide-recipe-nav-actions button > span { min-width: 0; }
+.guide-dialog-footer {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  gap: 10px;
+  padding: 14px 26px;
+  border-top: 1px solid var(--border);
+  background: var(--card);
+}
+.guide-dialog-footer button { min-height: 44px; flex-shrink: 0; }
+.guide-copy-prompt { min-width: 170px; }
+.guide-dialog-status { margin-right: auto; color: var(--primary-text); font-size: 13px; }
+
+@media (max-width: 1100px) {
+  .guide-workflow > img { flex-basis: 55px; width: 55px; }
+  .guide-workflow > svg { margin-inline: 3px 0; }
+  .guide-workflow { gap: 8px; }
+}
+@media (max-width: 850px) {
+  .guide-page .guide-intro { grid-template-columns: minmax(0,1fr); gap: 18px; }
+  .guide-setup { padding-left: 12px; }
+  .guide-workflows { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .guide-workflow-detail { grid-template-columns: minmax(0,1fr); }
+  .guide-example-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .guide-dialog-grid { grid-template-columns: minmax(0,1fr); gap: 16px; }
+  .guide-recipe-navigation { grid-template-columns: 1fr; }
+  .guide-recipe-nav-actions { justify-content: flex-start; }
+  .guide-table-concept { flex-direction: column; align-items: flex-start; }
+  .guide-start > .page-width { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 620px) {
+  .guide-page { --guide-gap: 10px; }
+  .guide-page .guide-intro { padding-block: 27px 20px; gap: 13px; }
+  .guide-intro h1 { font-size: clamp(2.25rem, 9vw, 3.25rem); }
+  .guide-intro p { margin-top: 10px; font-size: 15px; }
+  .guide-setup { font-size: 13px; }
+  .guide-setup strong { display: none; }
+  .guide-setup > p { display: none; }
+  .guide-setup > div { gap: 16px; }
+  .guide-setup a { min-height: 44px; }
+  .guide-discovery { gap: 8px; padding: 10px; grid-template-columns: minmax(0,1fr) minmax(128px,.72fr); }
+  .guide-discovery label { margin-bottom: 4px; }
+  .guide-discovery input { padding-left: 35px; }
+  .guide-search > svg { left: 10px; width: 18px; }
+  .guide-type-select { padding-inline: 8px; font-size: 14px; }
+  .guide-workflows { padding: 9px; gap: 5px; }
+  .guide-workflow { min-height: 54px; gap: 6px; padding: 5px; }
+  .guide-workflow > img { width: 34px; flex-basis: 34px; height: 32px; }
+  .guide-workflow > svg { width: 20px; margin-inline: 3px; }
+  .guide-workflow strong { font-size: 13px; }
+  .guide-workflow small { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .guide-workflow-detail { padding: 14px; gap: 11px; }
+  .guide-workflow-detail ol { grid-template-columns: minmax(0,1fr); }
+  .guide-result-heading { margin-block: 23px 12px; }
+  .guide-result-heading h2 { font-size: 1.75rem; }
+  .guide-example-grid { grid-template-columns: minmax(0,1fr); }
+  .guide-page .guide-recipe-card { display: grid; grid-template-columns: minmax(91px,.8fr) minmax(0,1.5fr); min-height: 136px; }
+  .guide-card-image { height: auto; min-height: 0; aspect-ratio: 1.6; align-self: center; border-right: 0; border-bottom: 0; margin-left: 4px; }
+  .guide-card-image img { object-fit: contain; }
+  .guide-card-photo { height: 100%; aspect-ratio: auto; margin-left: 0; }
+  .guide-card-photo img { object-fit: cover; }
+  .guide-card-content { padding: 12px; gap: 5px; }
+  .guide-card-content .recipe-kind { font-size: 12px; }
+  .guide-card-content > strong { font-size: 17px; line-height: 1.17; }
+  .guide-card-summary {
+    font-size: 13px;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .guide-card-action { font-size: 12px; line-height: 1.2; padding-top: 5px; }
+  .guide-card-action > svg { width: 14px; flex-shrink: 0; }
+  .guide-tables { flex-direction: column; align-items: flex-start; margin-top: 23px; }
+  .guide-dialog[data-slot="dialog-content"] {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+  .guide-dialog-header { padding: 16px 58px 12px 17px; }
+  .guide-dialog-header [data-slot="dialog-title"] { font-size: 1.65rem; }
+  .guide-dialog-header [data-slot="dialog-description"] { font-size: 14px; }
+  .guide-dialog [data-slot="dialog-close"] { right: 7px; top: 7px; }
+  .guide-dialog .guide-dialog-body { padding: 15px 16px; }
+  .guide-preview-frame { padding: 8px; }
+  .guide-detail-image { aspect-ratio: 1.7; }
+  .guide-full-image { min-height: 44px; }
+  .guide-variants { gap: 5px; }
+  .guide-variants button { font-size: 12px; }
+  .guide-prerequisites a { min-height: 44px; }
+  .guide-prompt { font-size: 16px !important; height: clamp(120px, 27dvh, 235px); min-height: 110px !important; max-height: 44dvh; }
+  .guide-dialog-footer {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(0,1.2fr);
+    padding: 9px 16px max(12px, env(safe-area-inset-bottom));
+    gap: 8px;
+  }
+  .guide-dialog-status { grid-column: 1 / -1; min-height: 0; margin: 0; }
+  .guide-dialog-status:empty { display: none; }
+  .guide-dialog-footer button { width: 100%; padding-inline: 6px; min-height: 48px; }
+  .guide-copy-prompt { min-width: 0; }
+}
+@media (max-width: 360px) {
+  .guide-discovery { grid-template-columns: minmax(0,1fr); }
+  .guide-type-select { font-size: 16px; }
+  .guide-workflow > img { display: none; }
+  .guide-page .guide-recipe-card { grid-template-columns: minmax(78px,.65fr) minmax(0,1.4fr); }
+  .guide-card-content { padding: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide-detail-image img { animation: none; }
+  .guide-page .guide-recipe-card:hover, .guide-recipe-card:hover .guide-card-action svg { translate: none; }
+}
+
+.guide-example-groups { display: grid; gap: 32px; }
+.guide-group-heading { display: flex; justify-content: space-between; align-items: end; gap: 15px; margin-bottom: 13px; }
+.guide-group-heading h3 { font-family: var(--site-display); font-size: clamp(1.3rem,2vw,1.8rem); font-weight: 700; margin: 0; }
+.guide-group-heading p { color: var(--foreground-2); font-size: 14px; margin: 4px 0 0; }
+.guide-group-heading button { min-height: 44px; flex-shrink: 0; }
+@media (max-width: 620px) {
+  .guide-example-groups { gap: 24px; }
+  .guide-card-summary { display: block; overflow: visible; }
+  .guide-group-heading { align-items: center; gap: 8px; }
+  .guide-group-heading p { font-size: 13px; }
+  .guide-group-heading button { min-height: 44px; padding-inline: 8px; font-size: 12px; }
+}
+
+/* A featured recipe is the editorial focal point of each unfiltered workflow. */
+@media (min-width: 621px) {
+  .guide-page .guide-recipe-featured {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: minmax(0,1.4fr) minmax(0,1fr);
+    align-items: stretch;
+  }
+  .guide-recipe-featured .guide-card-image {
+    height: 100%;
+    min-height: 190px;
+    aspect-ratio: auto;
+    border-bottom: 0;
+    border-right: 1px solid var(--border);
+  }
+  .guide-recipe-featured .guide-card-content {
+    justify-content: center;
+    padding: clamp(16px,2vw,25px);
+  }
+  .guide-recipe-featured .guide-card-content > strong { font-size: clamp(1.4rem,2.2vw,2rem); }
+}
+@media (max-width: 620px) {
+  .guide-page .guide-recipe-featured {
+    grid-template-columns: minmax(0,1fr);
+    min-height: 0;
+  }
+  .guide-recipe-featured .guide-card-content { order: -1; padding: 14px; }
+  .guide-recipe-featured .guide-card-content > strong { font-size: 1.38rem; }
+  .guide-recipe-featured .guide-card-image {
+    aspect-ratio: 1.8;
+    height: auto;
+    width: 100%;
+    margin-left: 0;
+    border-top: 1px solid var(--border);
+  }
+}

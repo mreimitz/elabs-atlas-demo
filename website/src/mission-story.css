@@ -1,0 +1,135 @@
+/* Story audience canvas. The presenter-style rail stays outside the slide. */
+.mission-story { display: grid; container-type: inline-size; min-width: 0; width: 100%; }
+.mission-story-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 7px 16px; padding: 0 0 12px; color: var(--foreground-2); font-size: 13px; }
+.mission-story-meta > span { display: inline-flex; align-items: center; gap: 7px; }
+.mission-story-meta > span:first-child { color: var(--foreground); font-weight: 650; }
+.mission-story-stage { position: relative; width: 100%; min-width: 0; aspect-ratio: 16 / 9; min-height: 500px; display: grid; grid-template-rows: minmax(0, 1fr); background: var(--background); color: var(--foreground); border: 1px solid var(--border); border-radius: 5px; overflow: hidden; isolation: isolate; }
+.mission-scene { position: relative; padding: clamp(22px, 4cqi, 42px); min-width: 0; min-height: 0; background: var(--background); color: var(--foreground); animation: mission-scene-in 260ms cubic-bezier(.16, 1, .3, 1) both; }
+.mission-scene-kicker { display: inline-block; margin-bottom: 9px; color: var(--primary-text); font-size: clamp(12px, 1.45cqi, 15px); line-height: 1.4; font-weight: 650; }
+.mission-scene h3 { color: var(--foreground); font-size: clamp(25px, 4.35cqi, 50px); letter-spacing: -.036em; line-height: 1.015; font-weight: 740; }
+.mission-scene p { margin-top: 10px; color: var(--foreground-2); font-size: clamp(13px, 1.65cqi, 17px); line-height: 1.5; }
+@keyframes mission-scene-in { from { opacity: 0; translate: 0 4px; } to { opacity: 1; translate: 0 0; } }
+
+/* Decision slide. The source artwork is framed as a technical visual rather than
+   displayed as another application screenshot. */
+.mission-scene-decision { display: grid; align-content: space-between; min-height: 100%; padding: clamp(24px, 4.1cqi, 48px); }
+.mission-scene-decision-art { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.mission-scene-decision-art img { width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: 1; }
+.mission-scene-decision-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg,color-mix(in srgb,var(--background) 94%,transparent) 0%,color-mix(in srgb,var(--background) 80%,transparent) 33%,transparent 64%),linear-gradient(0deg,color-mix(in srgb,var(--background) 86%,transparent) 0%,transparent 30%); }
+.mission-scene-decision-copy { position: relative; z-index: 1; width: min(54%, 550px); }
+.mission-scene-decision-copy h3 { display: grid; align-content: start; gap: 9px; }
+.mission-story-stat { display: block; font-family: var(--site-display); font-variant-numeric: tabular-nums; color: var(--primary); font-size: clamp(76px, 13.4cqi, 160px); font-weight: 730; line-height: .83; letter-spacing: -.055em; }
+.mission-story-stat > span { font-size: .47em; margin-left: .075em; letter-spacing: -.055em; }
+.mission-decision-title { display: block; max-width: 430px; font-size: clamp(23px, 4.5cqi, 53px); line-height: 1.04; }
+.mission-scene-decision-copy p { max-width: 370px; }
+.mission-qualification-mark { display: flex; gap: 11px; align-items: center; margin-top: clamp(15px, 2.6cqi, 32px); }
+.mission-qualification-mark > span { display: block; color: var(--primary); font-family: var(--site-display); font-size: clamp(27px, 4.2cqi, 48px); font-weight: 700; line-height: 1; letter-spacing: -.035em; }
+.mission-qualification-mark > div { display: grid; gap: 1px; padding-left: 11px; border-left: 1px solid var(--border-strong); }
+.mission-qualification-mark strong { font-size: clamp(12px, 1.5cqi, 15px); font-weight: 650; }
+.mission-qualification-mark small { font-size: 12px; color: var(--foreground-2); }
+.mission-scene-actions { position: relative; z-index: 1; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.mission-story-detour-button { min-height: 44px; height: auto; max-width: 100%; padding-inline: 12px; font-size: 13px; white-space: normal; text-align: left; }
+.mission-story-detour-button svg { flex: 0 0 auto; }
+.mission-scene-decision .mission-story-detour-button { background: var(--background); border-color: var(--border-strong); color: var(--foreground); }
+.mission-scene-decision .mission-story-detour-button:hover { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+
+/* Evidence slide: an independently reusable chart rendered inside the story. */
+.mission-scene-evidence, .mission-scene-architecture { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: clamp(14px, 2cqi, 24px); }
+.mission-scene-evidence header p, .mission-scene-architecture header p { margin-top: 7px; }
+.mission-scene-evidence header h3, .mission-scene-architecture header h3 { font-size: clamp(25px, 3.85cqi, 45px); }
+.mission-story-chart { min-width: 0; align-self: center; }
+.mission-scene-evidence footer, .mission-scene-architecture footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; }
+.mission-scene-evidence footer > div { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+.mission-scene-evidence footer > div [data-slot="button"] { min-height: 44px; }
+.mission-source-caption { display: inline-flex; align-items: center; gap: 6px; color: var(--foreground-2); font-size: 12px; line-height: 1.4; }
+.mission-source-caption svg { color: var(--primary-text); flex: 0 0 auto; }
+.mission-scene-architecture-figure { align-self: stretch; min-width: 0; min-height: 0; display: grid; place-items: center; }
+.mission-scene-architecture-figure img { width: 100%; height: 100%; min-height: 0; max-height: 100%; object-fit: contain; }
+
+/* Detours take over the audience canvas and preserve the main scene. */
+.mission-scene-exposure { display: grid; grid-template-columns: minmax(0,.73fr) minmax(0,1.27fr); align-items: center; gap: clamp(16px,3cqi,36px); }
+.mission-scene-exposure-copy h3 { font-size: clamp(27px,4.4cqi,51px); }
+.mission-detour-insight { display: grid; gap: 5px; padding-top: 14px; margin-top: 19px; border-top: 1px solid var(--border-strong); }
+.mission-detour-insight strong { color: var(--primary); font-size: clamp(21px,3.6cqi,39px); line-height: 1; font-family: var(--site-display); font-weight: 740; letter-spacing: -.025em; }
+.mission-detour-insight span { color: var(--foreground-2); font-size: clamp(12px,1.5cqi,15px); line-height: 1.5; }
+.mission-comparison { min-width: 0; }
+.mission-line-legend { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 7px 14px; color: var(--foreground); font-size: 12px; }
+.mission-line-legend > span { display: inline-flex; align-items: center; gap: 6px; }
+.mission-line-swatch { height: 3px; width: 20px; background: var(--line-color); }
+.mission-line-two { --line-color: var(--primary); }
+.mission-line-four { --line-color: var(--chart-2); }
+.mission-comparison svg { display: block; width: 100%; height: auto; overflow: visible; }
+.mission-line-grid { stroke: var(--border); stroke-width: .8; }
+.mission-line-pending { fill: var(--secondary); opacity: .55; }
+.mission-line-threshold { stroke: var(--foreground-2); stroke-width: 1.7; stroke-dasharray: 6 5; }
+.mission-threshold-label { font-family: var(--font-sans); font-size: 12px; fill: var(--foreground); }
+.mission-axis-label { fill: var(--muted-foreground); font-family: var(--font-sans); font-size: 14px; }
+.mission-axis-heading { font-family: var(--font-sans); font-size: 13px; fill: var(--foreground-2); }
+.mission-series-path { stroke: var(--line-color); stroke-width: 3.2; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+.mission-line-four .mission-series-path { stroke-dasharray: 7 3; }
+.mission-series-point { fill: var(--line-color); stroke: var(--background); stroke-width: 1.5; }
+.mission-comparison figcaption { color: var(--muted-foreground); font-size: 12px; text-align: right; margin-top: 5px; }
+.mission-scene-camera { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); align-items: center; gap: 18px; }
+.mission-scene-camera-copy h3 { max-width: 280px; }
+.mission-camera-spec { display: grid; gap: 7px; padding: 13px 0; border-block: 1px solid var(--border); margin: 18px 0 14px; }
+.mission-camera-spec div { display: grid; grid-template-columns: 46px 1fr; align-items: baseline; gap: 8px; }
+.mission-camera-spec dt { color: var(--primary-text); font-size: 12px; font-weight: 650; }
+.mission-camera-spec dd { margin: 0; color: var(--foreground); font-size: clamp(12px,1.5cqi,15px); }
+.mission-camera-drawing { min-width: 0; margin-inline: -4px; }
+.mission-camera-drawing img { width: 100%; object-fit: contain; }
+
+/* Compact presenter strip. Main scene buttons stay operable by keyboard. */
+.mission-story-navigation { display: flex; min-width: 0; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 14px; }
+.mission-story-position { display: flex; align-items: center; gap: 9px; }
+.mission-story-position > svg { color: var(--primary-text); flex: none; }
+.mission-story-position > div { display: grid; gap: 1px; }
+.mission-story-position strong { color: var(--foreground); font-size: 13px; line-height: 1.3; font-weight: 650; }
+.mission-story-position span { color: var(--muted-foreground); font-size: 12px; line-height: 1.3; }
+.mission-story-scene-index { display: flex; flex-wrap: wrap; min-width: 0; gap: 5px; }
+.mission-story-index-button { min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 7px; padding: 7px 10px; font-size: 12px; color: var(--foreground-2); background: transparent; border: 1px solid var(--border); border-radius: 3px; text-align: center; }
+.mission-story-index-button:hover { color: var(--foreground); background: var(--muted); }
+.mission-story-index-button[aria-pressed="true"] { background: color-mix(in srgb,var(--primary) 12%,var(--background)); border-color: var(--primary-text); color: var(--primary-text); font-weight: 650; }
+.mission-story-index-button span { display: none; }
+.mission-story-arrows { display: flex; gap: 7px; }
+.mission-story-arrows > button, .mission-story-return { min-height: 44px; }
+.mission-story-arrows > button { width: 44px; }
+.mission-story-announcement { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@container (min-width: 850px) { .mission-story-index-button span { display: inline; } }
+@container (max-width: 690px) {
+  .mission-story-stage { aspect-ratio: auto; min-height: 360px; grid-template-rows: auto; }
+  .mission-scene-decision { padding: 22px; }
+  .mission-scene-architecture-figure img { height: auto; max-height: none; }
+  .mission-scene-decision-art { inset: 0; }
+  .mission-scene-decision-copy { width: min(60%, 320px); }
+  .mission-scene-camera, .mission-scene-exposure { grid-template-columns: 1fr; gap: 15px; }
+  .mission-scene-camera-copy h3 { max-width: none; }
+  .mission-camera-spec { grid-template-columns: repeat(3, minmax(0,1fr)); margin-top: 12px; }
+  .mission-camera-spec div { grid-template-columns: 1fr; gap: 4px; }
+  .mission-scene-exposure-copy h3 { max-width: none; }
+  .mission-detour-insight { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding-top: 11px; }
+  .mission-detour-insight strong { white-space: nowrap; }
+  .mission-detour-insight span { max-width: 290px; }
+}
+@container (max-width: 450px) {
+  .mission-story-stage { min-height: 0; }
+  .mission-scene { padding: 18px; }
+  .mission-scene-decision { padding: 0; display: flex; flex-direction: column; }
+  .mission-scene-decision-art { position: relative; inset: auto; aspect-ratio: 16 / 8; }
+  .mission-scene-decision-art img { object-position: right 34%; object-fit: cover; }
+  .mission-scene-decision-art::after { background: linear-gradient(0deg,var(--background) 0%,transparent 20%); }
+  .mission-scene-decision-copy { width: 100%; padding: 0 18px; margin-top: -4px; }
+  .mission-story-stat { font-size: 76px; }
+  .mission-decision-title { font-size: 32px; }
+  .mission-qualification-mark { margin-top: 17px; }
+  .mission-scene-actions { display: grid; grid-template-columns: 1fr; align-items: stretch; padding: 0 18px 18px; margin-top: 16px; }
+  .mission-scene-actions button { justify-content: space-between; }
+  .mission-story-navigation { gap: 9px; }
+  .mission-story-scene-index { margin-left: auto; }
+  .mission-story-arrows { width: 100%; justify-content: flex-end; }
+  .mission-story-position > svg { display: none; }
+  .mission-story-meta { font-size: 12px; }
+  .mission-scene-architecture-figure img { width: 100%; }
+  .mission-scene-evidence footer > div { width: 100%; }
+  .mission-scene-evidence footer > div [data-slot="button"] { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .mission-scene { animation: none; } }

@@ -18,6 +18,12 @@ name: Edition release
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'website/**'
+      - '.github/workflows/website-check.yml'
+      - '.impeccable/**'
+      - 'PRODUCT.md'
+      - 'DESIGN.md'
   workflow_dispatch: {}
 permissions:
   contents: read
