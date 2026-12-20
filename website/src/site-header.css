@@ -1,0 +1,138 @@
+/* Site header. Every item sits in one 40px row on a shared centre line: the Atlas lockup
+   (mark, hairline, wordmark, as on the workspace sign-in page), the primary links, then
+   GitHub and the single-line workspace sign-in. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--background);
+  border-bottom: 1px solid var(--border);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.site-nav {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  min-height: 72px;
+}
+
+/* Lockup */
+.site-brand {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 40px;
+  color: var(--site-ink);
+  text-decoration: none;
+}
+/* The mark's lime selection square hangs below and left of its circle; nudge it so the
+   circle, not the drawing's bounding box, sits on the row's centre line. */
+.site-brand svg { flex: none; width: 32px; height: 32px; translate: 1px -2px; }
+.site-brand-rule { width: 1px; height: 22px; background: var(--border-strong); }
+.site-brand-word {
+  font-family: var(--site-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+/* Shared item metrics: links, GitHub and sign-in all share one box and one type setting. */
+.desktop-nav { display: flex; align-items: center; justify-content: center; gap: 4px; }
+.desktop-nav > a,
+.site-github,
+.site-signin {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--site-ink);
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: 2px;
+  transition: background-color 160ms ease-out, border-color 160ms ease-out, color 160ms ease-out;
+}
+.desktop-nav > a { position: relative; padding-inline: 14px; }
+.desktop-nav > a::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 4px;
+  height: 2px;
+  background: var(--primary-text);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms cubic-bezier(.16, 1, .3, 1);
+}
+.desktop-nav > a:hover,
+.site-github:hover { background: color-mix(in srgb, var(--site-ink) 5%, transparent); }
+.desktop-nav > a[aria-current="page"]::after { transform: scaleX(1); }
+.desktop-nav > a[aria-current="page"] { font-weight: 600; }
+
+.site-nav-actions { justify-self: end; display: flex; align-items: center; gap: 8px; }
+.site-github { gap: 8px; padding-inline: 12px; }
+.site-github svg { flex: none; }
+
+.site-signin {
+  gap: 10px;
+  padding-inline: 14px 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--background);
+}
+.site-signin:hover { border-color: var(--site-ink); }
+.site-signin-note {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding-inline: 6px;
+  border-radius: 2px;
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-size: 12px;
+  font-weight: 500;
+}
+.site-signin svg { flex: none; color: var(--muted-foreground); transition: translate 160ms ease-out, color 160ms ease-out; }
+.site-signin:hover svg { color: var(--site-ink); translate: 2px -2px; }
+
+.site-nav .mobile-menu-toggle { display: none; }
+.mobile-nav { display: none; }
+
+@media (max-width: 1260px) {
+  .desktop-nav > a { padding-inline: 11px; }
+  .desktop-nav > a::after { left: 11px; right: 11px; }
+  .site-github { width: 40px; padding: 0; justify-content: center; }
+  .site-github-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (max-width: 1100px) {
+  .site-nav { grid-template-columns: 1fr auto; min-height: 64px; }
+  .desktop-nav, .site-nav .site-nav-actions { display: none; }
+  .site-nav .mobile-menu-toggle { display: inline-flex; justify-self: end; }
+  .mobile-nav { display: grid; gap: 4px; padding-bottom: 18px; }
+  .mobile-nav > a:not(.site-signin) {
+    display: block;
+    padding: 12px 2px;
+    border-bottom: 1px solid var(--border);
+    color: var(--site-ink);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .mobile-nav > a[aria-current="page"] { color: var(--primary-text); font-weight: 650; }
+  .mobile-nav > .site-signin { justify-self: start; margin-top: 12px; }
+}
+@media (max-width: 620px) {
+  .site-nav { min-height: 60px; }
+  .site-brand { gap: 10px; }
+  .site-brand svg { width: 28px; height: 28px; }
+  .site-brand-rule { height: 20px; }
+  .site-brand-word { font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .desktop-nav > a::after, .site-signin svg { transition: none; }
+}

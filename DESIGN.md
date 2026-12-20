@@ -193,7 +193,7 @@ components:
   navigation:
     backgroundColor: "{colors.background}"
     textColor: "{colors.primary-foreground}"
-    height: "76px"
+    height: "72px"
 ---
 
 # Design System: Atlas public website
@@ -324,7 +324,7 @@ Media and exhibit cards use compact radii, clipped imagery, semantic ground and 
 
 ### Navigation
 
-The sticky navigation uses the near-white ground, Atlas mark and close-set Atlas wordmark, a fine bottom rule and a restrained row of links. The desktop bar is 76px tall, with the mark on the left, the primary links centered, and GitHub plus an outline workspace sign-in link labeled invitation-only on the right. Mobile replaces the desktop links with an icon menu trigger and a disclosed vertical navigation. Keep the original Atlas mark and its construction detail intact. The hero’s primary action and the How it works navigation link lead to the film at `#how-it-works`. Public tour navigation leads directly to the interactive workshop at `#live-workflow`.
+The sticky navigation uses the near-white ground, a fine bottom rule and one 72px row in which every item shares a 40px box and a single centre line. On the left is the workspace sign-in page's lockup: the Atlas mark (32px, optically nudged so its circle, not its lime selection square, sits on the centre line), a 22px hairline and the Inter Tight wordmark at 22px/700. The four primary links sit centred in the remaining space in Atlas neutral sans at 15px/500 with a quiet hover tint; the current page is 600 weight with a 2px lime-text underline. On the right are GitHub and a single-line outline workspace sign-in link carrying a muted "Invite only" tag and an arrow; no header item is two lines tall. From 1260px down the links tighten and GitHub becomes an icon with an accessible label. At 1100px and below the links and actions move into a disclosed vertical menu behind an icon trigger. Keep the original Atlas mark and its construction detail intact. The hero’s primary action and the How it works navigation link lead to the film at `#how-it-works`. Public tour navigation leads directly to the interactive workshop at `#live-workflow`.
 
 ### Drafting sheets and blueprint illustrations
 
