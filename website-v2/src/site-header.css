@@ -5,8 +5,10 @@
   position: sticky;
   top: 0;
   z-index: 30;
-  background: var(--background);
-  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--background) 78%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -81,22 +83,34 @@
 .site-github svg { flex: none; }
 
 .site-signin {
-  gap: 10px;
-  padding-inline: 14px 12px;
-  border: 1px solid var(--border-strong);
-  background: var(--background);
+  gap: 8px;
+  height: 36px;
+  max-width: 100%;
+  min-width: 0;
+  padding-inline: 13px 11px;
+  border: 1px solid color-mix(in srgb, var(--border-strong) 80%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--background) 55%, transparent);
 }
-.site-signin:hover { border-color: var(--site-ink); }
+.site-signin:hover { border-color: var(--site-ink); background: color-mix(in srgb, var(--card) 80%, transparent); }
 .site-signin-note {
   display: inline-flex;
   align-items: center;
+  gap: 6px;
   height: 20px;
-  padding-inline: 6px;
-  border-radius: 2px;
-  background: var(--muted);
-  color: var(--muted-foreground);
+  padding-inline: 7px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--muted) 88%, var(--card));
+  color: var(--foreground-2);
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 560;
+}
+.site-signin-note::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary-text);
 }
 .site-signin svg { flex: none; color: var(--muted-foreground); transition: translate 160ms ease-out, color 160ms ease-out; }
 .site-signin:hover svg { color: var(--site-ink); translate: 2px -2px; }
@@ -107,8 +121,7 @@
 @media (max-width: 1260px) {
   .desktop-nav > a { padding-inline: 11px; }
   .desktop-nav > a::after { left: 11px; right: 11px; }
-  .site-github { width: 40px; padding: 0; justify-content: center; }
-  .site-github-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .site-github { padding-inline: 8px; }
 }
 @media (max-width: 1100px) {
   :root { --site-header-height: 64px; }
@@ -133,6 +146,18 @@
   .site-brand svg { width: 28px; height: 28px; }
   .site-brand-rule { height: 20px; }
   .site-brand-word { font-size: 20px; }
+  .site-footer .site-signin,
+  .mobile-nav > .site-signin {
+    gap: 6px;
+    max-width: 100%;
+    padding-inline: 10px 8px;
+    font-size: 14px;
+  }
+  .site-footer .site-signin-note,
+  .mobile-nav .site-signin-note {
+    padding-inline: 6px 7px;
+    font-size: 11px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .desktop-nav > a::after, .site-signin svg { transition: none; }

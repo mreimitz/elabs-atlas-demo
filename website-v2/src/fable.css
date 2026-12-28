@@ -1,0 +1,375 @@
+@font-face { font-family: Archivo; font-style: normal; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; src: url("/welcome/v2/fonts/archivo-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: Archivo; font-style: normal; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; src: url("/welcome/v2/fonts/archivo-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("/welcome/v2/fonts/ibm-plex-mono-400-latin.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("/welcome/v2/fonts/ibm-plex-mono-500-latin.woff2") format("woff2"); }
+
+:root { --accent: #D4EE5A; --accent-ink: #52650A; --on-accent: #131518; }
+.fable {
+  --desk: #ECEBE7; --sheet: #FDFCF9; --ink: #131518; --graphite: #5A5F67; --mist: #8D9299; --night: #0D0F12; --night-2: #171A1F;
+  --signal: #FF4D1C;
+  --hair: rgba(19, 21, 24, .12); --hair-n: rgba(253, 252, 249, .14);
+  --disp: Archivo, "Helvetica Neue", Arial, sans-serif; --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --sh: 0 0 0 1px rgba(19, 21, 24, .07), 0 1px 1px rgba(19, 21, 24, .06), 0 10px 18px -8px rgba(19, 21, 24, .16), 0 30px 50px -22px rgba(19, 21, 24, .30);
+  --sh-up: 0 0 0 1px rgba(19, 21, 24, .09), 0 2px 2px rgba(19, 21, 24, .06), 0 18px 28px -10px rgba(19, 21, 24, .22), 0 48px 70px -26px rgba(19, 21, 24, .40);
+  --gut: clamp(18px, 3vw, 40px); --ease: cubic-bezier(.2, 0, 0, 1);
+  background: var(--desk); color: var(--ink); font: 400 17px/1.55 var(--disp); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: clip;
+}
+.fable a { color: inherit; }
+.fable button { font: inherit; color: inherit; cursor: pointer; }
+.fable h1, .fable h2, .fable h3, .fable p, .fable ol, .fable ul, .fable figure, .fable dl, .fable dd { margin: 0; padding: 0; }
+.fable h1, .fable h2, .fable h3 { font-family: var(--disp); }
+.fable ol, .fable ul { list-style: none; }
+.fable :focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 2px; }
+.fable .wrap { max-width: calc(1360px + 2 * var(--gut)); margin: 0 auto; padding: 0 var(--gut); }
+.fable h2 { font: 680 clamp(2.5rem, 5.7vw, 5.5rem)/.92 var(--disp); font-stretch: 80%; letter-spacing: -.04em; text-wrap: balance; }
+.fable .lede { font-size: clamp(1.06rem, 1.4vw, 1.3rem); line-height: 1.48; max-width: 33em; }
+.fable .btn { display: inline-flex; align-items: center; gap: 11px; height: 54px; padding: 0 24px 0 20px; background: var(--ink); color: var(--sheet); border: 0; border-radius: 7px; font-weight: 600; font-size: 16.5px; text-decoration: none; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 1px 2px rgba(0, 0, 0, .3), 0 14px 22px -12px rgba(19, 21, 24, .7); transition: transform .15s var(--ease); }
+.fable .btn:hover { transform: translateY(-1px); }
+.fable .btn:active { transform: translateY(1px); }
+.fable .link { font-weight: 600; text-underline-offset: 5px; text-decoration-thickness: 1.5px; }
+.fable .led { display: inline-block; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 1.5px rgba(19, 21, 24, .8), 0 0 9px var(--accent); }
+.fable .night .led, .fable .dk .led, .fable .btn .led { box-shadow: 0 0 10px var(--accent); }
+.fable .site-header { background: var(--desk); border-bottom: 0; backdrop-filter: none; }
+.fable .site-nav { min-height: 68px; }
+.fable section[id], .fable #themes, .fable #faq, .fable #how-it-works, .fable #artifacts, .fable #ownership, .fable #get-started { scroll-margin-top: calc(var(--site-header-height) + 20px); }
+.fable .site-brand, .fable .desktop-nav a, .fable .site-github, .fable .site-signin { color: var(--ink); font-family: var(--disp); }
+.fable .site-brand-word { font: 700 21px/1 var(--disp); font-stretch: 88%; letter-spacing: -.03em; }
+.fable .desktop-nav { justify-content: center; gap: 30px; font-size: 15px; font-weight: 500; }
+.fable .desktop-nav a, .fable .site-github { text-decoration: none; }
+.fable .desktop-nav a:hover, .fable .site-github:hover { text-decoration: underline; text-underline-offset: 5px; }
+.fable .site-signin { display: inline-flex; align-items: center; gap: 9px; box-shadow: inset 0 0 0 1.5px var(--ink); border: 0; border-radius: 6px; height: 38px; padding: 0 14px; text-decoration: none; background: transparent; }
+.fable .site-signin small { font: 500 10.5px/1 var(--mono); color: var(--graphite); }
+.fable .site-footer { background: var(--night); color: #9EA3AA; border-top: 1px solid var(--hair-n); }
+.fable .site-footer .brand-link, .fable .footer-links a, .fable .site-footer .site-signin { color: #9EA3AA; }
+
+.fable .hero { position: relative; padding-bottom: 44px; background: radial-gradient(900px 420px at 78% -6%, #F8F7F4 0, rgba(248, 247, 244, 0) 70%); }
+.fable .hero-top { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(310px, .78fr); gap: clamp(24px, 4vw, 64px); align-items: end; padding: clamp(28px, 4.6vw, 60px) 0 clamp(28px, 3.4vw, 46px); }
+.fable h1 { font: 690 clamp(3.3rem, 9vw, 8.6rem)/.87 var(--disp); font-stretch: 79%; letter-spacing: -.047em; margin-left: -.04em; }
+.fable h1 .dot { display: inline-block; width: .17em; height: .17em; margin-left: .035em; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 .028em var(--ink), 0 0 .5em .05em var(--accent); animation: fable-breathe 2.6s ease-in-out infinite; }
+@keyframes fable-breathe { 50% { box-shadow: 0 0 0 .028em var(--ink), 0 0 .9em .14em var(--accent); } }
+.fable .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 26px; }
+.fable .spec { display: flex; flex-wrap: wrap; gap: 8px 0; margin-top: 24px; font: 500 11.5px/1.3 var(--mono); color: var(--graphite); }
+.fable .spec li { padding-right: 13px; margin-right: 13px; border-right: 1px solid var(--hair); }
+.fable .spec li:last-child { border: 0; margin: 0; padding: 0; }
+
+.fable .stagewrap { position: relative; }
+.fable .stagewrap::before { content: ""; position: absolute; inset: -30px -60px -10px; background: radial-gradient(rgba(19, 21, 24, .17) 1px, transparent 1.3px) 0 0/24px 24px; -webkit-mask: radial-gradient(60% 62% at 50% 46%, #000 30%, transparent 78%); mask: radial-gradient(60% 62% at 50% 46%, #000 30%, transparent 78%); pointer-events: none; }
+.fable .stagewrap::after { content: ""; position: absolute; inset: -12px -10px -12px; pointer-events: none; --x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17'%3E%3Cpath d='M8.5 0v17M0 8.5h17' stroke='%23131518' stroke-opacity='.5'/%3E%3Ccircle cx='8.5' cy='8.5' r='3.5' fill='none' stroke='%23131518' stroke-opacity='.5'/%3E%3C/svg%3E"); background: var(--x) 0 0 no-repeat, var(--x) 100% 0 no-repeat, var(--x) 0 100% no-repeat, var(--x) 100% 100% no-repeat, repeating-linear-gradient(90deg, rgba(19, 21, 24, .38) 0 1px, transparent 1px 12px) 50% 5px/calc(100% - 80px) 5px no-repeat, repeating-linear-gradient(90deg, rgba(19, 21, 24, .5) 0 1px, transparent 1px 120px) 50% 2px/calc(100% - 80px) 8px no-repeat; }
+.fable .stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; z-index: 1; }
+.fable .wires { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.fable .wires .base { fill: none; stroke: rgba(19, 21, 24, .42); stroke-width: 1.4; stroke-dasharray: 1.5 6; stroke-linecap: round; animation: fable-flow 1.4s linear infinite; }
+@keyframes fable-flow { to { stroke-dashoffset: -15; } }
+.fable .wires .hot { fill: none; stroke: var(--signal); stroke-width: 2.4; stroke-linecap: round; opacity: 0; }
+.fable .wires .dot { fill: var(--signal); opacity: 0; filter: drop-shadow(0 0 5px var(--signal)); }
+.fable .wires .port { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.4; }
+
+.fable .sheet { position: absolute; background: var(--sheet); border-radius: 7px; box-shadow: var(--sh); transition: box-shadow .25s, transform .25s var(--ease); }
+.fable .sheet.dk { background: #090B0E; color: #F2F1EC; }
+@media (hover: hover) and (pointer: fine) {
+  .fable .stage .sheet { cursor: grab; user-select: none; }
+  .fable .stage .sheet:hover { box-shadow: var(--sh-up); }
+}
+.fable .stage .sheet.drag { cursor: grabbing; box-shadow: var(--sh-up); transform: scale(1.012) rotate(-.5deg); }
+.fable .sheet.flash::after { content: ""; position: absolute; inset: -3px; border-radius: 10px; border: 2px solid var(--signal); pointer-events: none; animation: fable-ring 1.5s ease-out forwards; }
+@keyframes fable-ring { 0% { opacity: 1; box-shadow: 0 0 0 0 rgba(255, 77, 28, .4); } 100% { opacity: 0; box-shadow: 0 0 0 16px rgba(255, 77, 28, 0); } }
+.fable .sh-h { height: 34px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-bottom: 1px solid var(--hair); font: 500 11px/1 var(--mono); color: var(--graphite); white-space: nowrap; }
+.fable .dk .sh-h { border-color: rgba(255, 255, 255, .1); color: #9EA3AA; }
+.fable .sh-h svg { flex: none; }
+.fable .sh-h .nm { color: var(--ink); }
+.fable .dk .sh-h .nm, .fable .term .sh-h .nm { color: #F2F1EC; }
+.fable .sh-h .rev { margin-left: auto; display: flex; align-items: center; gap: 7px; }
+.fable .av { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; font: 700 10px/1 var(--disp); flex: none; }
+.fable .av.m { background: var(--signal); color: #fff; }
+.fable .av.bot { border-radius: 5px; background: var(--ink); color: var(--accent); }
+.fable .night .av.bot { background: #2A2F36; }
+
+.fable .only6, .fable .only7 { transition: opacity .4s; }
+.fable [data-rev="6"] .only7, .fable [data-rev="7"] .only6 { opacity: 0; pointer-events: none; }
+.fable .sw { display: inline-grid; vertical-align: bottom; }
+.fable .sw.b { display: grid; }
+.fable .sw > * { grid-area: 1 / 1; transition: opacity .45s, transform .5s var(--ease); }
+.fable [data-rev="6"] .sw > .s7 { opacity: 0; transform: translateY(.45em); }
+.fable [data-rev="7"] .sw > .s6 { opacity: 0; transform: translateY(-.45em); }
+
+.fable .hm { display: block; max-width: 100%; height: auto; }
+.fable .hm text { font-family: var(--mono); fill: var(--ink); }
+.fable .hm .hl, .fable .hm .rl { fill: var(--graphite); }
+.fable .hm .hl.on { fill: var(--ink); font-weight: 500; }
+.fable .hm .fill { transform-box: fill-box; transform-origin: center; transition: opacity .35s, transform .5s var(--ease); fill: #D5D8D0; }
+.fable .hm .val { transition: opacity .35s; }
+.fable .hm .pass .fill { fill: var(--accent); }
+.fable .hm .pass .val { font-weight: 500; fill: var(--on-accent); }
+.fable .hm .hatch { stroke: rgba(19, 21, 24, .2); stroke-width: 1.3; }
+.fable .hm .pend { stroke: rgba(19, 21, 24, .3); stroke-dasharray: 3 3; transition: opacity .3s; }
+.fable .hm .col { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.fable .hm .r5 .fill, .fable .hm .r5 .val { transition-delay: calc(var(--i) * 75ms); }
+.fable [data-rev="6"] .hm .r5 .fill { opacity: 0; transform: scale(.6); }
+.fable [data-rev="6"] .hm .r5 .val { opacity: 0; }
+.fable [data-rev="6"] .hm .r5l { fill: var(--mist); }
+.fable [data-rev="7"] .hm .r5 .pend { opacity: 0; }
+.fable .flash .hm .r5 .fill { animation: fable-cell 1.7s ease-out; }
+@keyframes fable-cell { 0%, 45% { stroke: var(--signal); stroke-width: 2.4; } 100% { stroke: rgba(255, 77, 28, 0); stroke-width: 2.4; } }
+.fable .hm.dk text { fill: #DADCD5; }
+.fable .hm.dk .hl, .fable .hm.dk .rl { fill: #8D9299; }
+.fable .hm.dk .col { stroke: #F2F1EC; }
+.fable .hm.dk .hatch { stroke: rgba(255, 255, 255, .2); }
+.fable .hm.dk .pend { stroke: rgba(255, 255, 255, .3); }
+
+.fable .a-chart { padding: 16px 22px 0; }
+.fable .ac-top { display: flex; justify-content: space-between; gap: 18px; align-items: flex-start; min-height: 58px; margin-bottom: 8px; }
+.fable .a-chart h3 { font: 650 16.5px/1.18 var(--disp); font-stretch: 92%; letter-spacing: -.015em; max-width: 330px; }
+.fable .a-chart p { font-size: 11.5px; color: var(--graphite); margin-top: 5px; }
+.fable .ac-kpi { text-align: right; flex: none; }
+.fable .ac-kpi b { font: 700 34px/.9 var(--disp); font-stretch: 80%; letter-spacing: -.04em; }
+.fable .ac-kpi > span { display: block; font: 500 10.5px/1 var(--mono); color: var(--graphite); margin-top: 5px; }
+.fable .ac-leg { display: flex; align-items: center; gap: 8px; margin-top: 11px; font: 500 10.5px/1 var(--mono); color: var(--graphite); }
+.fable .ac-leg .ramp { width: 54px; height: 8px; border-radius: 2px; background: linear-gradient(90deg, #ECECE7, #ACB8A8); }
+.fable .ac-leg .key { width: 12px; height: 8px; border-radius: 2px; background: var(--accent); box-shadow: 0 0 0 1px rgba(19, 21, 24, .35); margin-left: 10px; }
+.fable .ac-leg .r { margin-left: auto; color: var(--ink); }
+
+.fable .a-doc { padding: 22px 24px 0; }
+.fable .ad-k { display: flex; align-items: center; gap: 8px; font: 600 10.5px/1 var(--disp); letter-spacing: .02em; color: var(--accent-ink); }
+.fable .ad-k i { width: 30px; height: 3px; background: var(--accent); border-radius: 2px; }
+.fable .a-doc h3 { font: 680 23px/1.04 var(--disp); font-stretch: 84%; letter-spacing: -.03em; margin-top: 11px; }
+.fable .ad-stat { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 11px 13px; border-radius: 5px; background: color-mix(in srgb, var(--accent) 30%, var(--sheet)); }
+.fable .ad-stat b { font: 700 30px/1 var(--disp); font-stretch: 80%; letter-spacing: -.04em; }
+.fable .ad-stat > span { font-size: 11.5px; line-height: 1.3; }
+.fable .a-doc p { font-size: 12px; line-height: 1.5; margin-top: 13px; min-height: 54px; }
+.fable .a-doc figure { margin-top: 12px; padding: 10px; border-radius: 5px; box-shadow: inset 0 0 0 1px var(--hair); }
+.fable .a-doc figcaption { display: flex; align-items: center; gap: 7px; margin-top: 8px; font: 500 10px/1 var(--mono); color: var(--graphite); }
+
+.fable .a-story { position: relative; height: 247px; overflow: hidden; color: #F2F1EC; border-radius: 0 0 7px 7px; padding: 20px 24px; background: #06080B; }
+.fable .a-story::before { content: ""; position: absolute; inset: 0; background: radial-gradient(1px 1px at 12% 22%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 31% 64%, rgba(255, 255, 255, .7) 50%, transparent 51%), radial-gradient(1.2px 1.2px at 54% 14%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 66% 40%, rgba(255, 255, 255, .6) 50%, transparent 51%), radial-gradient(1px 1px at 83% 12%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 44% 86%, rgba(255, 255, 255, .5) 50%, transparent 51%), radial-gradient(1px 1px at 93% 34%, rgba(255, 255, 255, .8) 50%, transparent 51%); }
+.fable .a-story::after { content: ""; position: absolute; right: -176px; bottom: -352px; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle at 34% 26%, #2E6FB3 0, #12365F 34%, #081B31 62%, #050C16 100%); box-shadow: 0 0 0 2px rgba(140, 196, 255, .55), 0 0 34px 8px rgba(88, 160, 255, .45), 0 0 110px 30px rgba(60, 120, 220, .28); }
+.fable .a-story > * { position: relative; z-index: 1; }
+.fable .as-k { font: 600 10.5px/1 var(--disp); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.fable .as-big { font: 700 104px/.8 var(--disp); font-stretch: 76%; letter-spacing: -.05em; color: var(--accent); margin-top: 16px; }
+.fable .as-big small { font-size: .44em; letter-spacing: -.02em; }
+.fable .as-h { font: 650 20px/1.08 var(--disp); font-stretch: 86%; letter-spacing: -.02em; margin-top: 10px; max-width: 250px; }
+.fable .as-f { position: absolute; left: 24px; right: 24px; bottom: 16px; display: flex; justify-content: space-between; align-items: center; font: 500 10.5px/1 var(--mono); color: #B6BAC0; }
+.fable .pips { display: flex; gap: 5px; }
+.fable .pips i { width: 16px; height: 5px; border-radius: 2px; background: var(--accent); transition: background .4s .3s; }
+.fable [data-rev="6"] .pips .p5 { background: rgba(255, 255, 255, .2); }
+
+.fable .a-dia svg { display: block; }
+.fable .a-dia text { font-family: var(--disp); }
+.fable .a-dia .n rect { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.3; }
+.fable .a-dia .n.hot rect { fill: var(--accent); }
+.fable .a-dia .n text { font-size: 11.5px; font-weight: 600; text-anchor: middle; fill: var(--ink); }
+.fable .a-dia .n.hot text { fill: var(--on-accent); }
+.fable .a-dia .e { stroke: var(--ink); stroke-width: 1.3; fill: none; }
+.fable .a-dia .grp { fill: none; stroke: rgba(19, 21, 24, .35); stroke-dasharray: 3 4; }
+.fable .a-dia .p { fill: var(--signal); animation: fable-hop 1.8s linear infinite; }
+@keyframes fable-hop { 0% { transform: translateX(0); opacity: 0; } 15%, 80% { opacity: 1; } 100% { transform: translateX(14px); opacity: 0; } }
+
+.fable .a-csv { padding: 12px 0 0; font: 400 11.5px/1.9 var(--mono); }
+.fable .a-csv ol { counter-reset: l; }
+.fable .a-csv li { counter-increment: l; display: flex; padding: 0 14px 0 0; border-left: 2px solid transparent; }
+.fable .a-csv li::before { content: counter(l); width: 30px; text-align: right; padding-right: 10px; color: var(--mist); flex: none; }
+.fable .a-csv .l6 span { transition: clip-path .9s steps(28); }
+.fable [data-rev="6"] .a-csv .l6 span { clip-path: inset(0 100% 0 0); }
+.fable [data-rev="7"] .a-csv .l6 { background: color-mix(in srgb, var(--accent) 26%, transparent); }
+.fable .flash .a-csv .l6 { border-left-color: var(--signal); }
+.fable .csv-f { display: flex; justify-content: space-between; margin: 12px 14px 0; padding-top: 10px; border-top: 1px solid var(--hair); font-size: 10.5px; color: var(--graphite); }
+.fable .csv-f .sw { color: var(--ink); }
+
+.fable .sheet.term { background: #101216; color: #D5D8D2; border-radius: 10px; }
+.fable .term .sh-h { border-color: rgba(255, 255, 255, .08); color: #8D9299; }
+.fable .term .sh-h .nm { color: #E9EAE4; }
+.fable .t-b { margin: 0; padding: 14px 16px; font: 400 11.5px/1.66 var(--mono); white-space: pre-wrap; }
+.fable .t-b .pr { color: var(--accent); }
+.fable .t-b .call b { color: #fff; font-weight: 500; }
+.fable .t-b .res { color: #8D9299; }
+.fable .t-b .call i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--signal); margin-right: 8px; box-shadow: 0 0 8px var(--signal); }
+.fable .t-b .caret { display: inline-block; width: 7px; height: 14px; background: var(--accent); vertical-align: -2px; animation: fable-blink 1s steps(1) infinite; }
+@keyframes fable-blink { 50% { opacity: 0; } }
+.fable .term .t-b, .fable .term .sh-h { transition: opacity .8s; }
+.fable .term.closed .t-b { opacity: .55; }
+.fable .term.closed .sh-h .led { background: #4A4F57; box-shadow: none; }
+.fable .term.closed .caret { display: none; }
+
+.fable .cur { position: absolute; left: 0; top: 0; z-index: 90; pointer-events: none; opacity: 0; transition: transform 1.1s cubic-bezier(.4, 0, .1, 1), opacity .35s; }
+.fable .cur.on { opacity: 1; }
+.fable .cur span { position: absolute; left: 14px; top: 16px; padding: 4px 8px; border-radius: 4px 10px 10px 10px; background: var(--signal); color: #fff; font: 600 11px/1 var(--disp); white-space: nowrap; }
+
+.fable .stagebar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 40px; align-items: start; margin-top: 30px; }
+.fable .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.fable .steps li { padding-top: 11px; border-top: 2px solid var(--hair); font-size: 14px; line-height: 1.35; color: var(--mist); transition: color .4s, border-color .4s; }
+.fable .steps li b { display: block; font: 500 11px/1 var(--mono); margin-bottom: 7px; }
+.fable .steps li.done { color: var(--ink); border-color: var(--ink); }
+.fable .steps li.on { color: var(--ink); border-color: var(--signal); }
+.fable .ctl { display: flex; align-items: center; gap: 12px; }
+.fable .seg { display: flex; padding: 3px; border-radius: 8px; background: rgba(19, 21, 24, .08); box-shadow: inset 0 1px 2px rgba(19, 21, 24, .12); }
+.fable .seg button, .fable .replay { height: 34px; padding: 0 13px; border: 0; border-radius: 6px; background: none; font: 500 12px/1 var(--mono); }
+.fable .seg button[aria-pressed="true"] { background: var(--sheet); box-shadow: 0 1px 2px rgba(19, 21, 24, .25), 0 0 0 1px rgba(19, 21, 24, .06); }
+.fable .replay { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.fable .replay:hover { background: var(--ink); color: var(--sheet); }
+.fable .note { margin-top: 16px; font: 400 11.5px/1.4 var(--mono); color: var(--graphite); }
+
+.fable .night { background: var(--night); color: #F2F1EC; }
+.fable .night .lede { color: #C4C7C2; }
+.fable .band { padding: clamp(64px, 9vw, 132px) 0; }
+.fable .grave { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, .8fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
+.fable .grave h2 { font-size: clamp(2.9rem, 7.2vw, 7.2rem); }
+.fable .truths { margin-top: clamp(28px, 4vw, 52px); display: grid; gap: 18px; max-width: 34em; }
+.fable .truths li { font-size: clamp(1.05rem, 1.5vw, 1.36rem); line-height: 1.35; color: #B9BCB7; padding-left: 22px; position: relative; }
+.fable .truths li::before { content: ""; position: absolute; left: 0; top: .62em; width: 10px; height: 1.5px; background: #5A5F67; }
+.fable .verdict { margin-top: clamp(30px, 4vw, 56px); font: 680 clamp(1.7rem, 3.2vw, 3rem)/1 var(--disp); font-stretch: 82%; letter-spacing: -.03em; color: var(--accent); }
+.fable .thread { position: relative; height: 560px; overflow: hidden; -webkit-mask: linear-gradient(transparent 0, rgba(0, 0, 0, .25) 22%, #000 50%); mask: linear-gradient(transparent 0, rgba(0, 0, 0, .25) 22%, #000 50%); }
+.fable .thread ol { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 10px; }
+.fable .thread li { max-width: 86%; padding: 10px 13px; border-radius: 12px; font-size: 13.5px; line-height: 1.4; background: var(--night-2); color: #C9CCC6; }
+.fable .thread li.u { align-self: flex-end; background: #23272E; color: #F2F1EC; }
+.fable .thread li.art { padding: 10px; background: #12151A; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); }
+.fable .thread li.art b { display: flex; justify-content: space-between; font: 500 10.5px/1 var(--mono); color: #9EA3AA; margin-bottom: 9px; }
+.fable .buried { display: flex; align-items: center; gap: 9px; margin-top: 14px; font: 500 12px/1 var(--mono); color: var(--signal); }
+.fable .buried i { width: 7px; height: 7px; border-radius: 50%; background: var(--signal); }
+
+.fable .once-top, .fable .guest-top, .fable .files-top { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); align-items: end; }
+.fable .files-top { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+.fable .fader { display: flex; align-items: center; gap: 16px; margin-top: 28px; font: 500 12px/1.3 var(--mono); }
+.fable .fader small { display: block; font-size: 10.5px; color: var(--graphite); margin-top: 3px; }
+.fable .fader button { position: relative; width: 124px; height: 56px; border: 0; border-radius: 12px; background: #D6D4CE; box-shadow: inset 0 2px 5px rgba(19, 21, 24, .28), inset 0 0 0 1px rgba(19, 21, 24, .1), 0 1px 0 #fff; }
+.fable .fader button::before { content: ""; position: absolute; left: 18px; right: 18px; top: 50%; height: 4px; margin-top: -2px; border-radius: 2px; background: rgba(19, 21, 24, .3); }
+.fable .fader button i { position: absolute; top: 6px; left: 6px; width: 56px; height: 44px; border-radius: 8px; background: linear-gradient(#2A2E35, #131518); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 4px 8px rgba(19, 21, 24, .45); transition: transform .35s var(--ease); }
+.fable .fader button i::after { content: ""; position: absolute; left: 50%; top: 9px; bottom: 9px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--signal); }
+.fable .fader button[aria-checked="true"] i { transform: translateX(56px); }
+.fable .fader em { font-style: normal; color: var(--graphite); margin-left: 10px; max-width: 15em; }
+.fable .rig { display: grid; grid-template-columns: minmax(0, .84fr) clamp(40px, 7vw, 108px) minmax(0, 1.22fr); align-items: stretch; margin-top: clamp(36px, 5vw, 68px); }
+.fable .rig .src { align-self: center; position: relative; }
+.fable .view .cap { font: 500 10.5px/1 var(--mono); color: var(--graphite); }
+.fable .thumb { position: relative; overflow: hidden; background: var(--sheet); }
+.fable .thumb > div { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.fable .src .thumb { aspect-ratio: 540 / 370; border-radius: 0 0 7px 7px; }
+.fable .view .thumb { aspect-ratio: 440 / 247; border-radius: 5px; box-shadow: 0 0 0 1px var(--hair); }
+.fable .fan { width: 100%; height: 100%; overflow: visible; }
+.fable .fan path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.fable .fan .b { stroke: rgba(19, 21, 24, .42); stroke-width: 1.4; stroke-dasharray: 1.5 6; }
+.fable .fan .b.pin { stroke-dasharray: 6 6; stroke: rgba(19, 21, 24, .28); }
+.fable .fan .h { stroke: var(--signal); stroke-width: 2.4; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+.fable .fan .h.go { animation: fable-draw 1s var(--ease) forwards; }
+.fable .fan .h.half { animation: fable-drawhalf 1s var(--ease) forwards; }
+@keyframes fable-draw { 0% { stroke-dashoffset: 1; opacity: 1; } 70% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes fable-drawhalf { 0% { stroke-dashoffset: 1; opacity: 1; } 60% { stroke-dashoffset: .5; opacity: 1; } 100% { stroke-dashoffset: .5; opacity: 0; } }
+.fable .views { display: grid; gap: 16px; }
+.fable .view { position: relative; display: grid; grid-template-columns: clamp(96px, 15vw, 208px) minmax(0, 1fr) auto; gap: clamp(12px, 2vw, 26px); align-items: center; padding: 14px clamp(14px, 2vw, 24px) 14px 14px; background: var(--sheet); border-radius: 8px; box-shadow: var(--sh); }
+.fable .view h3 { font: 650 clamp(1.05rem, 1.6vw, 1.45rem)/1.1 var(--disp); font-stretch: 88%; letter-spacing: -.02em; }
+.fable .view .big { display: flex; align-items: baseline; gap: 10px; font: 700 clamp(2rem, 3.6vw, 3.3rem)/1 var(--disp); font-stretch: 78%; letter-spacing: -.045em; margin-top: 8px; }
+.fable .view .big small { font: 500 11.5px/1 var(--mono); letter-spacing: 0; color: var(--graphite); }
+.fable .tag { display: inline-flex; align-items: center; gap: 7px; font: 500 11.5px/1 var(--mono); white-space: nowrap; }
+.fable .vs { display: grid; gap: 9px; justify-items: end; }
+.fable .view.saved { background: #F1F0EC; box-shadow: 0 0 0 1px rgba(19, 21, 24, .12), 0 12px 20px -14px rgba(19, 21, 24, .2); }
+.fable .view.saved .tag i { width: 9px; height: 9px; border-radius: 2px; border: 1.5px solid var(--ink); }
+.fable .view.saved.behind .tag { color: #D93A0E; }
+.fable .view.saved.behind .tag i { border-color: var(--signal); background: var(--signal); }
+.fable .refresh { height: 34px; padding: 0 13px; border: 0; border-radius: 6px; background: var(--ink); color: var(--sheet); font: 500 11.5px/1 var(--mono); visibility: hidden; opacity: 0; transition: opacity .3s; }
+.fable .behind .refresh { visibility: visible; opacity: 1; }
+
+.fable .doors { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0; margin-top: clamp(36px, 5vw, 64px); align-items: start; }
+.fable .cli { background: #15181D; border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), 0 40px 60px -30px #000; overflow: hidden; }
+.fable .tabs { display: flex; gap: 4px; padding: 8px 8px 0; border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.fable .tabs button { display: flex; align-items: center; gap: 9px; height: 40px; padding: 0 14px; border: 0; border-radius: 8px 8px 0 0; background: none; color: #9EA3AA; font-size: 14px; font-weight: 600; }
+.fable .tabs button small { font: 500 10px/1 var(--mono); padding: 4px 6px; border-radius: 4px; background: rgba(255, 255, 255, .08); color: #C4C7C2; }
+.fable .tabs button[aria-selected="true"] { background: #0C0E11; color: #F2F1EC; }
+.fable .tabs button[aria-selected="true"] small { background: var(--accent); color: var(--on-accent); }
+.fable .cli pre { margin: 0; padding: 22px 22px 26px; min-height: 268px; background: #0C0E11; font: 400 12.5px/1.75 var(--mono); color: #C9CCC6; white-space: pre-wrap; word-break: break-word; }
+.fable .cli pre b { color: #fff; font-weight: 500; }
+.fable .cli pre i { color: #7F858D; font-style: normal; }
+.fable .cli pre u { color: var(--accent); text-decoration: none; }
+.fable .hist { position: relative; z-index: 2; margin: 46px 0 0 -44px; background: var(--sheet); color: var(--ink); border-radius: 8px; box-shadow: 0 40px 70px -24px #000, 0 0 0 1px rgba(255, 255, 255, .2); }
+.fable .hist ol li { display: grid; grid-template-columns: 46px 20px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 13px 16px; border-bottom: 1px solid var(--hair); font-size: 14px; }
+.fable .hist ol li:last-child { border: 0; }
+.fable .hist .r { font: 500 11.5px/1 var(--mono); color: var(--graphite); }
+.fable .hist small { display: block; font-size: 12px; color: var(--graphite); }
+.fable .door { font: 500 10.5px/1 var(--mono); padding: 5px 7px; border-radius: 4px; box-shadow: inset 0 0 0 1.2px var(--ink); }
+.fable .door.mcp { background: var(--ink); color: var(--accent); }
+.fable .bound { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); margin-top: clamp(44px, 6vw, 84px); align-items: center; }
+.fable .pipe { display: grid; grid-template-columns: minmax(0, 1fr) minmax(90px, .7fr) minmax(0, 1fr); align-items: center; }
+.fable .pipe .box { padding: 18px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--hair-n); }
+.fable .pipe .box b { display: block; font: 650 19px/1.1 var(--disp); font-stretch: 88%; letter-spacing: -.02em; }
+.fable .pipe .box span { display: block; font-size: 13px; line-height: 1.4; color: #B6BAC0; margin-top: 6px; }
+.fable .pipe .box.you { background: var(--sheet); color: var(--ink); box-shadow: 0 30px 50px -24px #000; }
+.fable .pipe .box.you span { color: var(--graphite); }
+.fable .pipe .box.you em { display: inline-flex; align-items: center; gap: 7px; margin-top: 11px; font: 500 11px/1 var(--mono); font-style: normal; }
+.fable .pipe .line { position: relative; height: 2px; background: repeating-linear-gradient(90deg, #F2F1EC 0 3px, transparent 3px 9px); background-size: 200% 100%; animation: fable-slide 1.2s linear infinite; }
+@keyframes fable-slide { to { background-position: -18px 0; } }
+.fable .pipe .line span { position: absolute; left: 50%; top: -30px; transform: translateX(-50%); font: 500 10.5px/1.3 var(--mono); color: #B6BAC0; text-align: center; white-space: nowrap; }
+.fable .compat li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; padding: 15px 0; border-bottom: 1px solid var(--hair-n); font-size: 16px; }
+.fable .compat li:first-child { border-top: 1px solid var(--hair-n); }
+.fable .compat b { display: flex; align-items: center; gap: 8px; font: 500 12px/1 var(--mono); }
+.fable .compat .no { color: #FF8A66; }
+.fable .compat .no i { width: 7px; height: 7px; border-radius: 50%; background: var(--signal); }
+.fable .fine { margin-top: 22px; font-size: 15px; line-height: 1.5; color: #B6BAC0; max-width: 36em; }
+.fable .fine strong { color: #F2F1EC; font-weight: 600; }
+
+.fable .kinds { display: flex; flex-wrap: wrap; gap: 8px; margin-top: clamp(30px, 4vw, 52px); }
+.fable .kinds button { display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 18px 0 14px; border: 0; border-radius: 8px; background: rgba(19, 21, 24, .06); font-weight: 600; font-size: 16px; transition: background .2s; }
+.fable .kinds button[aria-selected="true"] { background: var(--ink); color: var(--sheet); }
+.fable .kinds button[aria-selected="true"] svg { color: var(--accent); }
+.fable .viewer { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.5fr); margin-top: 14px; border-radius: 12px; overflow: hidden; box-shadow: var(--sh); }
+.fable .viewer pre { margin: 0; padding: 20px 22px; background: #0F1114; color: #C9CCC6; font: 400 12.5px/1.8 var(--mono); white-space: pre; overflow-x: auto; min-height: 440px; }
+.fable .viewer pre b { color: var(--accent); font-weight: 400; }
+.fable .viewer pre i { color: #70767E; font-style: normal; }
+.fable .viewer .file { display: flex; align-items: center; gap: 8px; padding: 0 0 14px; margin-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, .08); color: #F2F1EC; }
+.fable .pv { position: relative; display: grid; place-items: center; min-height: 440px; background: radial-gradient(rgba(19, 21, 24, .14) 1px, transparent 1.3px) 0 0/22px 22px, #E4E2DC; overflow: hidden; }
+.fable .pv .holder { position: relative; }
+.fable .pv .holder > .sheet { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.fable .under { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px 40px; margin-top: 22px; }
+.fable .under p { font-size: 15px; color: var(--graphite); max-width: 40em; }
+.fable .under p b { color: var(--ink); font-weight: 600; }
+.fable .theme { display: flex; align-items: center; gap: 14px; font: 500 12px/1.3 var(--mono); }
+.fable .theme div { display: flex; gap: 8px; padding: 6px; border-radius: 999px; background: rgba(19, 21, 24, .07); box-shadow: inset 0 1px 2px rgba(19, 21, 24, .14); }
+.fable .theme button { width: 30px; height: 30px; border-radius: 50%; border: 0; background: var(--c); box-shadow: inset 0 0 0 1.5px rgba(19, 21, 24, .3), inset 0 2px 2px rgba(255, 255, 255, .5); transition: transform .2s var(--ease); }
+.fable .theme button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--desk), 0 0 0 4px var(--ink); transform: scale(.9); }
+
+.fable .faq { padding: 0 0 clamp(64px, 9vw, 120px); }
+.fable .faq h2 { margin-bottom: 28px; }
+.fable .faq dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(28px, 5vw, 80px); border-top: 1.5px solid var(--ink); }
+.fable .faq dl > div { padding: 22px 0; border-bottom: 1px solid var(--hair); }
+.fable .faq h3, .fable .faq dt { font: 650 19px/1.2 var(--disp); font-stretch: 90%; letter-spacing: -.015em; }
+.fable .faq dd { margin-top: 8px; font-size: 15.5px; line-height: 1.5; color: var(--graphite); max-width: 36em; }
+
+.fable .yours h2 { font-size: clamp(2.9rem, 7.2vw, 7.2rem); }
+.fable .plate { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(36px, 5vw, 64px); border-radius: 12px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--hair-n); background: linear-gradient(#15181D, #101216); }
+.fable .plate div { padding: 22px 22px 24px; border-right: 1px solid var(--hair-n); }
+.fable .plate div:last-child { border: 0; }
+.fable .plate dt { font: 500 10.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #8D9299; }
+.fable .plate dd { margin-top: 14px; font: 680 clamp(1.5rem, 2.3vw, 2.2rem)/1 var(--disp); font-stretch: 82%; letter-spacing: -.03em; }
+.fable .plate dd small { display: block; margin-top: 10px; font: 400 13px/1.4 var(--disp); font-stretch: 100%; letter-spacing: 0; color: #B6BAC0; }
+.fable .go { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); margin-top: clamp(40px, 5vw, 72px); align-items: end; }
+.fable .go ol { display: grid; gap: 22px; }
+.fable .go li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 6px 0; }
+.fable .go li > b { font: 500 12px/1.9 var(--mono); color: var(--accent); }
+.fable .go li h3 { font: 650 19px/1.25 var(--disp); font-stretch: 90%; letter-spacing: -.015em; }
+.fable .go code { grid-column: 2; display: block; padding: 13px 15px; border-radius: 8px; background: #07080A; box-shadow: inset 0 0 0 1px var(--hair-n); font: 400 12.5px/1.65 var(--mono); color: #D5D8D2; white-space: pre-wrap; word-break: break-word; }
+.fable .btn.lime { background: var(--accent); color: var(--on-accent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 16px 40px -12px color-mix(in srgb, var(--accent) 60%, transparent); }
+.fable .btn.lime .led { background: var(--ink); box-shadow: none; }
+.fable .go .cta { flex-direction: column; align-items: flex-start; margin: 0; }
+.fable .go .link { color: #F2F1EC; }
+
+@media (max-width: 900px) {
+  .fable .hero-top, .fable .grave, .fable .once-top, .fable .guest-top, .fable .files-top, .fable .doors, .fable .bound, .fable .viewer, .fable .go, .fable .faq dl, .fable .rig, .fable .stagebar { grid-template-columns: 1fr; }
+  .fable .hero-top { align-items: start; }
+  .fable .steps, .fable .plate { grid-template-columns: 1fr 1fr; }
+  .fable .hist { margin: 14px 0 0; }
+  .fable .fan { display: none; }
+  .fable .rig .src { margin-bottom: 18px; }
+  .fable .thread { height: 420px; }
+  .fable .cli pre, .fable .viewer pre { min-height: 0; }
+  .fable .pv { min-height: 340px; }
+  .fable .plate div { border-bottom: 1px solid var(--hair-n); }
+}
+@media (max-width: 700px) {
+  .fable .view { grid-template-columns: 96px minmax(0, 1fr); }
+  .fable .vs { grid-column: 1 / -1; justify-items: start; grid-auto-flow: column; justify-content: start; align-items: center; }
+}
+@media (max-width: 560px) {
+  .fable .tabs button { font-size: 13px; padding: 0 10px; }
+  .fable .tabs button small { display: none; }
+  .fable .hist ol li { grid-template-columns: 40px 20px minmax(0, 1fr) auto; padding: 12px; }
+  .fable .pipe { grid-template-columns: 1fr; gap: 38px; }
+  .fable .pipe .line { width: 2px; height: 40px; justify-self: center; background: repeating-linear-gradient(#F2F1EC 0 3px, transparent 3px 9px); }
+  .fable .pipe .line span { left: 14px; top: 8px; transform: none; text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fable *, .fable *::before, .fable *::after { animation: none !important; transition: none !important; }
+}
