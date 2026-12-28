@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { atlasRelease, links } from "./content";
 import { faq, type FaqItem } from "./faq";
-import { fileSource, heatMap, icons, sheetArt, sheetBody, sheetName, sheetSize } from "./fable-art";
+import { heatMap, icons, sheetArt, sheetBody, sheetSize } from "./fable-art";
 import { FableStage } from "./FableStage";
+import { assetExamples, type AssetKind } from "./asset-source";
+import { CopyButton } from "./CopyButton";
+import { firstPrompt, localStart, mcpAdd } from "./quickstart";
 
 function Answer({ item }: { item: FaqItem }) {
   if (!item.link) return <p>{item.answer}</p>;
@@ -184,7 +187,7 @@ function Guest() {
     <div className="wrap">
       <div className="guest-top">
         <h2 id="guest-heading">Your assistant is a guest.</h2>
-        <p className="lede">People and assistants come in through the same door and leave the same kind of revision. Swap the assistant and the files do not notice.</p>
+        <p className="lede">People and assistants come in through the same door and leave the same kind of revision. Swap the assistant and the assets stay yours.</p>
       </div>
       <div className="doors">
         <div className="cli">
@@ -209,7 +212,7 @@ function Guest() {
           <div className="pipe">
             <div className="box"><b>Your assistant</b><span>Runs the model, on your account with its vendor.</span></div>
             <div className="line"><span>MCP over HTTP<br />one bearer header</span></div>
-            <div className="box you"><b>Atlas, on your host</b><span>Files, permissions and revision history.</span><em><i className="led" />no model inside</em></div>
+            <div className="box you"><b>Atlas, on your host</b><span>Assets, permissions and revision history.</span><em><i className="led" />no model inside</em></div>
           </div>
           <p className="fine"><strong>Atlas makes no model calls and needs no model API key.</strong> Authorized content may be sent to whichever assistant you connect.</p>
         </div>
@@ -240,57 +243,64 @@ function highlight(source: string) {
 }
 
 function Files() {
-  const [kind, setKind] = useState<keyof typeof sheetName>("chart");
+  const [kind, setKind] = useState<AssetKind>("chart");
   const [theme, setTheme] = useState(0);
-  const preview = useRef<HTMLDivElement>(null);
-  const holder = useRef<HTMLDivElement>(null);
+  const example = assetExamples[kind];
   useEffect(() => {
     const root = document.documentElement.style;
     root.setProperty("--accent", themes[theme][1]);
     root.setProperty("--accent-ink", themes[theme][2]);
     root.setProperty("--on-accent", themes[theme][3]);
   }, [theme]);
-  useEffect(() => {
-    const pv = preview.current;
-    const box = holder.current;
-    if (!pv || !box) return;
-    const size = () => {
-      const [w, h] = sheetSize[kind];
-      const scale = Math.min((pv.clientWidth - 56) / w, (pv.clientHeight - 56) / h, 1.5);
-      box.style.width = `${w * scale}px`;
-      box.style.height = `${h * scale}px`;
-      const sheet = box.firstElementChild as HTMLElement | null;
-      if (sheet) sheet.style.transform = `scale(${scale})`;
-    };
-    size();
-    const observer = new ResizeObserver(size);
-    observer.observe(pv);
-    return () => observer.disconnect();
-  }, [kind]);
   return <section className="band" id="artifacts" aria-labelledby="files-heading">
     <div className="wrap" id="themes">
       <div className="files-top">
-        <h2 id="files-heading">Everything is a file. Everything can link.</h2>
-        <p className="lede">Diagrams, charts, documents and stories. Each one has a source you can read, diff and take with you, and each can reference the others. Documents and stories are in {atlasRelease.version}. A new API key lists core tools first; enable the charts and stories groups with tools_enable.</p>
+        <h2 id="files-heading">Your assets stay yours.</h2>
+        <p className="lede">Diagrams, charts, documents and stories live on your own server, under Apache 2.0. The source is readable, diffable and exportable, and it stays yours when you swap assistants. Each asset can reference the others. Documents and stories are in {atlasRelease.version}. A new API key lists core tools first; enable the charts and stories groups with tools_enable.</p>
       </div>
       <div className="kinds" role="tablist" aria-label="Asset kind">
-        {(Object.keys(sheetName) as (keyof typeof sheetName)[]).map(item => <button key={item} type="button" role="tab" aria-selected={kind === item} onClick={() => setKind(item)}><span dangerouslySetInnerHTML={{ __html: icons[item] }} />{item[0].toUpperCase() + item.slice(1)}</button>)}
+        {(Object.keys(assetExamples) as AssetKind[]).map(item => <button key={item} type="button" role="tab" aria-selected={kind === item} onClick={() => setKind(item)}><span dangerouslySetInnerHTML={{ __html: icons[item] }} />{item[0].toUpperCase() + item.slice(1)}</button>)}
       </div>
       <div className="viewer">
-        <pre tabIndex={0}><span className="file"><span dangerouslySetInnerHTML={{ __html: icons.file }} />{sheetName[kind]}.yaml</span><span dangerouslySetInnerHTML={{ __html: highlight(fileSource[kind]) }} /></pre>
-        <div className="pv" ref={preview} data-rev="7">
-          <div className="holder" ref={holder}>
-            <article className={`sheet${kind === "story" ? " dk" : ""}`} style={{ width: sheetSize[kind][0], height: sheetSize[kind][1] }} dangerouslySetInnerHTML={{ __html: sheetBody(kind) }} />
-          </div>
+        <pre tabIndex={0}><span className="file"><span dangerouslySetInnerHTML={{ __html: icons.file }} />{example.file}</span><span dangerouslySetInnerHTML={{ __html: highlight(example.source) }} /></pre>
+        <div className="pv">
+          <img src={example.preview} alt={example.previewAlt} />
         </div>
       </div>
       <div className="under">
-        <p><b>Take it with you.</b> Download structured source such as YAML. Export published views as self-contained HTML, SVG or PNG. The source shown here is illustrative.</p>
+        <p><b>Take it with you.</b> {example.origin} Download structured source such as YAML or Markdown. Export published views as self-contained HTML, SVG or PNG.</p>
         <div className="theme"><span>One theme.<br />Every sheet follows.</span><div role="group" aria-label="Organisation theme">
           {themes.map((item, index) => <button key={item[0]} type="button" style={{ ["--c" as string]: item[1] }} aria-pressed={theme === index} aria-label={`${item[0]} theme`} onClick={() => setTheme(index)} />)}
         </div></div>
       </div>
-      <p className="note"><a className="link" href={links.examples}>Open the sample workspace</a></p>
+      <p className="note"><a className="link" href={links.examples} data-track="cta_examples" data-track-label="artifacts">Browse examples</a></p>
+    </div>
+  </section>;
+}
+
+function TeamBand() {
+  return <section className="band" id="team" aria-labelledby="team-heading">
+    <div className="wrap">
+      <div className="files-top">
+        <h2 id="team-heading">Review, publish, and share on your terms.</h2>
+        <p className="lede">People keep drafts private, share folders, propose a change, review it and publish it with its history. Folder permissions decide who can read and edit. One organisation theme applies to every sheet.</p>
+      </div>
+      <ul className="team-grid">
+        <li><b>Review</b><span>Propose a change, review it, and publish a specific revision. Ordinary asset approval is permission-dependent.</span></li>
+        <li><b>Publish</b><span>Published views keep their history. Live views follow the source. Saved views keep their revision until an editor refreshes them.</span></li>
+        <li><b>Permissions</b><span>A personal API key acts with its owner's access. Folder rights decide what a person, and so a connected assistant, can read.</span></li>
+        <li><b>Shared themes</b><span>The organisation theme, fonts and logo apply across diagrams, documents and stories.</span></li>
+      </ul>
+      <div className="gov" id="security">
+        <h3>Security and governance</h3>
+        <p>The Atlas repository documents the threat model, data handling, identity and vulnerability reporting. Audit-record retention is listed as not decided.</p>
+        <ul>
+          <li><a href={links.threatModel}>Threat model</a></li>
+          <li><a href={links.dataHandling}>Data handling</a></li>
+          <li><a href={links.identity}>Identity</a></li>
+          <li><a href={links.security}>SECURITY.md</a></li>
+        </ul>
+      </div>
     </div>
   </section>;
 }
@@ -307,7 +317,7 @@ function FaqAndYours() {
     </section>
     <section className="night band yours" id="get-started" aria-labelledby="yours-heading">
       <div className="wrap">
-        <h2 id="yours-heading">Yours, down to the last file.</h2>
+        <h2 id="yours-heading">Yours, down to the last asset.</h2>
         <dl className="plate">
           <div><dt>Licence</dt><dd>Apache 2.0<small>Open source. Read it, fork it, run it.</small></dd></div>
           <div><dt>Hosting</dt><dd>Self-hosted<small>Docker Desktop to evaluate, your own host for a team.</small></dd></div>
@@ -316,14 +326,15 @@ function FaqAndYours() {
         </dl>
         <div className="go">
           <ol>
-            <li><b>01</b><h3>Run Atlas on Docker Desktop.</h3><code>{`ATLAS_VERSION=${atlasRelease.version} docker compose up -d`}</code></li>
-            <li><b>02</b><h3>Connect your assistant with one header.</h3><code>{`claude mcp add --transport http atlas http://localhost:6190/mcp \\\n  --header "Authorization: Bearer <your-api-key>"`}</code></li>
-            <li><b>03</b><h3>Ask for the first asset.</h3><code>Create a heat map of the camera tests. Highlight the exposures that meet the pass mark.</code></li>
+            <li><b>01</b><h3>Download Compose, then run Atlas on Docker Desktop.</h3><div className="codecopy"><code>{localStart}</code><CopyButton text={localStart} label="Compose start" track="copy_command" /></div></li>
+            <li><b>02</b><h3>Connect your assistant with one header.</h3><div className="codecopy"><code>{mcpAdd}</code><CopyButton text={mcpAdd} label="Claude Code command" track="copy_command" /></div></li>
+            <li><b>03</b><h3>Ask for the first asset.</h3><div className="codecopy"><code>{firstPrompt}</code><CopyButton text={firstPrompt} label="First asset prompt" track="copy_prompt" /></div></li>
           </ol>
           <div className="cta">
-            <a className="btn lime" href={links.getStarted}><i className="led" />Run Atlas locally</a>
-            <a className="link" href={links.github}>Read the source on GitHub</a>
+            <a className="btn lime" href={links.getStarted} data-track="cta_get_started" data-track-label="closer"><i className="led" />Run Atlas locally</a>
+            <a className="link" href={links.github} data-track="cta_github" data-track-label="closer">Read the source on GitHub</a>
             <a className="link" href={links.release}>Release notes and current limitations</a>
+            <a className="link" href={links.watch}>Watch releases on GitHub</a>
           </div>
         </div>
       </div>
@@ -336,12 +347,15 @@ export function FableHome() {
     <section className="hero">
       <div className="wrap">
         <div className="hero-top">
-          <h1 id="hero-title">Made in chat.<br />Lives in Atlas<span className="dot" aria-hidden="true" /></h1>
           <div>
-            <p className="lede">Your assistant draws the diagram, charts the data and writes the report. Atlas keeps them as real, linked files on your own server, so one change updates every view and the work outlives the chat.</p>
+            <h1 id="hero-title">Made in chat.<br />Lives in Atlas<span className="dot" aria-hidden="true" /></h1>
+            <p className="category">Open-source MCP workspace for AI diagrams, charts and docs</p>
+          </div>
+          <div>
+            <p className="lede">Your assistant draws the diagram, charts the data and writes the report. Atlas keeps those assets yours, on your own server, under Apache 2.0. The source is readable, diffable and exportable, and the work stays yours when you swap assistants.</p>
             <div className="cta">
-              <a className="btn" href={links.getStarted}><i className="led" />Run Atlas locally</a>
-              <a className="link" href={links.examples}>Open the sample workspace</a>
+              <a className="btn" href={links.getStarted} data-track="cta_get_started" data-track-label="hero"><i className="led" />Run Atlas locally</a>
+              <a className="link" href={links.examples} data-track="cta_examples" data-track-label="hero">Browse examples</a>
             </div>
             <ul className="spec"><li>Apache 2.0</li><li>Self-hosted</li><li>No model API key</li><li>{atlasRelease.version}</li></ul>
           </div>
@@ -353,6 +367,7 @@ export function FableHome() {
     <Mechanism />
     <Guest />
     <Files />
+    <TeamBand />
     <FaqAndYours />
   </>;
 }

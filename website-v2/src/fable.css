@@ -1,7 +1,7 @@
-@font-face { font-family: Archivo; font-style: normal; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; src: url("/welcome/v2/fonts/archivo-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: Archivo; font-style: normal; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; src: url("/welcome/v2/fonts/archivo-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("/welcome/v2/fonts/ibm-plex-mono-400-latin.woff2") format("woff2"); }
-@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("/welcome/v2/fonts/ibm-plex-mono-500-latin.woff2") format("woff2"); }
+@font-face { font-family: Archivo; font-style: normal; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; src: url("/fonts/archivo-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: Archivo; font-style: normal; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; src: url("/fonts/archivo-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/ibm-plex-mono-400-latin.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/ibm-plex-mono-500-latin.woff2") format("woff2"); }
 
 :root { --accent: #D4EE5A; --accent-ink: #52650A; --on-accent: #131518; }
 .fable {
@@ -39,12 +39,25 @@
 .fable .desktop-nav a:hover, .fable .site-github:hover { text-decoration: underline; text-underline-offset: 5px; }
 .fable .site-signin { display: inline-flex; align-items: center; gap: 9px; box-shadow: inset 0 0 0 1.5px var(--ink); border: 0; border-radius: 6px; height: 38px; padding: 0 14px; text-decoration: none; background: transparent; }
 .fable .site-signin small { font: 500 10.5px/1 var(--mono); color: var(--graphite); }
-.fable .site-footer { background: var(--night); color: #9EA3AA; border-top: 1px solid var(--hair-n); }
+.fable .site-invite { display: inline-flex; align-items: center; height: 38px; padding: 0 12px; font: 600 14px/1 var(--disp); text-decoration: none; color: var(--ink); }
+.fable .site-invite:hover { text-decoration: underline; text-underline-offset: 5px; }
+.fable .site-footer { display: block; background: var(--night); color: #9EA3AA; border-top: 1px solid var(--hair-n); padding-block: 28px 32px; }
+.fable .site-footer-main { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 30px; }
 .fable .site-footer .brand-link, .fable .footer-links a, .fable .site-footer .site-signin { color: #9EA3AA; }
+.fable .site-footer-trust a { color: #F2F1EC; text-decoration: underline; text-underline-offset: 3px; }
+.fable .site-footer-trust { display: grid; gap: 8px; margin-top: 22px; font-size: 13.5px; line-height: 1.45; }
+.fable .site-footer-trust b { color: #F2F1EC; font-weight: 600; }
+.fable .placeholder { color: #FFB4A0; }
+.fable .getting-started, .fable .examples-page, .fable .guide-page { background: var(--desk); color: var(--ink); font-family: var(--disp); }
+.fable .getting-started h1, .fable .guide-intro h1, .fable .start-hero h1 { font-family: var(--disp); }
+.fable .guide-starter-action, .fable .start-hero-actions a:first-child, .fable .getting-started [data-slot="button"][data-variant="default"], .fable .getting-started .start-hero-actions [data-slot="button"] { background: var(--ink) !important; color: var(--sheet) !important; border-color: var(--ink) !important; border-radius: 7px !important; }
+.fable .mobile-nav { background: var(--desk); padding-bottom: 18px; }
+.fable .pv img { display: block; width: 100%; height: 100%; object-fit: contain; background: #E4E2DC; }
 
 .fable .hero { position: relative; padding-bottom: 44px; background: radial-gradient(900px 420px at 78% -6%, #F8F7F4 0, rgba(248, 247, 244, 0) 70%); }
 .fable .hero-top { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(310px, .78fr); gap: clamp(24px, 4vw, 64px); align-items: end; padding: clamp(28px, 4.6vw, 60px) 0 clamp(28px, 3.4vw, 46px); }
 .fable h1 { font: 690 clamp(3.3rem, 9vw, 8.6rem)/.87 var(--disp); font-stretch: 79%; letter-spacing: -.047em; margin-left: -.04em; }
+.fable .category { margin-top: 18px; font: 500 15px/1.4 var(--mono); color: var(--graphite); max-width: 36em; }
 .fable h1 .dot { display: inline-block; width: .17em; height: .17em; margin-left: .035em; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 .028em var(--ink), 0 0 .5em .05em var(--accent); animation: fable-breathe 2.6s ease-in-out infinite; }
 @keyframes fable-breathe { 50% { box-shadow: 0 0 0 .028em var(--ink), 0 0 .9em .14em var(--accent); } }
 .fable .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 26px; }
@@ -84,12 +97,11 @@
 .fable .night .av.bot { background: #2A2F36; }
 
 .fable .only6, .fable .only7 { transition: opacity .4s; }
-.fable [data-rev="6"] .only7, .fable [data-rev="7"] .only6 { opacity: 0; pointer-events: none; }
+.fable [data-rev="6"] .only7, .fable [data-rev="7"] .only6 { display: none; }
 .fable .sw { display: inline-grid; vertical-align: bottom; }
 .fable .sw.b { display: grid; }
 .fable .sw > * { grid-area: 1 / 1; transition: opacity .45s, transform .5s var(--ease); }
-.fable [data-rev="6"] .sw > .s7 { opacity: 0; transform: translateY(.45em); }
-.fable [data-rev="7"] .sw > .s6 { opacity: 0; transform: translateY(-.45em); }
+.fable [data-rev="6"] .sw > .s7, .fable [data-rev="7"] .sw > .s6 { display: none; }
 
 .fable .hm { display: block; max-width: 100%; height: auto; }
 .fable .hm text { font-family: var(--mono); fill: var(--ink); }
@@ -306,7 +318,7 @@
 .fable .kinds button[aria-selected="true"] { background: var(--ink); color: var(--sheet); }
 .fable .kinds button[aria-selected="true"] svg { color: var(--accent); }
 .fable .viewer { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.5fr); margin-top: 14px; border-radius: 12px; overflow: hidden; box-shadow: var(--sh); }
-.fable .viewer pre { margin: 0; padding: 20px 22px; background: #0F1114; color: #C9CCC6; font: 400 12.5px/1.8 var(--mono); white-space: pre; overflow-x: auto; min-height: 440px; }
+.fable .viewer pre { margin: 0; padding: 20px 22px; background: #0F1114; color: #C9CCC6; font: 400 12.5px/1.8 var(--mono); white-space: pre; overflow: auto; min-height: 440px; max-height: 520px; }
 .fable .viewer pre b { color: var(--accent); font-weight: 400; }
 .fable .viewer pre i { color: #70767E; font-style: normal; }
 .fable .viewer .file { display: flex; align-items: center; gap: 8px; padding: 0 0 14px; margin-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, .08); color: #F2F1EC; }
@@ -341,13 +353,25 @@
 .fable .go li > b { font: 500 12px/1.9 var(--mono); color: var(--accent); }
 .fable .go li h3 { font: 650 19px/1.25 var(--disp); font-stretch: 90%; letter-spacing: -.015em; }
 .fable .go code { grid-column: 2; display: block; padding: 13px 15px; border-radius: 8px; background: #07080A; box-shadow: inset 0 0 0 1px var(--hair-n); font: 400 12.5px/1.65 var(--mono); color: #D5D8D2; white-space: pre-wrap; word-break: break-word; }
+.fable .codecopy { grid-column: 2; display: grid; gap: 8px; }
+.fable .codecopy code { grid-column: auto; }
+.fable .copy { justify-self: start; height: 32px; padding: 0 12px; border: 0; border-radius: 6px; background: transparent; color: #F2F1EC; box-shadow: inset 0 0 0 1.5px #F2F1EC; font: 500 12px/1 var(--mono); }
+.fable .team-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: clamp(28px, 4vw, 48px); }
+.fable .team-grid li { padding: 18px; background: var(--sheet); border-radius: 8px; box-shadow: var(--sh); }
+.fable .team-grid b { display: block; font: 650 18px/1.2 var(--disp); margin-bottom: 8px; }
+.fable .team-grid span { color: var(--graphite); font-size: 15px; line-height: 1.45; }
+.fable .gov { margin-top: 28px; padding: 22px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--hair); }
+.fable .gov h3 { font: 650 22px/1.2 var(--disp); }
+.fable .gov p { margin-top: 8px; color: var(--graphite); }
+.fable .gov ul { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 14px; }
+.fable .gov a { font-weight: 600; }
 .fable .btn.lime { background: var(--accent); color: var(--on-accent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 16px 40px -12px color-mix(in srgb, var(--accent) 60%, transparent); }
 .fable .btn.lime .led { background: var(--ink); box-shadow: none; }
 .fable .go .cta { flex-direction: column; align-items: flex-start; margin: 0; }
 .fable .go .link { color: #F2F1EC; }
 
 @media (max-width: 900px) {
-  .fable .hero-top, .fable .grave, .fable .once-top, .fable .guest-top, .fable .files-top, .fable .doors, .fable .bound, .fable .viewer, .fable .go, .fable .faq dl, .fable .rig, .fable .stagebar { grid-template-columns: 1fr; }
+  .fable .hero-top, .fable .grave, .fable .once-top, .fable .guest-top, .fable .files-top, .fable .doors, .fable .bound, .fable .viewer, .fable .go, .fable .faq dl, .fable .rig, .fable .stagebar, .fable .team-grid { grid-template-columns: 1fr; }
   .fable .hero-top { align-items: start; }
   .fable .steps, .fable .plate { grid-template-columns: 1fr 1fr; }
   .fable .hist { margin: 14px 0 0; }

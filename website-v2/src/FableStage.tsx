@@ -321,7 +321,7 @@ export function FableStage() {
     </div>
     <div className="stagebar">
       <ol className="steps">
-        {["Claude Code appends the hot-test row over MCP.", "The chart, the report and the story follow. Nobody re-exports anything.", "The chat closes. The files stay live.", "Mara picks up the diagram in the editor. Same workspace, same history."].map((text, index) =>
+        {["Claude Code appends the hot-test row over MCP.", "The chart, the report and the story follow. Nobody re-exports anything.", "The chat closes. The assets stay yours.", "Mara picks up the diagram in the editor. Same workspace, same history."].map((text, index) =>
           <li key={text} className={step > index + 1 || step > 4 ? "done" : step === index + 1 ? "on" : ""}><b>0{index + 1}</b>{text}</li>)}
       </ol>
       <div className="ctl">

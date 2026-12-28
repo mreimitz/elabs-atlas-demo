@@ -1,0 +1,48 @@
+diagram: "1"
+title: Cold chain, end to end
+nodeStyle: card
+legend: none
+direction: LR
+layout: manual
+zones:
+  - id: field
+    title: Refrigerated transport
+    owner: customer
+    position: { x: 0, y: 70 }
+    size: { width: 285, height: 390 }
+    children:
+      - { id: sensor, title: Cargo sensor, subtitle: Temperature & humidity, icon: lucide/thermometer, position: { x: 20, y: 58 } }
+      - { id: gateway, title: Vehicle gateway, subtitle: Offline buffer, icon: lucide/radio, position: { x: 20, y: 235 } }
+  - id: cloud
+    title: Supply chain cloud
+    owner: saas
+    position: { x: 405, y: 10 }
+    size: { width: 285, height: 510 }
+    children:
+      - { id: stream, title: Event stream, subtitle: Telemetry ingestion, type: queue, icon: lucide/activity, position: { x: 20, y: 54 } }
+      - { id: monitor, title: Risk engine, subtitle: Compare to safe range, icon: lucide/shield-check, fill: highlight, position: { x: 20, y: 211 } }
+      - { id: records, title: Shipment passport, subtitle: Verified journey, type: datastore, icon: lucide/database, position: { x: 20, y: 366 } }
+  - id: teams
+    title: Logistics team
+    owner: customer
+    position: { x: 810, y: 70 }
+    size: { width: 285, height: 390 }
+    children:
+      - { id: alerts, title: Exception desk, subtitle: Investigate excursions, icon: lucide/bell, position: { x: 20, y: 58 } }
+      - { id: release, title: Release decision, subtitle: Accept or quarantine, icon: lucide/check-circle, position: { x: 20, y: 235 } }
+flows:
+  - sensor -> gateway: Read sensor
+  - gateway -> stream: Batch & stream
+  - stream -> monitor: Evaluate
+  - monitor -> records: Save evidence
+  - monitor -> alerts: Out of range
+  - records -> release: Evidence
+  - alerts -> release: Escalate
+story:
+  steps:
+    - title: Capture the journey
+      targets: [sensor, gateway, stream]
+    - title: Detect an excursion
+      targets: [monitor, alerts]
+    - title: Make the release decision
+      targets: [records, release]

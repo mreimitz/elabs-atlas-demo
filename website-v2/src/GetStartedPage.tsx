@@ -8,13 +8,12 @@ import { DraftingSheet } from "./DraftingSheet";
 import { Header, Footer } from "./SiteChrome";
 import { atlasRelease, links } from "./content";
 import recipes from "./examples-data.json";
+import { composePowershell, composeUp, composeUrl, firstPrompt, mcpAdd } from "./quickstart";
 import "./get-started.css";
 
 const releaseVersion = atlasRelease.version;
-const composeUrl = `https://raw.githubusercontent.com/mreimitz/elabs-atlas/${atlasRelease.commit}/deploy/docker-desktop/compose.yaml`;
-const localCommand = `ATLAS_VERSION=${releaseVersion} docker compose up -d`;
-const powershellCommand = `$env:ATLAS_VERSION = "${releaseVersion}"\ndocker compose up -d`;
-const firstPrompt = "Create an editable Atlas architecture diagram in my Personal area titled “My first Atlas asset”. Show exactly three components: Source, Process and Result. Connect Source → Process → Result with directed flows. Add a short description explaining the flow. Validate the saved diagram and return its Atlas link.";
+const localCommand = composeUp;
+const powershellCommand = composePowershell;
 
 function Copyable({ text, label = "Copy", variant = "command" }: { text: string; label?: string; variant?: "command" | "prompt" }) {
   const [status, setStatus] = useState<"idle" | "copied" | "selected">("idle");
@@ -33,7 +32,7 @@ function Copyable({ text, label = "Copy", variant = "command" }: { text: string;
     <textarea aria-label={variant === "prompt" ? "First asset prompt" : "Installation command"} readOnly ref={field} value={text} spellCheck={false} rows={variant === "prompt" ? 5 : text.split("\n").length} />
     <div className="start-copy-actions">
       <span role="status" aria-live="polite">{status === "copied" ? "Copied" : status === "selected" ? "Selected. Use your device’s copy shortcut." : ""}</span>
-      <Button variant={variant === "prompt" ? "default" : "outline"} size="sm" onClick={copy}>
+      <Button variant={variant === "prompt" ? "default" : "outline"} size="sm" data-track={variant === "prompt" ? "copy_prompt" : "copy_command"} data-track-label={label} onClick={copy}>
         {status === "copied" ? <Check size={17} /> : <Copy size={17} />}
         {status === "copied" ? "Copied" : label}
       </Button>
@@ -54,7 +53,7 @@ export function GetStartedPage() {
   const recipe = recipes.find(item => item.id === recipeId);
   const returnHref = recipe ? `${links.examples}?example=${encodeURIComponent(recipe.id)}` : links.examples;
 
-  return <>
+  return <div className="fable">
     <a href="#main" className="skip-link">Skip to content</a>
     <Header page="start" />
     <main id="main" className="getting-started">
@@ -132,8 +131,10 @@ export function GetStartedPage() {
               <ol className="start-instruction-list">
                 <li><strong>Create a personal API key.</strong><p>In your own Atlas workspace, open Settings → Personal → API keys. Select the tool groups your task needs. The key is shown once. Store it in your client's secret settings.</p></li>
                 <li><strong>Copy the endpoint from Atlas.</strong><p>Open Settings → MCP connection. The local default endpoint is <code>http://localhost:6190/mcp</code>. For an authenticated deployment, use that workspace’s actual origin followed by <code>/mcp</code>.</p></li>
-                <li><strong>Configure a compatible client.</strong><p>Use a client that supports remote MCP over streamable HTTP and a static Authorization bearer header. Set the URL and <code>Authorization: Bearer &lt;your-api-key&gt;</code> in its configuration. Clients that only support OAuth discovery cannot connect directly.</p></li>
+                <li><strong>Configure a compatible client.</strong><p>Use a client that supports remote MCP over streamable HTTP and a static Authorization bearer header. Set the URL and <code>Authorization: Bearer &lt;your-api-key&gt;</code> in its configuration. Clients that only support OAuth discovery cannot connect directly. Claude Code is the verified client for this release.</p></li>
               </ol>
+              <p>Connect Claude Code with this command, after you have created the API key:</p>
+              <Copyable text={mcpAdd} label="Copy Claude Code command" />
               <div className="start-client-config" data-theme="dark">
                 <div className="start-client-caption"><Terminal size={19} /><strong>Example connection</strong><span>Placeholder only</span></div>
                 <dl>
@@ -159,7 +160,7 @@ export function GetStartedPage() {
               </div>
               <h3>Verify it in Atlas.</h3>
               <p>Open the returned Atlas link, or find “My first Atlas asset” in your Personal area. Check that the diagram is editable. If an assistant cannot access the diagram tools, confirm the key's allowed groups and the correct endpoint.</p>
-              <div className="start-next-actions"><Button asChild size="lg"><a href={returnHref}>{recipe ? "Return to your selected recipe" : "Build a real example"} <ArrowRight size={19} /></a></Button><a className="start-text-link" href={links.examples}>Browse all 22 recipes <ArrowUpRight size={15} /></a></div>
+              <div className="start-next-actions"><Button asChild size="lg"><a href={returnHref}>{recipe ? "Return to your selected recipe" : "Build a real example"} <ArrowRight size={19} /></a></Button><a className="start-text-link" href={links.examples}>Browse all 25 recipes <ArrowUpRight size={15} /></a></div>
             </article>
           </div>
         </div>
@@ -172,7 +173,7 @@ export function GetStartedPage() {
         </div>
         <div id="demo" className="start-team start-demo">
           <div><Cloud size={27} /><h2>Already invited?</h2><p>The hosted demo is an authenticated Atlas edition. Public examples remain available without signing in.</p></div>
-          <Button variant="outline" asChild size="lg"><a href={links.app}>Workspace sign-in <ArrowUpRight size={18} /></a></Button>
+          <div className="start-step-links"><Button variant="outline" asChild size="lg"><a href={links.app} data-track="cta_signin" data-track-label="get-started">Workspace sign-in <ArrowUpRight size={18} /></a></Button><a className="start-text-link" href={links.invite} data-track="cta_invite" data-track-label="get-started">Request an invite <ArrowUpRight size={15} /></a></div>
         </div>
       </section>
 
@@ -197,5 +198,5 @@ export function GetStartedPage() {
       </section>
     </main>
     <Footer page="start" />
-  </>;
+  </div>;
 }

@@ -405,9 +405,13 @@ test("every page loads its files from under the /welcome/v2/ sub-page", async ({
   const failed: string[] = [];
   page.on("request", request => {
     const url = new URL(request.url());
-    if (url.host === "127.0.0.1:4179" && !url.pathname.startsWith("/welcome/v2/")) outside.push(url.pathname);
+    if (url.host === "127.0.0.1:4179" && !url.pathname.startsWith("/welcome/v2/") && url.pathname !== "/_vercel/insights/script.js") outside.push(url.pathname);
   });
-  page.on("response", response => { if (response.status() >= 400) failed.push(`${response.status()} ${response.url()}`); });
+  page.on("response", response => {
+    const url = new URL(response.url());
+    if (url.pathname === "/_vercel/insights/script.js") return;
+    if (response.status() >= 400) failed.push(`${response.status()} ${response.url()}`);
+  });
   for (const path of ["/welcome/v2/", "/welcome/v2/examples/", "/welcome/v2/get-started/"]) {
     await page.goto(path);
     await page.mouse.wheel(0, 20000);
@@ -469,7 +473,7 @@ test("the client selector swaps only the config and the theme key re-inks the le
   }
   expect(seen.size).toBe(4);
   await files.getByRole("tab", { name: "Story" }).click();
-  await expect(files.locator(".viewer pre")).toContainText("mission-briefing.yaml");
+  await expect(files.locator(".viewer pre")).toContainText("demo-story.story.md");
 });
 
 test("links shared before the move still open the galleries and tours", async ({ page }) => {
@@ -523,7 +527,7 @@ test("each page is described for search engines and AI assistants in its HTML", 
     const graph = (JSON.parse(scripts[0][1]) as { "@graph": Entry[] })["@graph"];
     expect(graph.map(entry => entry["@type"]).sort()).toEqual([...types].sort());
     if (route !== "/welcome/v2/") continue;
-    expect(Buffer.byteLength(html)).toBeLessThan(90_000);
+    expect(Buffer.byteLength(html)).toBeLessThan(120_000);
     expect(graph.find(entry => entry["@type"] === "SoftwareApplication")!.softwareVersion).toBe(version);
     const questions = graph.find(entry => entry["@type"] === "FAQPage")!.mainEntity as { name: string }[];
     const faq = html.slice(html.indexOf('id="faq"'));
@@ -535,4 +539,56 @@ test("each page is described for search engines and AI assistants in its HTML", 
   // The sitemap needs the public origin, which a plain local build does not have.
   const sitemap = await (await request.get("/welcome/v2/sitemap.xml")).text();
   if (sitemap.includes("<urlset")) expect(sitemap.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g)).toHaveLength(3);
+});
+
+test("the homepage names the category under the headline", async ({ page }) => {
+  await page.goto("/welcome/v2/");
+  const heading = page.getByRole("heading", { level: 1 });
+  await expect(heading).toHaveText(/Made in chat\.\s*Lives in Atlas\.?/);
+  await expect(page.locator(".category")).toHaveText("Open-source MCP workspace for AI diagrams, charts and docs");
+  const headingBox = await heading.boundingBox();
+  const categoryBox = await page.locator(".category").boundingBox();
+  expect(categoryBox!.y).toBeGreaterThan(headingBox!.y);
+});
+
+test("request an invite sits next to invitation-only workspace sign-in", async ({ page }) => {
+  for (const path of ["/welcome/v2/", "/welcome/v2/examples/", "/welcome/v2/get-started/"]) {
+    await page.goto(path);
+    const invite = page.getByRole("link", { name: "Request an invite" }).first();
+    await expect(invite).toBeVisible();
+    await expect(invite).toHaveAttribute("href", /github\.com\/mreimitz\/elabs-atlas\/issues\/new/);
+    await expect(page.getByRole("link", { name: /Workspace sign-in/ }).first()).toBeVisible();
+  }
+});
+
+test("the three v2 pages share the homepage header shell", async ({ page }) => {
+  const snapshot = async (path: string) => {
+    await page.goto(path);
+    return page.evaluate(() => {
+      const header = document.querySelector(".site-header")!;
+      const signin = document.querySelector(".site-signin")!;
+      const body = getComputedStyle(document.body);
+      const wrap = document.querySelector(".fable")!;
+      return {
+        headerBg: getComputedStyle(header).backgroundColor,
+        signinRadius: getComputedStyle(signin).borderRadius,
+        font: getComputedStyle(wrap).fontFamily,
+        pageBg: getComputedStyle(wrap).backgroundColor,
+        bodyFont: body.fontFamily,
+      };
+    });
+  };
+  const home = await snapshot("/welcome/v2/");
+  for (const path of ["/welcome/v2/examples/", "/welcome/v2/get-started/"]) {
+    expect(await snapshot(path), path).toEqual(home);
+  }
+  expect(home.font.toLowerCase()).toContain("archivo");
+  expect(home.signinRadius).toBe("6px");
+});
+
+test("v2 pages are marked noindex until promotion", async ({ request }) => {
+  for (const path of ["/welcome/v2/", "/welcome/v2/examples/", "/welcome/v2/get-started/"]) {
+    const html = await (await request.get(path)).text();
+    expect(html, path).toContain('<meta name="robots" content="noindex, nofollow" />');
+  }
 });

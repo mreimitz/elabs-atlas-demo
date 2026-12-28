@@ -329,7 +329,7 @@ export function ExamplesPage() {
   };
   const chooseWorkflow = (workflow: Workflow) => updateFilters({ ...filters, workflow });
 
-  return <>
+  return <div className="fable">
     <a href="#main" className="skip-link">Skip to content</a>
     <Header page="examples" />
     <main id="main" className="examples-page guide-page">
@@ -401,5 +401,5 @@ export function ExamplesPage() {
         if (title) { event.preventDefault(); title.focus(); }
       }}><RecipeDetail key={lastRecipe.id} recipe={lastRecipe} navigateRecipe={navigateRecipe} /></DialogContent>}
     </Dialog>
-  </>;
+  </div>;
 }
