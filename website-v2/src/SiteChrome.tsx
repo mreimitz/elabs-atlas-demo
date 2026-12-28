@@ -27,7 +27,7 @@ export function Header({ page = "home" }: { page?: "home" | "examples" | "start"
       </nav>
       <div className="site-nav-actions">
         <a href={links.github} className="site-github focus-ring"><span className="site-github-label">GitHub</span></a>
-        <a href={links.app} className="site-signin focus-ring">Workspace sign-in</a>
+        <a href={links.app} className="site-signin focus-ring">Workspace sign-in <small>Invitation only</small></a>
       </div>
       <Button variant="ghost" size="icon" className="mobile-menu-toggle" ref={menuToggle} aria-expanded={menuOpen} aria-controls="mobile-nav" aria-label={menuOpen ? "Close navigation" : "Open navigation"} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button>
     </div>

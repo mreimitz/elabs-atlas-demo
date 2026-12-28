@@ -1,0 +1,358 @@
+import { useEffect, useRef, useState } from "react";
+import { atlasRelease, links } from "./content";
+import { faq, type FaqItem } from "./faq";
+import { fileSource, heatMap, icons, sheetArt, sheetBody, sheetName, sheetSize } from "./fable-art";
+import { FableStage } from "./FableStage";
+
+function Answer({ item }: { item: FaqItem }) {
+  if (!item.link) return <p>{item.answer}</p>;
+  const [before, after] = item.answer.split(item.link.text);
+  return <p>{before}<a href={item.link.href}>{item.link.text}</a>{after}</p>;
+}
+
+const buriedMessages = [
+  ["u", "nice. unrelated: why is the deploy test flaky?"],
+  ["a", "The retry helper swallows the timeout. Looking at the CI logs now."],
+  ["u", "ok, fix it"],
+  ["a", "Patched. The suite passes three times in a row."],
+  ["u", "draft the standup notes"],
+  ["a", "Yesterday: thermal chart, CI fix. Today: review prep."],
+  ["u", "what should we call the retry helper?"],
+  ["a", "withBackoff reads well next to withTimeout."],
+  ["u", "summarise this PR for me"],
+  ["a", "It moves config loading behind a feature flag."],
+  ["u", "rename the flag to something shorter"],
+  ["a", "Done: cfgLazy. Two call sites updated."],
+  ["u", "where was that camera chart again?"],
+] as const;
+
+function Graveyard() {
+  const thread = useRef<HTMLOListElement>(null);
+  const [count, setCount] = useState(0);
+  const [shown, setShown] = useState(0);
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) { setShown(buriedMessages.length); setCount(buriedMessages.length); return; }
+    const node = thread.current?.parentElement;
+    if (!node) return;
+    let on = false;
+    let n = 0;
+    let timer = 0;
+    const observer = new IntersectionObserver(entries => { on = entries[0]?.isIntersecting ?? false; }, { threshold: 0.1 });
+    observer.observe(node);
+    const tick = () => {
+      if (on) {
+        if (n < buriedMessages.length) {
+          n += 1;
+          setShown(n);
+          setCount(n);
+        } else {
+          n = 0;
+          setShown(0);
+          setCount(0);
+        }
+      }
+      timer = window.setTimeout(tick, n === 0 ? 2600 : 1500);
+    };
+    timer = window.setTimeout(tick, 1500);
+    return () => { observer.disconnect(); window.clearTimeout(timer); };
+  }, []);
+  const buried = count < 1 ? "The chart, fresh in the chat." : `The chart is ${count} message${count > 1 ? "s" : ""} up.`;
+  return <section className="night band" aria-labelledby="graveyard-heading">
+    <div className="wrap grave">
+      <div>
+        <h2 id="graveyard-heading">Chat is where good work goes to die.</h2>
+        <ul className="truths">
+          <li>The diagram your assistant drew on Tuesday is forty messages up.</li>
+          <li>The chart in the deck is a screenshot of last month’s numbers.</li>
+          <li>Your colleague uses a different assistant and never saw either.</li>
+        </ul>
+        <p className="verdict">A screenshot is not a deliverable.</p>
+      </div>
+      <div aria-hidden="true">
+        <div className="thread"><ol ref={thread}>
+          <li className="u">load thermal-tests.csv from the bench</li>
+          <li className="a">Loaded. 24 runs across four temperatures, six exposures each.</li>
+          <li className="u">chart the camera tests and highlight what passes</li>
+          <li className="art"><b><span>Camera qualification</span><span>artifact</span></b><span dangerouslySetInnerHTML={{ __html: heatMap({ cw: 36, ch: 17, g: 3, lab: 0, head: 0, labels: false, vals: false, outline: false, dark: true }) }} /></li>
+          {buriedMessages.slice(0, shown).map(([who, text]) => <li key={text} className={who}>{text}</li>)}
+        </ol></div>
+        <p className="buried"><i /><span>{buried}</span></p>
+      </div>
+    </div>
+  </section>;
+}
+
+function Thumb({ kind, dy = 0 }: { kind: "chart" | "document" | "story"; dy?: number }) {
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const node = box.current;
+    if (!node) return;
+    const fit = () => {
+      const scale = node.clientWidth / sheetSize[kind][0];
+      const inner = node.firstElementChild as HTMLElement | null;
+      if (inner) inner.style.transform = `scale(${scale}) translateY(${dy}px)`;
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [kind, dy]);
+  return <div className="thumb" ref={box}><div className={kind === "story" ? "dk" : ""} style={{ width: sheetSize[kind][0] }} dangerouslySetInnerHTML={{ __html: sheetArt(kind) }} /></div>;
+}
+
+function Mechanism() {
+  const [rev, setRev] = useState<6 | 7>(6);
+  const [saved, setSaved] = useState<6 | 7>(6);
+  const [hot, setHot] = useState<"" | "go" | "half">("");
+  const behind = rev === 7 && saved === 6;
+  const flip = () => {
+    const next = rev === 7 ? 6 : 7;
+    setRev(next);
+    if (next === 6) { setSaved(6); setHot(""); return; }
+    setHot("go");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.setTimeout(() => setSaved(6), reduce ? 0 : 520);
+  };
+  return <section className="band" id="how-it-works" aria-labelledby="mechanism-heading">
+    <div className="wrap">
+      <div className="once-top">
+        <h2 id="mechanism-heading">Change it once.</h2>
+        <div>
+          <p className="lede">Every asset in Atlas can reference another. Publish a change to a source and the live views that use it follow. Saved views keep their revision until you refresh them.</p>
+          <div className="fader">
+            <span>rev 6<small>24 runs</small></span>
+            <button type="button" role="switch" aria-checked={rev === 7} aria-label="Publish revision 7 of the chart" onClick={flip}><i /></button>
+            <span>rev 7<small>30 runs</small></span>
+            <em>Flip it, then refresh the saved view yourself.</em>
+          </div>
+        </div>
+      </div>
+      <div className="rig" aria-live="polite">
+        <div className="src sheet" data-rev={rev}>
+          <div dangerouslySetInnerHTML={{ __html: sheetBody("chart") }} />
+        </div>
+        <svg className="fan" viewBox="0 0 64 300" preserveAspectRatio="none" aria-hidden="true">
+          {[50, 150, 250].map((y, index) => <g key={y}>
+            <path className={`b${index === 2 ? " pin" : ""}`} d={`M0 150C32 150 32 ${y} 64 ${y}`} />
+            <path className={`h${rev === 7 && hot ? ` ${index === 2 && saved === 6 ? "half" : "go"}` : ""}`} pathLength={1} d={`M0 150C32 150 32 ${y} 64 ${y}`} />
+          </g>)}
+        </svg>
+        <div className="views">
+          <div className="view" data-rev={rev}><Thumb kind="document" dy={-18} /><div><h3>Readiness report</h3><p className="big">{rev === 7 ? "5/5" : "4/4"}<small>{rev === 7 ? "30 runs" : "24 runs"}</small></p></div><div className="vs"><span className="tag"><i className="led" />live view</span><span className="cap">follows the source</span></div></div>
+          <div className="view" data-rev={rev}><Thumb kind="story" /><div><h3>Mission briefing</h3><p className="big">{rev === 7 ? "5/5" : "4/4"}<small>{rev === 7 ? "30 runs" : "24 runs"}</small></p></div><div className="vs"><span className="tag"><i className="led" />live view</span><span className="cap">follows the source</span></div></div>
+          <div className={`view saved${behind ? " behind" : ""}`} data-rev={saved}>
+            <Thumb kind="story" />
+            <div><h3>Board pack</h3><p className="big">{saved === 7 ? "5/5" : "4/4"}<small>{saved === 7 ? "30 runs" : "24 runs"}</small></p></div>
+            <div className="vs">
+              <span className="tag"><i />{behind ? "saved at rev 6, one behind" : `saved at rev ${saved}`}</span>
+              <button type="button" className="refresh" onClick={() => { setHot("go"); const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; window.setTimeout(() => setSaved(7), reduce ? 0 : 520); }}>Refresh to rev 7</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>;
+}
+
+const configs = {
+  cc: `<i># one command, then talk to it</i>
+<u>$</u> claude mcp add --transport http atlas http://localhost:6190/mcp \\
+    --header <b>"Authorization: Bearer &lt;your-api-key&gt;"</b>
+
+<u>&gt;</u> add the +25 °C hot-test runs to the camera chart
+
+<span style="color:#FF4D1C">●</span> atlas  <b>chart</b>  verb: write  operations: addRows
+  <i>⎿ thermal-qualification  rev 6 → rev 7</i>`,
+  any: `<i>// any client that can send a static header</i>
+<i>// field names vary by client</i>
+{
+  "mcpServers": {
+    "atlas": {
+      "url": "http://localhost:6190/mcp",
+      "headers": {
+        <b>"Authorization": "Bearer &lt;your-api-key&gt;"</b>
+      }
+    }
+  }
+}`,
+};
+
+function Guest() {
+  const [tab, setTab] = useState<"cc" | "any">("cc");
+  return <section className="night band" id="ownership" aria-labelledby="guest-heading">
+    <div className="wrap">
+      <div className="guest-top">
+        <h2 id="guest-heading">Your assistant is a guest.</h2>
+        <p className="lede">People and assistants come in through the same door and leave the same kind of revision. Swap the assistant and the files do not notice.</p>
+      </div>
+      <div className="doors">
+        <div className="cli">
+          <div className="tabs" role="tablist" aria-label="Client">
+            <button type="button" role="tab" aria-selected={tab === "cc"} onClick={() => setTab("cc")}>Claude Code <small>verified</small></button>
+            <button type="button" role="tab" aria-selected={tab === "any"} onClick={() => setTab("any")}>Your MCP client <small>static bearer</small></button>
+          </div>
+          <pre tabIndex={0} dangerouslySetInnerHTML={{ __html: configs[tab] }} />
+        </div>
+        <div className="hist sheet">
+          <div className="sh-h"><span>history</span><span className="nm">readiness-report</span><span className="rev"><i className="led" />live</span></div>
+          <ol>
+            <li><span className="r">rev 9</span><span className="av m">M</span><span>Reworded the verdict<small>Mara</small></span><span className="door">editor</span></li>
+            <li><span className="r">rev 8</span><span className="av bot">c</span><span>Refreshed figure 1 from the chart<small>Claude Code</small></span><span className="door mcp">MCP</span></li>
+            <li><span className="r">rev 7</span><span className="av m">M</span><span>Published for review<small>Mara</small></span><span className="door">editor</span></li>
+            <li><span className="r">rev 6</span><span className="av bot">c</span><span>Drafted the report from the chart<small>Claude Code</small></span><span className="door mcp">MCP</span></li>
+          </ol>
+        </div>
+      </div>
+      <div className="bound">
+        <div>
+          <div className="pipe">
+            <div className="box"><b>Your assistant</b><span>Runs the model, on your account with its vendor.</span></div>
+            <div className="line"><span>MCP over HTTP<br />one bearer header</span></div>
+            <div className="box you"><b>Atlas, on your host</b><span>Files, permissions and revision history.</span><em><i className="led" />no model inside</em></div>
+          </div>
+          <p className="fine"><strong>Atlas makes no model calls and needs no model API key.</strong> Authorized content may be sent to whichever assistant you connect.</p>
+        </div>
+        <ul className="compat">
+          <li><span>Claude Code</span><b><i className="led" />Verified</b></li>
+          <li><span>Any MCP client that sends a static bearer header</span><b><i className="led" />Works</b></li>
+          <li><span>Clients that only support OAuth discovery</span><b className="no"><i />Cannot connect directly</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>;
+}
+
+const themes = [
+  ["Lime", "#D4EE5A", "#52650A", "#131518"],
+  ["Powder blue", "#B9D4F4", "#2A5B8E", "#131518"],
+  ["Muted forest", "#7FAE8C", "#2E5E40", "#0D0F12"],
+  ["Signal amber", "#FFB626", "#8A5A00", "#131518"],
+] as const;
+
+function highlight(source: string) {
+  return source.split("\n").map(line => {
+    if (/^\s*#/.test(line)) return `<i>${line.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</i>`;
+    const match = line.match(/^(\s*(?:- )?)([\w]+)(:)(.*)$/);
+    if (!match) return line.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    return `${match[1]}<b>${match[2]}</b>${match[3]}${match[4].replace(/&/g, "&amp;").replace(/</g, "&lt;")}`;
+  }).join("\n");
+}
+
+function Files() {
+  const [kind, setKind] = useState<keyof typeof sheetName>("chart");
+  const [theme, setTheme] = useState(0);
+  const preview = useRef<HTMLDivElement>(null);
+  const holder = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const root = document.documentElement.style;
+    root.setProperty("--accent", themes[theme][1]);
+    root.setProperty("--accent-ink", themes[theme][2]);
+    root.setProperty("--on-accent", themes[theme][3]);
+  }, [theme]);
+  useEffect(() => {
+    const pv = preview.current;
+    const box = holder.current;
+    if (!pv || !box) return;
+    const size = () => {
+      const [w, h] = sheetSize[kind];
+      const scale = Math.min((pv.clientWidth - 56) / w, (pv.clientHeight - 56) / h, 1.5);
+      box.style.width = `${w * scale}px`;
+      box.style.height = `${h * scale}px`;
+      const sheet = box.firstElementChild as HTMLElement | null;
+      if (sheet) sheet.style.transform = `scale(${scale})`;
+    };
+    size();
+    const observer = new ResizeObserver(size);
+    observer.observe(pv);
+    return () => observer.disconnect();
+  }, [kind]);
+  return <section className="band" id="artifacts" aria-labelledby="files-heading">
+    <div className="wrap" id="themes">
+      <div className="files-top">
+        <h2 id="files-heading">Everything is a file. Everything can link.</h2>
+        <p className="lede">Diagrams, charts, documents and stories. Each one has a source you can read, diff and take with you, and each can reference the others. Documents and stories are in {atlasRelease.version}. A new API key lists core tools first; enable the charts and stories groups with tools_enable.</p>
+      </div>
+      <div className="kinds" role="tablist" aria-label="Asset kind">
+        {(Object.keys(sheetName) as (keyof typeof sheetName)[]).map(item => <button key={item} type="button" role="tab" aria-selected={kind === item} onClick={() => setKind(item)}><span dangerouslySetInnerHTML={{ __html: icons[item] }} />{item[0].toUpperCase() + item.slice(1)}</button>)}
+      </div>
+      <div className="viewer">
+        <pre tabIndex={0}><span className="file"><span dangerouslySetInnerHTML={{ __html: icons.file }} />{sheetName[kind]}.yaml</span><span dangerouslySetInnerHTML={{ __html: highlight(fileSource[kind]) }} /></pre>
+        <div className="pv" ref={preview} data-rev="7">
+          <div className="holder" ref={holder}>
+            <article className={`sheet${kind === "story" ? " dk" : ""}`} style={{ width: sheetSize[kind][0], height: sheetSize[kind][1] }} dangerouslySetInnerHTML={{ __html: sheetBody(kind) }} />
+          </div>
+        </div>
+      </div>
+      <div className="under">
+        <p><b>Take it with you.</b> Download structured source such as YAML. Export published views as self-contained HTML, SVG or PNG. The source shown here is illustrative.</p>
+        <div className="theme"><span>One theme.<br />Every sheet follows.</span><div role="group" aria-label="Organisation theme">
+          {themes.map((item, index) => <button key={item[0]} type="button" style={{ ["--c" as string]: item[1] }} aria-pressed={theme === index} aria-label={`${item[0]} theme`} onClick={() => setTheme(index)} />)}
+        </div></div>
+      </div>
+      <p className="note"><a className="link" href={links.examples}>Open the sample workspace</a></p>
+    </div>
+  </section>;
+}
+
+function FaqAndYours() {
+  return <>
+    <section className="faq" id="faq" aria-labelledby="faq-heading">
+      <div className="wrap">
+        <h2 id="faq-heading">Questions, answered.</h2>
+        <dl>
+          {faq.map(item => <div key={item.id} id={item.id}><dt><h3>{item.question}</h3></dt><dd><Answer item={item} /></dd></div>)}
+        </dl>
+      </div>
+    </section>
+    <section className="night band yours" id="get-started" aria-labelledby="yours-heading">
+      <div className="wrap">
+        <h2 id="yours-heading">Yours, down to the last file.</h2>
+        <dl className="plate">
+          <div><dt>Licence</dt><dd>Apache 2.0<small>Open source. Read it, fork it, run it.</small></dd></div>
+          <div><dt>Hosting</dt><dd>Self-hosted<small>Docker Desktop to evaluate, your own host for a team.</small></dd></div>
+          <div><dt>Model calls</dt><dd>None<small>No model API key to configure.</small></dd></div>
+          <div><dt>Release</dt><dd>{atlasRelease.version}<small>Release candidate. Current limitations are listed.</small></dd></div>
+        </dl>
+        <div className="go">
+          <ol>
+            <li><b>01</b><h3>Run Atlas on Docker Desktop.</h3><code>{`ATLAS_VERSION=${atlasRelease.version} docker compose up -d`}</code></li>
+            <li><b>02</b><h3>Connect your assistant with one header.</h3><code>{`claude mcp add --transport http atlas http://localhost:6190/mcp \\\n  --header "Authorization: Bearer <your-api-key>"`}</code></li>
+            <li><b>03</b><h3>Ask for the first asset.</h3><code>Create a heat map of the camera tests. Highlight the exposures that meet the pass mark.</code></li>
+          </ol>
+          <div className="cta">
+            <a className="btn lime" href={links.getStarted}><i className="led" />Run Atlas locally</a>
+            <a className="link" href={links.github}>Read the source on GitHub</a>
+            <a className="link" href={links.release}>Release notes and current limitations</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </>;
+}
+
+export function FableHome() {
+  return <>
+    <section className="hero">
+      <div className="wrap">
+        <div className="hero-top">
+          <h1 id="hero-title">Made in chat.<br />Lives in Atlas<span className="dot" aria-hidden="true" /></h1>
+          <div>
+            <p className="lede">Your assistant draws the diagram, charts the data and writes the report. Atlas keeps them as real, linked files on your own server, so one change updates every view and the work outlives the chat.</p>
+            <div className="cta">
+              <a className="btn" href={links.getStarted}><i className="led" />Run Atlas locally</a>
+              <a className="link" href={links.examples}>Open the sample workspace</a>
+            </div>
+            <ul className="spec"><li>Apache 2.0</li><li>Self-hosted</li><li>No model API key</li><li>{atlasRelease.version}</li></ul>
+          </div>
+        </div>
+        <FableStage />
+      </div>
+    </section>
+    <Graveyard />
+    <Mechanism />
+    <Guest />
+    <Files />
+    <FaqAndYours />
+  </>;
+}
