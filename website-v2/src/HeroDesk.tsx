@@ -12,27 +12,20 @@ function framesFor(runs: number) {
 }
 
 function SourceTable({ runs, fresh }: { runs: number; fresh: boolean }) {
-  const extra = Math.max(0, runs - 24);
+  const tested = framesFor(runs);
   return <div className="do-source">
     <table>
       <caption className="do-sr">thermal-runs sample rows</caption>
       <thead><tr><th>run</th><th>°C</th><th>2 s</th></tr></thead>
       <tbody>
-        {thermalFrames.slice(0, 3).map((row, index) => <tr key={temperatures[index]}>
-          <td>{String(index * 6 + 3).padStart(2, "0")}</td>
-          <td>{temperatures[index]}</td>
-          <td>{row[2]}</td>
-        </tr>)}
-        {extra > 0 && Array.from({ length: Math.min(extra, 3) }, (_, index) => <tr key={`new-${index}`} data-fresh={fresh || undefined}>
-          <td>{String(25 + index).padStart(2, "0")}</td>
-          <td>+25°C</td>
-          <td>{thermalFrames[4][2]}</td>
-        </tr>)}
-        {runs > 30 && Array.from({ length: runs - 30 }, (_, index) => <tr key={`you-${index}`} data-fresh={fresh || undefined}>
-          <td>{String(31 + index).padStart(2, "0")}</td>
-          <td>+25°C</td>
-          <td>{116 + index}</td>
-        </tr>)}
+        {temperatures.map((temp, index) => {
+          const pending = index >= tested;
+          return <tr key={temp} data-fresh={!pending && fresh && index === 4 || undefined}>
+            <td>{String(index + 1).padStart(2, "0")}</td>
+            <td>{temp}</td>
+            <td>{pending ? "—" : thermalFrames[index][2] + (index === 4 ? Math.max(0, runs - 30) : 0)}</td>
+          </tr>;
+        })}
       </tbody>
     </table>
     <p className="do-run-count">{runs} runs</p>
@@ -56,13 +49,13 @@ function ChartFace({ runs, fresh }: { runs: number; fresh: boolean }) {
 }
 
 function ReportFace({ runs }: { runs: number }) {
+  const tested = framesFor(runs);
   return <div className="do-report">
     <p>First Light readiness</p>
     <h3>{runs >= 30 ? "2-second exposure qualifies" : "One test remains"}</h3>
-    <p className="do-report-count">{runs}</p>
-    <p>runs recorded. The embedded chart stays live-linked to thermal-runs.</p>
-    <div className="do-report-figure" aria-hidden="true">
-      {thermalFrames.slice(0, framesFor(runs)).map((row, y) => <span key={y}>{row[2]}</span>)}
+    <p className="do-report-count">{runs}<small> runs recorded</small></p>
+    <div className="do-report-figure" role="img" aria-label="Embedded thermal chart">
+      {thermalFrames.slice(0, tested).map((row, index) => <span key={temperatures[index]}><b style={{ height: `${Math.round(((row[2] - 90) / 30) * 100)}%` }} />{temperatures[index]}</span>)}
     </div>
   </div>;
 }
@@ -75,11 +68,8 @@ function StoryFace({ runs }: { runs: number }) {
 }
 
 function DiagramFace() {
-  return <div className="do-flow" role="img" aria-label="Imaging pipeline from Imaging to Calibrate to Quality gate to Publish">
-    <span>Imaging</span><i />
-    <span>Calibrate</span><i />
-    <span>Quality gate</span><i />
-    <span>Publish</span>
+  return <div className="do-flow do-flow-stack" role="img" aria-label="Imaging pipeline from Imaging to Calibrate to Quality gate to Publish">
+    <span>Imaging</span><i /><span>Calibrate</span><i /><span>Quality gate</span><i /><span>Publish</span>
   </div>;
 }
 
@@ -163,26 +153,31 @@ export function HeroDesk() {
           ? <button type="button" className="do-key" onClick={addRun} disabled={!ready}>Add a run</button>
           : <a className="do-text-link" href={links.examples}>Open the sample workspace</a>}
       </div>
-      <svg className="do-refs" viewBox="0 0 1200 420" aria-hidden="true">
-        <path className="do-ref" data-redline={phase === "stroke" || undefined} d="M150 210 H310" />
-        <path className="do-ref" data-redline={phase === "stroke" || phase === "views" || undefined} d="M560 210 H700" />
-        <path className="do-ref" data-redline={phase === "views" || phase === "tick" || undefined} d="M700 210 V90 H860" />
-        <path className="do-ref" data-redline={phase === "views" || phase === "tick" || undefined} d="M700 210 V330 H860" />
-      </svg>
       <div className="do-rail" aria-hidden="true" />
       <div className="do-sheets">
-        <Sheet className="do-sheet-source" flipped={flipped === "thermal-runs"} yaml={yamlSource["thermal-runs"]} onFlip={() => setFlipped(flipped === "thermal-runs" ? null : "thermal-runs")} title={<TitleBlock name={sheetMeta["thermal-runs"].name} kind={sheetMeta["thermal-runs"].kind} revision={`rev ${sourceRev}`} author={authors.source} expanded={flipped === "thermal-runs"} onToggle={() => setFlipped(flipped === "thermal-runs" ? null : "thermal-runs")} />} live={redline}>
+        <i className="do-hop" aria-hidden="true" />
+        <svg className="do-fork-svg" viewBox="0 0 28 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 50 H14 V18 H28 M14 50 V82 H28" />
+        </svg>
+        <Sheet className="do-sheet-source" flipped={flipped === "thermal-runs"} yaml={yamlSource["thermal-runs"]} title={<TitleBlock name={sheetMeta["thermal-runs"].name} kind={sheetMeta["thermal-runs"].kind} revision={`rev ${sourceRev}`} author={authors.source} expanded={flipped === "thermal-runs"} onToggle={() => setFlipped(flipped === "thermal-runs" ? null : "thermal-runs")} />} live={redline}>
+          <div className="do-source-key">
+            {presses < 3
+              ? <button type="button" className="do-key" onClick={addRun} disabled={!ready}>Add a run</button>
+              : <a className="do-text-link" href={links.examples}>Open the sample workspace</a>}
+          </div>
           <SourceTable runs={presses ? runs : settledRuns} fresh={redline} />
         </Sheet>
         <Sheet className="do-sheet-chart" flipped={flipped === "chart"} yaml={yamlSource.chart} title={<TitleBlock name={sheetMeta.chart.name} kind={sheetMeta.chart.kind} revision={`rev ${sourceRev}`} author={authors.source} expanded={flipped === "chart"} onToggle={() => setFlipped(flipped === "chart" ? null : "chart")} />} live={redline}>
           <ChartFace runs={presses ? runs : settledRuns} fresh={redline} />
         </Sheet>
-        <Sheet className="do-sheet-report" flipped={flipped === "report"} yaml={yamlSource.report} title={<TitleBlock name={sheetMeta.report.name} kind={sheetMeta.report.kind} revision={`rev ${sourceRev}`} author={authors.source} expanded={flipped === "report"} onToggle={() => setFlipped(flipped === "report" ? null : "report")} />} live={redline}>
-          <ReportFace runs={presses ? runs : settledRuns} />
-        </Sheet>
-        <Sheet className="do-sheet-story" flipped={flipped === "story"} yaml={yamlSource.story} title={<TitleBlock name={sheetMeta.story.name} kind={sheetMeta.story.kind} revision={`rev ${sourceRev}`} author={authors.source} expanded={flipped === "story"} onToggle={() => setFlipped(flipped === "story" ? null : "story")} />} live={redline}>
-          <StoryFace runs={presses ? runs : settledRuns} />
-        </Sheet>
+        <div className="do-stack">
+          <Sheet className="do-sheet-report" flipped={flipped === "report"} yaml={yamlSource.report} title={<TitleBlock name={sheetMeta.report.name} kind={sheetMeta.report.kind} revision={`rev ${sourceRev}`} author={authors.source} expanded={flipped === "report"} onToggle={() => setFlipped(flipped === "report" ? null : "report")} />} live={redline}>
+            <ReportFace runs={presses ? runs : settledRuns} />
+          </Sheet>
+          <Sheet className="do-sheet-story" flipped={flipped === "story"} yaml={yamlSource.story} title={<TitleBlock name={sheetMeta.story.name} kind={sheetMeta.story.kind} revision={`rev ${sourceRev}`} author={authors.source} expanded={flipped === "story"} onToggle={() => setFlipped(flipped === "story" ? null : "story")} />} live={redline}>
+            <StoryFace runs={presses ? runs : settledRuns} />
+          </Sheet>
+        </div>
         <Sheet className="do-sheet-diagram" flipped={flipped === "diagram"} yaml={yamlSource.diagram} title={<TitleBlock name={sheetMeta.diagram.name} kind={sheetMeta.diagram.kind} revision={`rev ${diagramRev + presses}`} author={authors.diagram} expanded={flipped === "diagram"} onToggle={() => setFlipped(flipped === "diagram" ? null : "diagram")} />}>
           <DiagramFace />
         </Sheet>

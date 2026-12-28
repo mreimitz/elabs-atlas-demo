@@ -17,10 +17,10 @@ export function TitleBlock({
   onToggle?: () => void;
 }) {
   const body = <>
-    <span><em>name</em>{name}</span>
-    <span><em>kind</em>{kind}</span>
-    <span><em>revision</em>{revision}</span>
-    <span><em>last edited by</em>{author}</span>
+    <span><em>name</em><b>{name}</b></span>
+    <span><em>kind</em><b>{kind}</b></span>
+    <span><em>rev</em><b>{revision}</b></span>
+    <span><em>by</em><b>{author}</b></span>
     {refresh && <span className="do-refresh" data-redline="true">refresh available</span>}
     {expanded && listing && <span className="do-listing">{listing.map(file => <code key={file}>{file}</code>)}</span>}
   </>;

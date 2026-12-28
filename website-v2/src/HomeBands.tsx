@@ -22,7 +22,7 @@ export function GraveyardBand() {
       <p className="do-graveyard-close">A screenshot is not a deliverable.</p>
       <div className="do-ghost" aria-hidden="true">
         <span /><span /><span /><span /><span /><span />
-        <em>rev 1</em>
+        <div className="do-ghost-chart"><b /><b /><b /><b /><em>rev 1</em></div>
       </div>
     </div>
   </section>;
@@ -45,20 +45,37 @@ export function MechanismBand() {
       <p className="do-machine">rev 7</p>
     </div>
     <div className="do-wire" data-rev={rev} data-path={path || undefined}>
-      <Sheet className="do-wire-source" live={live} title={<TitleBlock name="thermal-runs" kind="table" revision={`rev ${rev}`} author={live ? "Claude Code" : "Claude Code"} />}>
-        <button type="button" className="do-wire-hit" onFocus={() => setPath("source")} onBlur={() => setPath(null)} onMouseEnter={() => setPath("source")} onMouseLeave={() => setPath(null)}>thermal-runs</button>
+      <i className="do-hop" aria-hidden="true" />
+      <div className="do-fork" aria-hidden="true"><i /><i /><i /><i /></div>
+      <i className="do-pin" aria-hidden="true" />
+      <Sheet className="do-wire-source" live={live} title={<TitleBlock name="thermal-runs" kind="table" revision={`rev ${rev}`} author="Claude Code" />}>
+        <button type="button" className="do-wire-hit" onFocus={() => setPath("source")} onBlur={() => setPath(null)} onMouseEnter={() => setPath("source")} onMouseLeave={() => setPath(null)}>
+          <table className="do-mini-table"><tbody>{temperatures.map(temp => <tr key={temp}><td>{temp}</td><td>{live || temp !== "+25°C" ? "116" : "—"}</td></tr>)}</tbody></table>
+        </button>
       </Sheet>
       <Sheet className="do-wire-chart" live={live} title={<TitleBlock name="thermal-qualification" kind="chart" revision={`rev ${rev}`} author="Claude Code" />}>
-        <button type="button" className="do-wire-hit" onFocus={() => setPath("chart")} onBlur={() => setPath(null)} onMouseEnter={() => setPath("chart")} onMouseLeave={() => setPath(null)}>{live ? "30 runs" : "24 runs"}</button>
+        <button type="button" className="do-wire-hit" onFocus={() => setPath("chart")} onBlur={() => setPath(null)} onMouseEnter={() => setPath("chart")} onMouseLeave={() => setPath(null)}>
+          <span className="do-mini-matrix" aria-hidden="true">{thermalFrames.flat().slice(0, live ? 30 : 24).map((value, index) => <i key={index} data-pass={value >= 114 || undefined} />)}</span>
+          <span>{live ? "30 runs" : "24 runs"}</span>
+        </button>
       </Sheet>
       <Sheet className="do-wire-report" live={live} title={<TitleBlock name="readiness-report" kind="document" revision={`rev ${rev}`} author="Claude Code" />}>
-        <button type="button" className="do-wire-hit" onFocus={() => setPath("report")} onBlur={() => setPath(null)} onMouseEnter={() => setPath("report")} onMouseLeave={() => setPath(null)}>Report live</button>
+        <button type="button" className="do-wire-hit" onFocus={() => setPath("report")} onBlur={() => setPath(null)} onMouseEnter={() => setPath("report")} onMouseLeave={() => setPath(null)}>
+          <span className="do-mini-doc" aria-hidden="true"><i /><i /><i /><b /></span>
+          Report live
+        </button>
       </Sheet>
       <Sheet className="do-wire-story" live={live} title={<TitleBlock name="first-light-briefing" kind="story" revision={`rev ${rev}`} author="Claude Code" />}>
-        <button type="button" className="do-wire-hit" onFocus={() => setPath("story")} onBlur={() => setPath(null)} onMouseEnter={() => setPath("story")} onMouseLeave={() => setPath(null)}>Story live</button>
+        <button type="button" className="do-wire-hit" onFocus={() => setPath("story")} onBlur={() => setPath(null)} onMouseEnter={() => setPath("story")} onMouseLeave={() => setPath(null)}>
+          <strong className="do-mini-numeral">{live ? "30" : "24"}</strong>
+          Story live
+        </button>
       </Sheet>
-      <Sheet className="do-wire-board" title={<TitleBlock name="Board pack, saved view" kind="story" revision="rev 6" author="Local owner" refresh={live} />}>
-        <button type="button" className="do-wire-hit" onFocus={() => setPath("board")} onBlur={() => setPath(null)} onMouseEnter={() => setPath("board")} onMouseLeave={() => setPath(null)}>Board pack, saved view</button>
+      <Sheet className="do-wire-board" title={<TitleBlock name="Board pack" kind="story" revision="rev 6" author="Local owner" refresh={live} />}>
+        <button type="button" className="do-wire-hit" onFocus={() => setPath("board")} onBlur={() => setPath(null)} onMouseEnter={() => setPath("board")} onMouseLeave={() => setPath(null)}>
+          <strong className="do-mini-numeral">24</strong>
+          Board pack, saved view
+        </button>
       </Sheet>
     </div>
     <p><a className="do-text-link" href={`${links.examples}#shared-asset`}>Take the First Light tour</a></p>
