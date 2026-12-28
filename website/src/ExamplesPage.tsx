@@ -10,6 +10,9 @@ import { example, exampleThumbnail, links, setupForExample } from "./content";
 import rawRecipes from "./examples-data.json";
 import "./examples-guide.css";
 import { AssetLibrary } from "./AssetLibrary";
+import { WorkflowFilm } from "./WorkflowFilm";
+import { LiveWorkflow } from "./LiveWorkflow";
+import { MissionTour } from "./MissionTour";
 import { BASE } from "./base";
 
 type Workflow = "all" | "decision" | "system" | "project";
@@ -336,10 +339,10 @@ export function ExamplesPage() {
           <h1 id="guide-title">What will you make next?</h1>
           <p>Explore Atlas-native chart and diagram renderings, open designed documents and stories, and try structured table use cases. Copy a prompt or follow a whole workflow.</p>
         </div>
-        <div className="guide-setup"><strong>New to Atlas?</strong><div><Button size="lg" asChild className="guide-starter-action"><a href={`${links.getStarted}#first-asset`}>Build your first asset <ArrowRight size={17} /></a></Button></div><p>Get connected and try a small example. <a href="#example-library">Jump to project recipes</a>.</p></div>
+        <div className="guide-setup"><strong>New to Atlas?</strong><div><Button size="lg" asChild className="guide-starter-action"><a href={`${links.getStarted}#first-asset`}>Build your first asset <ArrowRight size={17} /></a></Button></div><p>Get connected and try a small example. <a href="#example-library">Jump to project recipes</a> or <a href="#shared-asset">take the First Light tour</a>.</p></div>
       </section>
 
-      <AssetLibrary catalog />
+      <AssetLibrary />
       <div className="page-width guide-recipe-title"><h2>Explore complete projects and recipes.</h2><p>Take the next step with a guided authoring prompt and related assets.</p></div>
       <section id="example-library" className="guide-library page-width" aria-labelledby="library-heading">
         <div className="guide-discovery">
@@ -374,7 +377,7 @@ export function ExamplesPage() {
         </div>
         {filters.family === "tables" ? <div className="guide-table-concept">
           <div><span className="recipe-kind">In development</span><h3>Explore the standalone table concept</h3><p>Try sorting and filtering fictional First Light camera qualification records. Standalone tables are not part of the current release and this preview has no released recipe.</p></div>
-          <Button asChild><a href={`${BASE}?asset=tables#assets`}>View table preview <ArrowRight size={17} /></a></Button>
+          <Button asChild><a href={`${links.examples}?asset=tables#assets`}>View table preview <ArrowRight size={17} /></a></Button>
         </div> : filtered.length ? !hasFilters ? <div className="guide-example-groups">
           {paths.map(path => <section key={path.id} aria-labelledby={`guide-group-${path.id}`} className="guide-example-group">
             <div className="guide-group-heading"><div><h3 id={`guide-group-${path.id}`}>{path.project}</h3><p>{path.detail}</p></div><Button variant="outline" size="sm" onClick={() => chooseWorkflow(path.id)}>Follow workflow <ArrowRight size={16} /></Button></div>
@@ -382,8 +385,12 @@ export function ExamplesPage() {
           </section>)}
         </div> : <div className="guide-example-grid">{filtered.map(recipe => <RecipeCard key={recipe.id} recipe={recipe} openRecipe={openRecipe} />)}</div> : <div className="guide-empty"><Search size={30} aria-hidden="true" /><h3>No examples match your search.</h3><p>Try another asset type, topic or workflow.</p></div>}
 
-        {filters.family !== "tables" && <div className="guide-tables"><div><h3>Looking for standalone tables?</h3><p>Tables are in development. Explore the interactive concept preview.</p></div><Button variant="outline" asChild><a href={`${BASE}?asset=tables#assets`}>View table preview <ArrowRight size={17} /></a></Button></div>}
+        {filters.family !== "tables" && <div className="guide-tables"><div><h3>Looking for standalone tables?</h3><p>Tables are in development. Explore the interactive concept preview.</p></div><Button variant="outline" asChild><a href={`${links.examples}?asset=tables#assets`}>View table preview <ArrowRight size={17} /></a></Button></div>}
       </section>
+
+      <MissionTour />
+      <WorkflowFilm />
+      <LiveWorkflow />
 
       <section className="guide-start" aria-labelledby="examples-start-heading" data-theme="dark"><div className="page-width"><div><h2 id="examples-start-heading">Make the next asset yours.</h2><p>Connect a compatible assistant and create in a workspace you own.</p></div><div><Button size="lg" asChild><a href={links.getStarted}>Get started <ArrowRight size={18} /></a></Button><Button variant="outline" asChild><a href={`${links.getStarted}#connect`}>Connect your AI <ArrowUpRight size={16} /></a></Button></div></div></section>
     </main>

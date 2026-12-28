@@ -172,7 +172,7 @@ export function LiveWorkflow() {
     <div className="page-width live-workflow-inner">
       <div className="workflow-intro">
         <div><p className="workflow-intro-kicker"><GitBranch size={17}/> Connected Atlas assets</p><h2 id="live-workflow-title">Change once.<br/><span>Every live view.</span></h2><p>Run a fictional peak-checkout project. Build a diagram and chart, embed them in a document and a story, and follow a change through the connected work.</p></div>
-        <div className="workflow-intro-action"><figure className="workflow-intro-preview"><div><span><GitBranch size={16}/> Resilient checkout</span><span>Preview · revision 2</span></div><DiagramVisual revision={2} className="checkout-diagram-detail"/><figcaption><Check size={15}/> A backup processor, added to the same source.</figcaption></figure><Button size="lg" variant="outline" onClick={jump}>Jump to the live update <ArrowDown size={19}/></Button></div>
+        <div className="workflow-intro-action"><figure className="workflow-intro-preview"><div><span><GitBranch size={16}/> Resilient checkout</span><span>v2</span></div><DiagramVisual revision={2} className="checkout-diagram-detail"/><figcaption><Check size={15}/> A backup processor, added to the same source.</figcaption></figure><Button size="lg" variant="outline" onClick={jump}>Jump to the live update <ArrowDown size={19}/></Button></div>
       </div>
       <div className="workflow-stage" ref={stageRef}>
         <div className="workflow-stage-toolbar">
@@ -209,12 +209,12 @@ export function LiveWorkflow() {
           <div className="workflow-output-column">
             <div className="workflow-panel-title"><span><FileText size={18}/> Document</span><ArtifactExpand title="Peak checkout readiness plan" description="Public design preview incorporating two independent Atlas assets by reference."><LaunchReport version={resolvedRevision} mode={mode} preview={!placed}/></ArtifactExpand></div>
             <LaunchReport version={resolvedRevision} mode={mode} preview={!placed}/>
-            <div className="workflow-output-caption"><Link2 size={15}/><span>{placed ? content.partStatus : "Preview · embeds shared sources"}</span></div>
+            <div className="workflow-output-caption"><Link2 size={15}/><span>{placed ? content.partStatus : "Embeds shared sources"}</span></div>
           </div>
           <div className="workflow-output-column workflow-story-column">
             <div className="workflow-panel-title"><span><Presentation size={18}/> Story</span><StoryDialog version={resolvedRevision} mode={mode} preview={!placed}/></div>
             <CheckoutStory version={resolvedRevision} mode={mode} preview={!placed} scene={scene} detour={detour} setScene={setScene} setDetour={setDetour}/>
-            <div className="workflow-output-caption"><Link2 size={15}/><span>{placed ? content.partStatus : "Preview · same diagram in a scene"}</span></div>
+            <div className="workflow-output-caption"><Link2 size={15}/><span>{placed ? content.partStatus : "Same diagram in a scene"}</span></div>
           </div>
         </div>
         <div className="workflow-stage-footer"><div><ShieldCheck size={19}/><p><strong>Live and saved views are both intentional.</strong> Live references use the latest readable source. Saved views retain their recorded revision until the owners refresh the pins and publish again.</p></div><a href="#shared-asset" className="focus-ring">Explore the reviewed publication workflow <ArrowDown size={17}/></a></div>

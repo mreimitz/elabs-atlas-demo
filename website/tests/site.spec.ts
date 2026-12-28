@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
 test("the animated Atlas blueprint can be paused and respects motion preferences", async ({ page }) => {
@@ -27,9 +28,9 @@ test("the animated Atlas blueprint can be paused and respects motion preferences
   await expect(blueprint.locator(".living-drawing-wide")).toBeHidden();
 });
 
-test("the homepage workflow film plays, seeks, pauses and respects motion preferences", async ({ page }) => {
+test("the examples workflow film plays, seeks, pauses and respects motion preferences", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/welcome/#how-it-works");
+  await page.goto("/welcome/examples/#workflow-film");
   const film = page.getByRole("figure", { name: "Illustrated Atlas workflow film" });
   const seek = film.getByRole("slider", { name: "Seek through illustrated workflow" });
   await expect.poll(async () => Number(await seek.inputValue())).toBeGreaterThan(.05);
@@ -53,7 +54,7 @@ test("the homepage workflow film plays, seeks, pauses and respects motion prefer
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(film.getByRole("button", { name: "Play workflow film" })).toBeVisible();
-  await page.goto("/welcome/#how-it-works");
+  await page.goto("/welcome/examples/#workflow-film");
   await page.reload();
   await expect(film.getByRole("button", { name: "Play workflow film" })).toBeVisible();
   const still = await seek.inputValue();
@@ -75,7 +76,7 @@ test("the mission tour builds, publishes, reuses and shares a chart", async ({ p
   const errors: string[] = [];
   page.on("pageerror", error => errors.push(error.message));
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/welcome/#shared-asset");
+  await page.goto("/welcome/examples/#shared-asset");
   const tour = page.locator("#shared-asset");
   await expect(tour.getByRole("heading", { name: /Build a mission briefing/ })).toBeVisible();
   await tour.getByRole("button", { name: "Start building" }).click();
@@ -105,13 +106,13 @@ test("the mission tour builds, publishes, reuses and shares a chart", async ({ p
   await story.getByRole("button", { name: "Back to story" }).click();
   await expect(story).toContainText("Scene 3 of 3");
   await tour.getByRole("button", { name: "Copy briefing demo link" }).click();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("?tour=briefing#shared-asset");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("/welcome/examples/?tour=briefing#shared-asset");
   expect(errors).toEqual([]);
 });
 
 test("native diagram gallery switches forms, lenses, walkthrough steps and copyable sources", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/welcome/#assets");
+  await page.goto("/welcome/examples/#assets");
   const library = page.locator("#assets");
   await expect(library.getByRole("heading", { name: "Diagram forms" })).toBeVisible();
   await library.getByRole("button", { name: "Visual lens", exact: true }).click();
@@ -150,7 +151,7 @@ test("native chart forms are explorable and their sources are copyable from the 
 });
 
 test("table use cases expose named views, sort, search and sample exports", async ({ page }) => {
-  await page.goto("/welcome/#assets");
+  await page.goto("/welcome/examples/#assets");
   const library = page.locator("#assets");
   await library.getByRole("tab", { name: /Tables/ }).click();
   const thermal = library.getByRole("table", { name: "Thermal test results records" });
@@ -178,7 +179,7 @@ test("table use cases expose named views, sort, search and sample exports", asyn
 
 test("editing one source redraws the document and story live references together", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/welcome/#live-workflow");
+  await page.goto("/welcome/examples/#live-workflow");
   const flow = page.locator("#live-workflow");
   await expect(flow.getByLabel("Peak checkout readiness plan document")).toContainText("Preview · Diagram v1");
   await flow.getByRole("button", { name: "Create diagram & chart" }).click();
@@ -214,14 +215,15 @@ test("mobile navigation works without horizontal overflow", async ({ page }) => 
   await page.goto("/welcome/");
   const menuToggle = page.getByRole("button", { name: "Open navigation" });
   await menuToggle.click();
-  await page.getByRole("navigation", { name: "Mobile navigation" }).getByRole("link", { name: "Public tour" }).focus();
+  await page.getByRole("navigation", { name: "Mobile navigation" }).getByRole("link", { name: "How it works" }).focus();
   await page.keyboard.press("Escape");
   await expect(menuToggle).toBeFocused();
   await expect(page.getByRole("navigation", { name: "Mobile navigation" })).not.toBeVisible();
   await menuToggle.click();
-  await page.getByRole("navigation", { name: "Mobile navigation" }).getByRole("link", { name: "Public tour" }).click();
-  await expect(page).toHaveURL(/#live-workflow$/);
+  await page.getByRole("navigation", { name: "Mobile navigation" }).getByRole("link", { name: "How it works" }).click();
+  await expect(page).toHaveURL(/#how-it-works$/);
   await expect(page.getByRole("navigation", { name: "Mobile navigation" })).not.toBeVisible();
+  await page.goto("/welcome/examples/");
   const flow = page.locator("#live-workflow");
   await flow.getByRole("button", { name: "Jump to the live update" }).click();
   await flow.getByRole("button", { name: "Add & publish backup route" }).click();
@@ -276,7 +278,7 @@ test("examples page fits mobile and links to the table preview", async ({ page }
   await page.keyboard.press("Escape");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   await page.getByRole("link", { name: "View table preview" }).click();
-  await expect(page).toHaveURL(/\?asset=tables#assets$/);
+  await expect(page).toHaveURL(/\/examples\/\?asset=tables#assets$/);
   await expect(page.getByRole("tab", { name: /Tables In development/ })).toHaveAttribute("aria-selected", "true");
 });
 
@@ -306,7 +308,7 @@ test("both public pages fit at narrow and intermediate widths", async ({ page })
 
 test("one approved source update reaches the board and is available to refresh pinned deliverables", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/welcome/?tour=briefing#shared-asset");
+  await page.goto("/welcome/examples/?tour=briefing#shared-asset");
   const tour = page.locator("#shared-asset");
   await tour.getByRole("button", { name: "Share with mission team" }).click();
   await tour.getByRole("button", { name: "Add final thermal test" }).click();
@@ -329,7 +331,7 @@ test("one approved source update reaches the board and is available to refresh p
   await expect(tour.locator(".mission-ref-item[data-revision-state=updated]")).toHaveCount(4);
   await tour.getByRole("button", { name: "Copy briefing demo link" }).click();
   const share = await page.evaluate(() => navigator.clipboard.readText());
-  expect(share).toContain("?tour=qualified#shared-asset");
+  expect(share).toContain("/welcome/examples/?tour=qualified#shared-asset");
   await page.goto(share);
   await expect(tour.getByRole("heading", { name: "Ready for first light." })).toBeVisible();
   for (const width of [390, 320, 768, 1440]) {
@@ -377,14 +379,14 @@ test("public pages prerender real content before JavaScript runs", async ({ brow
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   for (const [route, heading] of [
-    ["/welcome/", "Your work with AI belongs to you."],
+    ["/welcome/", "Stop losing good work inside chat threads."],
     ["/welcome/examples/", "What will you make next?"],
     ["/welcome/get-started/", "Create your first Atlas asset."],
   ]) {
     await page.goto(route);
     await expect(page.locator("#root")).toHaveAttribute("data-prerendered", "true");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(heading);
-    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /\/assets\/examples\//);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /\/welcome\/assets\/brand\/og-card\.png$/);
   }
   await page.goto("/welcome/examples/");
   await expect(page.locator(".recipe-card")).toHaveCount(25);
@@ -407,4 +409,100 @@ test("every page loads its files from under the /welcome/ sub-page", async ({ pa
   }
   expect(outside).toEqual([]);
   expect(failed).toEqual([]);
+});
+
+test("the homepage revision toggle updates the chart, report and story together", async ({ page }) => {
+  await page.goto("/welcome/");
+  const band = page.locator("#how-it-works");
+  const views = ["First Light source chart", "First Light report", "First Light story slide"].map(name => band.getByRole("article", { name }));
+  for (const view of views) await expect(view.locator(".update-revision")).toHaveText("v1");
+  await expect(band.locator('td[data-pending="true"]')).toHaveCount(6);
+  await band.getByRole("radio", { name: /^v1/ }).focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(band.getByRole("radio", { name: /^v2/ })).toBeChecked();
+  for (const view of views) await expect(view.locator(".update-revision")).toHaveText("v2");
+  await expect(views[0].getByRole("table", { name: "Thermal qualification heat map, revision 2" }).getByRole("row").last()).toContainText("116");
+  await expect(views[1]).toContainText("The 2-second setting qualifies.");
+  await expect(views[2]).toContainText("Ready across every test temperature.");
+  await expect(band.getByRole("status")).toContainText("Revision 2 in all three views");
+});
+
+test("the theme swatches start at Atlas lime and recolor all four assets", async ({ page }) => {
+  await page.goto("/welcome/");
+  const demo = page.locator(".theme-demo");
+  await expect(page.getByRole("radio", { name: "Lime" })).toBeChecked();
+  await expect(demo.locator("svg")).toHaveCount(4);
+  const accent = () => demo.evaluate(element => getComputedStyle(element).getPropertyValue("--demo-fill").trim().toLowerCase());
+  expect(await accent()).toBe("#d6ee54");
+  const seen = new Set([await accent()]);
+  for (const name of ["Powder blue", "Muted forest", "Signal amber"]) {
+    await page.getByRole("radio", { name }).check({ force: true });
+    seen.add(await accent());
+  }
+  expect(seen.size).toBe(4);
+});
+
+test("links shared before the move still open the galleries and tours", async ({ page }) => {
+  for (const [from, to] of [
+    ["/welcome/?asset=tables#assets", "/welcome/examples/?asset=tables#assets"],
+    ["/welcome/?tour=qualified#shared-asset", "/welcome/examples/?tour=qualified#shared-asset"],
+    ["/welcome/#live-workflow", "/welcome/examples/#live-workflow"],
+  ]) {
+    await page.goto("about:blank");
+    await page.goto(from);
+    await expect.poll(() => new URL(page.url()).pathname + new URL(page.url()).search + new URL(page.url()).hash).toBe(to);
+  }
+});
+
+test("section links land below the sticky header", async ({ page }) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const target of ["/welcome/#how-it-works", "/welcome/#artifacts", "/welcome/#ownership", "/welcome/#themes", "/welcome/#faq", "/welcome/examples/#assets", "/welcome/examples/#workflow-film", "/welcome/examples/#shared-asset", "/welcome/examples/#live-workflow"]) {
+      await page.goto("about:blank");
+      await page.goto(target);
+      const gap = () => page.evaluate(() => document.querySelector(location.hash)!.getBoundingClientRect().top - document.querySelector(".site-header")!.getBoundingClientRect().bottom);
+      await expect.poll(gap, { message: `${target} at ${width}` }).toBeGreaterThanOrEqual(0);
+      await expect.poll(gap, { message: `${target} at ${width}` }).toBeLessThan(80);
+    }
+  }
+});
+
+test("the homepage tells one story in about five and a half screens", async ({ page }) => {
+  await page.goto("/welcome/");
+  const height = await page.evaluate(() => document.documentElement.scrollHeight);
+  expect(height).toBeGreaterThan(4500);
+  expect(height).toBeLessThan(5400);
+  await expect(page.locator("#assets, #live-workflow, #shared-asset")).toHaveCount(0);
+  await expect(page.locator("main")).not.toContainText(/checkout/i);
+  await expect(page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link")).toHaveText(["How it works", "Examples", "Get started"]);
+});
+
+test("each page is described for search engines and AI assistants in its HTML", async ({ request }) => {
+  type Entry = { "@type": string; [key: string]: unknown };
+  const version = /version: "([^"]+)"/.exec(readFileSync(new URL("../src/content.ts", import.meta.url), "utf8"))![1];
+  for (const [route, title, types] of [
+    ["/welcome/", "Atlas by Elabs AI — Open-Source MCP Workspace for AI Diagrams, Charts &amp; Docs", ["SoftwareApplication", "Organization", "FAQPage"]],
+    ["/welcome/examples/", "", ["WebPage", "Organization", "BreadcrumbList"]],
+    ["/welcome/get-started/", "", ["WebPage", "Organization", "BreadcrumbList"]],
+  ] as const) {
+    const html = await (await request.get(route)).text();
+    if (title) expect(html).toContain(`<title>${title}</title>`);
+    expect(html.match(/<h1[\s>]/g)).toHaveLength(1);
+    const scripts = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+    expect(scripts, route).toHaveLength(1);
+    const graph = (JSON.parse(scripts[0][1]) as { "@graph": Entry[] })["@graph"];
+    expect(graph.map(entry => entry["@type"]).sort()).toEqual([...types].sort());
+    if (route !== "/welcome/") continue;
+    expect(Buffer.byteLength(html)).toBeLessThan(90_000);
+    expect(graph.find(entry => entry["@type"] === "SoftwareApplication")!.softwareVersion).toBe(version);
+    const questions = graph.find(entry => entry["@type"] === "FAQPage")!.mainEntity as { name: string }[];
+    const faq = html.slice(html.indexOf('id="faq"'));
+    expect([...faq.slice(0, faq.indexOf("</section>")).matchAll(/<h3[^>]*>(.*?)<\/h3>/g)].map(match => match[1])).toEqual(questions.map(question => question.name));
+  }
+  const llms = await request.get("/welcome/llms.txt");
+  expect(llms.ok()).toBe(true);
+  expect(await llms.text()).toMatch(/^# Atlas by Elabs AI/);
+  // The sitemap needs the public origin, which a plain local build does not have.
+  const sitemap = await (await request.get("/welcome/sitemap.xml")).text();
+  if (sitemap.includes("<urlset")) expect(sitemap.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g)).toHaveLength(3);
 });

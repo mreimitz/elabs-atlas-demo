@@ -530,9 +530,9 @@ Open a PR against main. Do not merge.
 
 | Decision | Owner | Status |
 | --- | --- | --- |
-| Homepage headline direction (§2.2) | Manuel | Open |
-| Six-band homepage scope (§2) | Manuel | Open |
-| GEO/SEO items (§3) | Manuel | Open |
-| Implementation PR | Follow-up agent, after approval | Not started |
+| Homepage headline direction (§2.2) | Manuel | Anti-lock-in: “Stop losing good work inside chat threads.” |
+| Six-band homepage scope (§2) | Manuel | Approved; Atlas lime `#D6EE54` is the default theme swatch |
+| GEO/SEO items (§3) | Manuel | Approved |
+| Implementation PR | Follow-up agent, after approval | Opened; see `website/README.md` for the open `noindex` item |
 
 This planning PR adds only this file.

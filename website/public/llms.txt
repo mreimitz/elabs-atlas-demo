@@ -1,0 +1,26 @@
+# Atlas by Elabs AI
+
+> Atlas by Elabs AI is an open-source, self-hosted MCP workspace. People and compatible AI assistants create, share and reuse diagrams, charts, documents and stories. Assets stay in Atlas when you switch clients.
+
+Atlas is Apache 2.0 licensed. Release baseline: 0.1.0-rc.5. Atlas does not call a model and does not require a model API key. Compatible MCP clients use a static bearer header.
+
+## Canonical URLs
+
+- Home: https://atlas.elabs-ai.com/welcome/
+- Examples: https://atlas.elabs-ai.com/welcome/examples/
+- Get started: https://atlas.elabs-ai.com/welcome/get-started/
+- Source: https://github.com/mreimitz/elabs-atlas
+- License: https://github.com/mreimitz/elabs-atlas/blob/main/LICENSE
+
+## Asset types
+
+Diagrams, charts, illustrations, whiteboards, documents and stories. Standalone tables are a development preview.
+
+## MCP
+
+Connect a compatible MCP client to a workspace URL with an API key. See https://atlas.elabs-ai.com/welcome/get-started/
+
+## Optional
+
+- Examples and recipes: https://atlas.elabs-ai.com/welcome/examples/
+- Sitemap: https://atlas.elabs-ai.com/welcome/sitemap.xml

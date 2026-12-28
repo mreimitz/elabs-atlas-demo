@@ -1,5 +1,5 @@
 {
-  "$comment": "deploy/vercel: the Vercel Container Runtime target. Names only, no secret, no image. orgId and projectId are the IDs Vercel shows in Project Settings (they are not secrets); origin is the production address people open. The public website (website/, deployed by website.sh) is its own static project; the workspace deployment passes websitePath (and /robots.txt) through to its production address, websiteUpstream.",
+  "$comment": "deploy/vercel: the Vercel Container Runtime target. Names only, no secret, no image. orgId and projectId are the IDs Vercel shows in Project Settings (they are not secrets); origin is the production address people open. The public website (website/, deployed by website.sh) is its own static project; the workspace deployment passes websitePath (and /robots.txt and /llms.txt) through to its production address, websiteUpstream.",
   "target": "vercel",
   "team": "elabs-ai",
   "project": "elabs-atlas-demo",
