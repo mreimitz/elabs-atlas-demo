@@ -1,0 +1,82 @@
+chart: 1
+title: Are we on target?
+form: target-bullet
+period:
+  label: Q3 (Jul–Sep)
+  asOf: 2026-08-31T09:40Z
+  day: 62
+  days: 92
+data:
+  columns:
+    - { key: week, label: Week, type: text }
+    - { key: revenue, label: Revenue, type: number }
+    - { key: on_time, label: On-time delivery, type: number }
+    - { key: cost, label: Cost per shipment, type: number }
+  rows:
+    - [ W1, 298000, 89.8, 8.1 ]
+    - [ W2, 302000, 90.5, 8.25 ]
+    - [ W3, 295000, 88.9, 8.05 ]
+    - [ W4, 310000, 91.2, 8.35 ]
+    - [ W5, 305000, 90, 8.2 ]
+    - [ W6, 315000, 92.1, 8.45 ]
+    - [ W7, 308000, 89.5, 8.15 ]
+    - [ W8, 318000, 90.8, 8.5 ]
+    - [ W9, 322000, 91.6, 8.3 ]
+    - [ W10, 316000, 90.2, 8.55 ]
+    - [ W11, 328000, 92.4, 8.25 ]
+    - [ W12, 321000, 90.9, 8.6 ]
+    - [ W13, 325870, 91.4, 8.4 ]
+measures:
+  - id: revenue
+    label: Revenue
+    unit: currency
+    currency: EUR
+    accumulates: true
+    value: 2885870
+    series: revenue
+    labels: week
+    noun: weeks
+    baselines:
+      - { id: target, label: Target, value: 3032609 }
+    thresholds: { onTrack: 3032609, atRisk: 2880000 }
+    bands:
+      - { label: Behind, to: 2577718 }
+      - { label: On track, to: 3032609 }
+      - { label: Ahead }
+  - id: on-time
+    label: On-time delivery
+    unit: percent
+    value: 91.4
+    series: on_time
+    labels: week
+    noun: weeks
+    baselines:
+      - { id: target, label: Target, value: 95 }
+    thresholds: { onTrack: 95, atRisk: 90 }
+    bands:
+      - { label: Behind, to: 80.75 }
+      - { label: On track, to: 95 }
+      - { label: Ahead }
+  - id: cost
+    label: Cost per shipment
+    unit: currency
+    currency: EUR
+    direction: lower-better
+    value: 8.4
+    series: cost
+    labels: week
+    noun: weeks
+    baselines:
+      - { id: target, label: Target, value: 7.9 }
+    thresholds: { onTrack: 7.9, atRisk: 8.3 }
+    bands:
+      - { label: Ahead, to: 7.9 }
+      - { label: Watch, to: 8.5 }
+      - { label: Behind }
+text:
+  source:
+    text: "Source: fictional quarterly delivery data"
+parts:
+  - { id: revenue-card, kind: card, measure: revenue }
+  - { id: on-time-card, kind: card, measure: on-time }
+  - { id: cost-card, kind: card, measure: cost }

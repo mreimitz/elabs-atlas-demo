@@ -1,0 +1,538 @@
+[
+  {
+    "id": "rail",
+    "group": "decision",
+    "kindLabel": "Story",
+    "title": "The 06:00 decision",
+    "description": "Three corridors are ready. One is pending. Turn the evidence into a briefing the city can act on.",
+    "prompt": "Create a four-scene Atlas Story in Personal titled “The 06:00 decision”: cover, evidence, options, decision. In this fictional briefing the checks cleared out of eight at 05:50 are North 8/8 (cleared), West 8/8 (cleared), Central 8/8 (cleared) and East 6/8 (pending). East’s planned shuttle interval is 12 minutes. Label that interval as an estimate.\n\nCompare waiting for all four with announcing three now. Recommend announcing North, West and Central at 06:00 and keeping East pending until its 06:15 review. Add an optional evidence detour that lists all four corridor values above and the two checks still open in East. Reuse the accessible rail readiness chart if available; otherwise show those facts as text. Use a supplied station image if available; otherwise use a simple text cover. Add brief speaker notes and return the Story link.",
+    "previews": [
+      {
+        "file": "story-cover.jpg",
+        "name": "Cover",
+        "alt": "An Atlas Story cover over a train waiting in a quiet station before dawn.",
+        "reference": false
+      },
+      {
+        "file": "story-evidence.jpg",
+        "name": "Evidence",
+        "alt": "Three corridors verified, one pending, and a 12-minute estimated shuttle interval.",
+        "reference": false
+      },
+      {
+        "file": "story-options.jpg",
+        "name": "Options",
+        "alt": "Two briefing options are compared side by side.",
+        "reference": false
+      },
+      {
+        "file": "story-decision.jpg",
+        "name": "Decision",
+        "alt": "The announcement for three corridors and a separate East follow-up.",
+        "reference": false
+      }
+    ],
+    "detour": {
+      "file": "story-checklist.jpg",
+      "name": "Corridor checklist",
+      "alt": "North, West and Central were verified between 05:10 and 05:40. East is still pending at 05:50 and will be reviewed at 06:15.",
+      "reference": false
+    }
+  },
+  {
+    "id": "rail-chart",
+    "group": "decision",
+    "kindLabel": "Chart",
+    "title": "Three corridors cleared. East stopped at six.",
+    "description": "Compare four corridors on the same scale, then look closer at the one that missed the release cutoff.",
+    "prompt": "Create a native Atlas line chart in Personal titled “Three corridors cleared. East stopped at six.” for the fictional 06:00 rail briefing. Use ten checkpoints at five-minute intervals from 05:05 through 05:50. Enter checks cleared out of eight at each checkpoint.\n\nNorth [6,8,8,8,8,8,8,8,8,8]\nWest [2,3,4,6,8,8,8,8,8,8]\nCentral [2,3,4,4,5,6,7,8,8,8]\nEast [2,3,4,4,5,6,6,6,6,6]\n\nUse four corridor panels on a shared scale, an eight-check release line, and an emphasis rule that highlights the corridor furthest below it. Add a focused East plot with a note at 05:50 and a computed latest value. Explain the decision to announce three corridors and review East at 06:15. Add three walkthrough steps, identify the data as fictional, enable CSV download, validate the chart and return its link.",
+    "previews": [
+      {
+        "file": "rail-readiness.jpg",
+        "name": "Readiness panels",
+        "alt": "Four rail corridors use a shared eight-check threshold. East alone is below the line and has two checks open at the 05:50 cutoff.",
+        "reference": false
+      },
+      {
+        "file": "rail-readiness-dark.jpg",
+        "name": "Dark view",
+        "alt": "The same corridor readiness chart in dark mode, with East’s six cleared checks and the 06:15 follow-up.",
+        "reference": false
+      }
+    ]
+  },
+  {
+    "id": "rail-board",
+    "group": "decision",
+    "kindLabel": "Whiteboard",
+    "title": "Make the 06:00 call",
+    "description": "Compare three verified corridors with the unresolved East decision, then record who will make the next call.",
+    "prompt": "Create a whiteboard in Personal for the fictional 06:00 rail briefing. Use three frames named Known at 05:50, Options, and Announcement. Record the checks cleared out of eight: North 8/8, West 8/8, Central 8/8 (all cleared), East 6/8 (pending). East’s estimated shuttle interval is 12 minutes. Bring in the accessible readiness chart “Three corridors cleared. East stopped at six.” if available; otherwise use a short fact table with those four values. Compare waiting for all four corridors with announcing three now. Use sticky notes for the unresolved East checks, connectors for dependencies and a decision box: announce North, West and Central at 06:00 and review East at 06:15. Send me the board link.",
+    "previews": [
+      {
+        "file": "rail-board.jpg",
+        "name": "Decision board",
+        "alt": "Three whiteboard frames show the latest evidence, two options and the announcement with its 06:15 follow-up.",
+        "reference": false
+      }
+    ]
+  },
+  {
+    "id": "rail-document",
+    "group": "decision",
+    "kindLabel": "Document",
+    "title": "The decision people can audit tomorrow",
+    "description": "Document the decision with the four recorded corridor states, both options, and the follow-up at 06:15.",
+    "prompt": "Write a Markdown document in my Personal Atlas area titled “The 06:00 announcement decision.” Write a one-page fictional memo for the 05:50 checkpoint. North 8/8, West 8/8 and Central 8/8 are cleared; East 6/8 is pending. East’s shuttle interval is estimated at 12 minutes. Compare waiting for all four corridors with announcing three now. Record the recommendation to announce North, West and Central at 06:00, keep East pending and review it at 06:15. State what remains uncertain, including the two outstanding East checks and the shuttle estimate. Reuse the accessible rail readiness chart “Three corridors cleared. East stopped at six.” as a referenced figure if available. Otherwise include the four recorded corridor states above in a fact table. End with responsibilities for the announcement and the follow-up; ask me to supply the actual names if needed. Return the document link.",
+    "previews": [
+      {
+        "file": "rail-document.jpg",
+        "name": "Decision memo",
+        "alt": "A decision, four corridor states as of 05:50, both options, and the 06:15 follow-up in a short Atlas document.",
+        "reference": false
+      }
+    ]
+  },
+  {
+    "id": "rail-image",
+    "group": "decision",
+    "kindLabel": "Image",
+    "title": "The station before the city wakes",
+    "description": "The image asset shows its image, caption and descriptive alt text. A companion view shows the same image used in the Story cover artwork with attribution in the description of the example.",
+    "prompt": "I’ll attach a station image I’m allowed to use. Register that supplied image in my Personal Atlas area as “Station before sunrise.” Add alt text describing the train, platform and light visible in the picture, and keep my supplied credit. Ask me for the image if it is missing. Return the image link and show me how to reference it from another Atlas asset.",
+    "previews": [
+      {
+        "file": "rail-cover-art.jpg",
+        "name": "Station image",
+        "alt": "A silver train at a dark station with warm reflections on the platform.",
+        "reference": false
+      }
+    ]
+  },
+  {
+    "id": "rail-design",
+    "group": "decision",
+    "kindLabel": "Story design",
+    "title": "An overnight briefing in three moods",
+    "description": "One design preview shows a photographic cover, a dark evidence slide and a light comparison. The spotlight is on how the same story stays consistent across very different scenes.",
+    "prompt": "Review an accessible corporate Story design, if available, and prepare a fictional briefing variant. Specify a full-bleed dark photo cover with readable type, a dark metrics slide and a light comparison slide. Use existing type and colour roles. If I can draft Story designs and have access to a suitable existing design, adapt it in a private draft and return its link. Otherwise give me a brief a design owner can apply. Leave the published design as it is.",
+    "previews": [
+      {
+        "file": "story-cover.jpg",
+        "name": "Cover",
+        "alt": "An Atlas Story cover over a train waiting in a quiet station before dawn.",
+        "reference": false
+      },
+      {
+        "file": "story-evidence.jpg",
+        "name": "Evidence",
+        "alt": "Three corridors verified, one pending, and a 12-minute estimated shuttle interval.",
+        "reference": false
+      },
+      {
+        "file": "story-options.jpg",
+        "name": "Options",
+        "alt": "Two briefing options are compared side by side.",
+        "reference": false
+      }
+    ]
+  },
+  {
+    "id": "orbit-architecture",
+    "group": "system",
+    "kindLabel": "Architecture",
+    "title": "From orbit to first light",
+    "description": "Trace one image through four boundaries. Switch lenses to see the handoffs or inspect the services, storage and review branch.",
+    "prompt": "Build an Atlas Architecture diagram in my Personal area for the fictional First Light imaging mission. Trace frame FL-024 from the imaging payload to the contact buffer, ground reassembly, raw frame vault, calibration and the quality gate. At the gate, make the difference between the approved science catalogue path and the exception review path clear.\n\nGive engineers four named operating boundaries: Spacecraft, Ground station, Processing and Science access. Label the raw frame, frame chunks, verified bytes, original hash and candidate image handoffs. The quality gate must verify signal and lineage before the image and its provenance enter the science catalogue; otherwise preserve evidence and the reason in exception review. Give sponsors a Visual lens with the same four stages, grouped around outcomes. Use a dark canvas and highlight the quality gate and the approved path. Add a short walkthrough and return the validated diagram link.",
+    "previews": [
+      {
+        "file": "orbit-visual.jpg",
+        "name": "Visual lens",
+        "alt": "Four mission stages connect capture, a verified original, quality assessment and publication, with a separate exception review route.",
+        "reference": false
+      },
+      {
+        "file": "orbit-architecture.jpg",
+        "name": "Technical lens",
+        "alt": "Eight services and stores in four boundaries trace the frame bytes through the calibration step to the highlighted quality gate and its two exits.",
+        "reference": false
+      }
+    ]
+  },
+  {
+    "id": "orbit-chart",
+    "group": "system",
+    "kindLabel": "Chart",
+    "title": "A 2-second exposure passed at every temperature",
+    "description": "Read 30 camera runs at a glance. The heat grid reveals which setting passed at both thermal extremes.",
+    "prompt": "Create a native Atlas heat-grid chart in Personal for the fictional First Light camera qualification. Use exposures of 0.5, 1, 2, 4, 8 and 12 seconds as columns and sensor temperatures as rows. Each cell is a separate 120-frame run. Enter these usable-frame counts in exposure order.\n\n−15 °C [101,109,118,118,107,98]\n−5 °C [105,112,119,119,110,97]\n5 °C [108,113,120,117,108,95]\n15 °C [103,110,119,111,102,93]\n25 °C [98,104,116,104,98,90]\n\nName the pass mark of 114 usable frames. Show why 2 s is the only setting to pass at every temperature and why 4 s was rejected. Keep the quantitative legend, add a plain-language alternative to the color pattern, source the data as fictional, enable CSV download, validate the chart and return its link.",
+    "previews": [
+      {
+        "file": "orbit-thermal-grid.jpg",
+        "name": "Thermal grid",
+        "alt": "Thirty camera qualification runs in a five-by-six heat grid. Only the two-second exposure column reaches the pass threshold in every temperature row.",
+        "reference": false
+      },
+      {
+        "file": "orbit-thermal-grid-dark.jpg",
+        "name": "Dark view",
+        "alt": "The same thermal grid in dark mode. Four-second exposures pass at the three coolest temperatures and miss the mark at 15 and 25 degrees Celsius.",
+        "reference": false
+      }
+    ]
+  },
+  {
+    "id": "orbit-story",
+    "group": "system",
+    "kindLabel": "Story",
+    "title": "First Light: the mission briefing",
+    "description": "Turn the approved camera qualification into a presentable story with three main scenes and optional evidence and engineering detours.",
+    "prompt": "Create a native Atlas Story in Personal titled “First Light: the mission briefing”. This is a fictional orbital camera qualification, and your audience needs to understand which exposure to adopt and how a verified science image reaches publication.\n\nUse an accessible First Light chart named “A 2-second exposure passed at every temperature” if it contains the full dataset below. Otherwise create the native chart in Personal with the given data. Place it through the native asset-reference mechanism by Atlas ID and preserve the existing source. Use the current approved publication when it is available. If the new source is a draft, keep the consuming asset private until its reviewer approves the required source publication.\n\nUse this fictional dataset if you need to create the standalone camera qualification heat-grid chart. Columns are exposures in this order: 0.5, 1, 2, 4, 8, 12 seconds. Each cell is the number of usable frames out of 120; the pass mark is 114.\n−15 °C: [101,109,118,118,107,98]\n−5 °C: [105,112,119,119,110,97]\n5 °C: [108,113,120,117,108,95]\n15 °C: [103,110,119,111,102,93]\n25 °C: [98,104,116,104,98,90]\nThe chart’s conclusion is that two seconds alone passes all five temperatures. Four seconds passes only the three coolest temperatures and returns 111 and 104 usable frames at 15 and 25 °C. Retain a readable legend, data provenance and CSV export. Validate it and retain its asset ID. The chart source is a reusable independent Atlas asset.\n\nBuild a three-scene main route: (1) The decision — two seconds qualifies across −15 to +25 °C, 5/5 temperatures; use a theme-aware cover with an authorized mission image if available, otherwise a simple branded cover. (2) The evidence — insert the referenced native qualification chart as a chart scene or slide placement; explain the 114/120 pass mark. (3) The first image — use the accessible “From orbit to first light” architecture diagram as a diagram scene, or create a draft diagram from capture, preserve, validate and publish, with a quality gate that sends exceptions to review.\n\nAdd an optional “Why not 4 seconds?” evidence detour from the decision and evidence scenes that compares the 2 s values [118,119,120,119,116] with the 4 s values [118,119,117,111,104] at the same five temperatures. Use a native comparison view of the qualification data if supported. Otherwise create a separately identified native line chart derived from the source and keep its provenance and separate update requirement explicit in the caption. In either case show the threshold and validate the resulting evidence scene. Add “Inside the camera” as an engineering detour from the decision and first-image scenes, referencing the accessible “Inside the imaging payload” illustration. If no illustration is available, create a draft native illustration of lens, detector, processor and downlink ports with those four meaningful parts; use its Atlas ID. Configure detours to return to the originating scene, and give each main and detour scene a short speaker note. Validate the route, references and presenter navigation. Show the main route and evidence detour in the result.\n\nKeep new work in Personal for review. Validate and return links to the deliverable and all referenced sources, including their draft or publication state. Explain the intended folder and reader permissions and a safe order for publishing source assets and the consuming asset; ask me to identify the appropriate reviewers and sharing audience. Existing published content must remain unchanged unless I authorize its revision. When an approved source revision is later published, indicate where the author can review and update pins in consuming documents and stories, then approve and publish the refreshed deliverables. A whiteboard tile set to Approved follows the current approved source revision.",
+    "previews": [
+      {
+        "file": "first-light-story-preview.png",
+        "name": "Decision scene",
+        "alt": "Public tour design preview of the First Light exposure decision: two seconds qualifies across five temperatures, beside a fictional satellite above Earth.",
+        "reference": true,
+        "source": "public-tour"
+      },
+      {
+        "file": "orbit-architecture.jpg",
+        "name": "Source architecture",
+        "alt": "Actual Atlas First Light architecture diagram showing the spacecraft, ground station, processing and science access.",
+        "reference": true
+      },
+      {
+        "file": "imaging-payload.jpg",
+        "name": "Source illustration",
+        "alt": "Actual Atlas native illustration of the optical payload, with detector highlighted.",
+        "reference": true
+      }
+    ],
+    "detour": {
+      "file": "first-light-story-detour-preview.png",
+      "name": "Evidence detour",
+      "alt": "Public tour design preview of an optional scene comparing 2 and 4 second exposure curves against the 114 usable-frame threshold.",
+      "reference": true,
+      "source": "public-tour"
+    }
+  },
+  {
+    "id": "orbit-document",
+    "group": "system",
+    "kindLabel": "Document",
+    "title": "First Light: the readiness report",
+    "description": "Compose a designed technical brief around a referenced native payload illustration and thermal chart, ready for review and publication.",
+    "prompt": "Create a native Atlas Markdown Document in Personal titled “First Light: Mission readiness report” for the fictional orbital camera qualification. Use an accessible document design and a concise two-page A4 or responsive web layout, with clear headings, captions and a deliberate reading order.\n\nUse an accessible First Light chart named “A 2-second exposure passed at every temperature” if it contains the full dataset below. Otherwise create the native chart in Personal with the given data. Place it through the native asset-reference mechanism by Atlas ID and preserve the existing source. Use the current approved publication when it is available. If the new source is a draft, keep the consuming asset private until its reviewer approves the required source publication.\n\nUse this fictional dataset if you need to create the standalone camera qualification heat-grid chart. Columns are exposures in this order: 0.5, 1, 2, 4, 8, 12 seconds. Each cell is the number of usable frames out of 120; the pass mark is 114.\n−15 °C: [101,109,118,118,107,98]\n−5 °C: [105,112,119,119,110,97]\n5 °C: [108,113,120,117,108,95]\n15 °C: [103,110,119,111,102,93]\n25 °C: [98,104,116,104,98,90]\nThe chart’s conclusion is that two seconds alone passes all five temperatures. Four seconds passes only the three coolest temperatures and returns 111 and 104 usable frames at 15 and 25 °C. Retain a readable legend, data provenance and CSV export. Validate it and retain its asset ID. The chart source is a reusable independent Atlas asset.\n\nPage 1 sets the mission context and challenge: preserve science-quality imagery across the operating temperature range. Reference the accessible native illustration “Inside the imaging payload” as Figure 1 (lens, detector, processor, downlink). If it does not exist, create a draft native illustration with those meaningful parts, and reference its Atlas ID. Explain the method: 30 separate runs, six exposures at five sensor temperatures, 120 frames per run and a pass mark of 114 usable frames. Use readable captioning and provide access to the original illustration.\n\nPage 2 presents the qualification decision. Include a strong 5/5 callout and the native standalone qualification chart as Figure 2 through a native asset reference. State that 2 s is the only exposure qualifying across all five temperatures and 4 s fails at +15 and +25 °C. Record the operating recommendation, the tested range and the fact that all input measurements are fictional. Make the figure, source revision and reference status inspectable. If a suitable page design already exists, use it. If design permissions allow a private draft, propose a theme-aware cover, section header, folios and consistent figure captions without changing the published design.\n\nKeep new work in Personal for review. Validate and return links to the deliverable and all referenced sources, including their draft or publication state. Explain the intended folder and reader permissions and a safe order for publishing source assets and the consuming asset; ask me to identify the appropriate reviewers and sharing audience. Existing published content must remain unchanged unless I authorize its revision. When an approved source revision is later published, indicate where the author can review and update pins in consuming documents and stories, then approve and publish the refreshed deliverables. A whiteboard tile set to Approved follows the current approved source revision.",
+    "previews": [
+      {
+        "file": "first-light-document-preview.png",
+        "name": "Mission report spread",
+        "alt": "Public tour design preview of a two-page briefing containing a referenced optical illustration, qualification chart and 5/5 result.",
+        "reference": true,
+        "source": "public-tour"
+      },
+      {
+        "file": "imaging-payload.jpg",
+        "name": "Source illustration",
+        "alt": "Actual Atlas native cutaway illustration of the First Light payload.",
+        "reference": true
+      },
+      {
+        "file": "orbit-thermal-grid.jpg",
+        "name": "Source chart",
+        "alt": "Actual Atlas chart of the complete 30-run fictional First Light camera qualification.",
+        "reference": true
+      }
+    ]
+  },
+  {
+    "id": "orbit-board",
+    "group": "system",
+    "kindLabel": "Whiteboard",
+    "title": "First Light: the qualification review board",
+    "description": "Arrange the shared qualification chart, physical camera illustration and operating decision side by side on a board that follows approved chart updates.",
+    "prompt": "Create a native Atlas Whiteboard in Personal titled “First Light: Qualification review”. The fictional mission team needs one evidence board on which it can verify the exposure setting for the camera. Create a calm, legible board using a heading and an intentional three-part layout, with space to inspect each placed asset.\n\nUse an accessible First Light chart named “A 2-second exposure passed at every temperature” if it contains the full dataset below. Otherwise create the native chart in Personal with the given data. Place it through the native asset-reference mechanism by Atlas ID and preserve the existing source. Use the current approved publication when it is available. If the new source is a draft, keep the consuming asset private until its reviewer approves the required source publication.\n\nUse this fictional dataset if you need to create the standalone camera qualification heat-grid chart. Columns are exposures in this order: 0.5, 1, 2, 4, 8, 12 seconds. Each cell is the number of usable frames out of 120; the pass mark is 114.\n−15 °C: [101,109,118,118,107,98]\n−5 °C: [105,112,119,119,110,97]\n5 °C: [108,113,120,117,108,95]\n15 °C: [103,110,119,111,102,93]\n25 °C: [98,104,116,104,98,90]\nThe chart’s conclusion is that two seconds alone passes all five temperatures. Four seconds passes only the three coolest temperatures and returns 111 and 104 usable frames at 15 and 25 °C. Retain a readable legend, data provenance and CSV export. Validate it and retain its asset ID. The chart source is a reusable independent Atlas asset.\n\nPlace the chart as a native whiteboard asset tile with its original document ID and the Approved resolution once its publication exists. Place the accessible “Inside the imaging payload” illustration alongside it as a separate asset tile. If the illustration does not exist, create a native draft illustration of the optical assembly (lens, detector, processor and downlink ports) and retain its source ID. If the necessary publication is not available, use an authorized live or draft placement in the Personal board when possible and explain how to switch to Approved after review. Keep the approved chart distinct from the authored decision note.\n\nAdd a concise decision note: select a 2 s exposure, with 5/5 temperatures passing and no qualified alternative. Four seconds drops to 111 usable frames at +15 °C and 104 at +25 °C. Name the 114/120 pass mark. Add a short review reminder to check the current approved source before a launch briefing. After the source publication changes, confirm the Approved placement follows the new published revision while any old published document or story remains on its saved pins. For a changed result, review the note with the new evidence before re-publishing the board if needed. Validate the board and check that all placements resolve.\n\nKeep new work in Personal for review. Validate and return links to the deliverable and all referenced sources, including their draft or publication state. Explain the intended folder and reader permissions and a safe order for publishing source assets and the consuming asset; ask me to identify the appropriate reviewers and sharing audience. Existing published content must remain unchanged unless I authorize its revision. When an approved source revision is later published, indicate where the author can review and update pins in consuming documents and stories, then approve and publish the refreshed deliverables. A whiteboard tile set to Approved follows the current approved source revision.",
+    "previews": [
+      {
+        "file": "first-light-board-preview.png",
+        "name": "Qualification review board",
+        "alt": "Public tour design preview of the evidence board with a v2 approved chart, payload illustration and decision note.",
+        "reference": true,
+        "source": "public-tour"
+      },
+      {
+        "file": "orbit-thermal-grid-dark.jpg",
+        "name": "Source chart",
+        "alt": "Actual Atlas chart of the 30-run fictional First Light qualification in dark mode.",
+        "reference": true
+      },
+      {
+        "file": "imaging-payload.jpg",
+        "name": "Source illustration",
+        "alt": "Actual Atlas native illustration of the optical payload.",
+        "reference": true
+      }
+    ]
+  },
+  {
+    "id": "orbit-sequence",
+    "group": "system",
+    "kindLabel": "Sequence",
+    "title": "The last chunk gets a second chance",
+    "description": "Read what happens when a chunk is missing, then follow the frame to the verified archive.",
+    "prompt": "Create an Atlas Sequence diagram in Personal for the fictional FL-024 transfer. Use the spacecraft, ground receiver, frame assembler, raw frame vault and calibration queue. Start by staging received chunks. Add an alternative fragment for all twelve chunks present versus chunk 12 missing. On the missing path, ask for that chunk, receive it, and merge it by frame and chunk ID. Both branches join before checksum verification and the immutable archive write. Send the frame to calibration only after the original is committed. Label the calls and acknowledgements, validate the sequence, and return a link.",
+    "previews": [
+      {
+        "file": "orbit-sequence.jpg",
+        "name": "Transfer sequence",
+        "alt": "Five participants transfer image FL-024. An optional branch requests and resends missing chunk 12 before the complete frame is acknowledged.",
+        "reference": false
+      }
+    ]
+  },
+  {
+    "id": "orbit-data",
+    "group": "system",
+    "kindLabel": "Data model",
+    "title": "Every published image has a past",
+    "description": "Start at a publication and trace it back to the archived bytes, calibration and decision that cleared it.",
+    "prompt": "Build an Atlas data model in Personal for a fictional Earth-observation archive. Use Observations, Raw Captures, Calibration Sets, Processing Runs, Processed Images, Quality Reviews and Publications. Show primary and foreign keys and crow’s-foot cardinalities. Link each publication to a review verdict and each reviewed image to its exact run. Give each run an input capture and a versioned calibration set, so the same original can be processed again without overwriting a release. Group acquisition, processing and science records. Check the model in both full-column and key views and return the validated link.",
+    "previews": [
+      {
+        "file": "orbit-data.jpg",
+        "name": "Lineage model",
+        "alt": "Seven linked tables trace a publication through its quality review and processed image to a run, its calibration set and the original observation.",
+        "reference": false
+      }
+    ]
+  },
+  {
+    "id": "orbit-tree",
+    "group": "system",
+    "kindLabel": "Tree",
+    "title": "Make a science image trustworthy",
+    "description": "An evidence map for a trustworthy image, with the release visibly dependent on its review.",
+    "prompt": "Create a radial tree diagram in Personal rooted at “A trustworthy image” for the fictional First Light mission. Branch it into Capture, Preserve, Validate and Publish. Give each branch two observable checks in parallel language. Include confirming every chunk, verifying the original hash, pinning a calibration version and linking the release to its review. Use a dashed cross-link from the review verdict to the release gate. Add a two-stop walkthrough that groups source evidence and release checks, then return the diagram link.",
+    "previews": [
+      {
+        "file": "orbit-tree.jpg",
+        "name": "Capability tree",
+        "alt": "Four branches show how to capture, preserve, validate and publish a trustworthy science image.",
+        "reference": false
+      }
+    ]
+  },
+  {
+    "id": "orbit-payload",
+    "group": "system",
+    "kindLabel": "Illustration",
+    "title": "Inside the imaging payload",
+    "description": "Look through the exposed lens barrel to the detector, then follow the frame to the processor and ports.",
+    "prompt": "Create a native Atlas isometric technical illustration in Personal titled “Inside the imaging payload.” Design a fictional optical instrument. Give it an open-section baffle, an inset lens, a detector carrier with a visible pixel grid and edge contacts, a finned frame processor and open downlink sockets on a rail-mounted chassis. Preserve a common optical axis as you separate the assemblies.\n\nHighlight only the detector. Use mounted solids, distinct face tones and four short numbered leaders. Add semantic parts with descriptions and a four-stop walkthrough from lens to downlink. Keep the labels readable in both themes, validate the figure and return its link.",
+    "previews": [
+      {
+        "file": "imaging-payload.jpg",
+        "name": "Cutaway",
+        "alt": "An exploded optical assembly with a cutaway baffle and lens, highlighted pixel grid, finned processor, open ports and chassis rails.",
+        "reference": false
+      },
+      {
+        "file": "imaging-payload-light.jpg",
+        "name": "Light surface",
+        "alt": "The same exploded optical assembly on a light canvas, with leaders to the lens, detector, processor and downlink.",
+        "reference": false
+      }
+    ]
+  },
+  {
+    "id": "orbit-component",
+    "group": "system",
+    "kindLabel": "Component",
+    "title": "The image quality gate, reused twice",
+    "description": "The same pinned quality gate handles new frames and reprocessing, while each pipeline owns its release.",
+    "prompt": "Create a reusable Atlas component in Personal named “Image Quality Gate.” Describe how it accepts a frame with calibration metadata, emits a pass or a review request, and writes the policy version and verdict to one record. Then create an architecture diagram showing two consumers side by side: a newly received image and an archived frame replayed with a new calibration. Use the exact same component revision by reference in both branches. Give each consumer its own output. Validate the component and both placements, and return links.",
+    "previews": [
+      {
+        "file": "orbit-component.jpg",
+        "name": "Reusable quality gate",
+        "alt": "A shared quality gate accepts new and replayed images and branches to a catalogue-ready image or human review, keeping one review record.",
+        "reference": false
+      },
+      {
+        "file": "orbit-reuse.jpg",
+        "name": "Pinned reuse",
+        "alt": "The first-processing and reprocessing lanes each contain an instance of the same pinned quality-gate component.",
+        "reference": false
+      }
+    ]
+  },
+  {
+    "id": "orbit-catalog",
+    "group": "system",
+    "kindLabel": "Catalog entry",
+    "title": "A ground receiver people can find again",
+    "description": "Find an existing ground station part with clear provenance, then reuse it in a diagram.",
+    "prompt": "Find an Atlas catalog entry suitable for a generic ground receiver and use it in a small Personal diagram. If none is suitable, draft a proposed entry named “Ground Receiver” with a short description, intended uses and an honest source note. Ask me for the catalog owner or source when needed. Give me the diagram link or the proposed entry text for review.",
+    "previews": [
+      {
+        "file": "orbit-catalog.jpg",
+        "name": "Catalog entry",
+        "alt": "The Atlas catalog details for an existing ground station service show its purpose and underlying entry.",
+        "reference": true
+      }
+    ]
+  },
+  {
+    "id": "repair-teardown",
+    "group": "project",
+    "kindLabel": "Illustration",
+    "title": "A device built to come apart",
+    "description": "See what makes a fictional handheld serviceable through its separate battery, display and charging board.",
+    "prompt": "Make a native Atlas exploded technical illustration in Personal of a fictional handheld for the Second Life Repair Service. Give it a screw-fastened frame, a separate display, a replaceable battery and charging module, and a logic board left in place. Lay the pieces along their mounting axes with real thickness, visible connector detail and enough separation to read the assembly.\n\nUse one accent on the battery, short callouts, and semantic parts with explanations of what can be replaced independently. Add inspection steps for the display, battery and charging module. Keep it conceptual and readable in both themes, validate it, then return a link.",
+    "previews": [
+      {
+        "file": "repair-teardown.jpg",
+        "name": "Exploded assembly",
+        "alt": "An exploded handheld shows a raised display, highlighted battery, separate charging module, logic board and screw-fastened tray.",
+        "reference": false
+      },
+      {
+        "file": "repair-teardown-dark.jpg",
+        "name": "Dark surface",
+        "alt": "The same repairable handheld in dark mode, with the independently replaceable modules labelled.",
+        "reference": false
+      }
+    ]
+  },
+  {
+    "id": "repair-flow",
+    "group": "project",
+    "kindLabel": "Process",
+    "title": "One returned device, three possible endings",
+    "description": "See who owns each handoff, what happens after a failed bench test, and how every device leaves the pilot.",
+    "prompt": "Build an Atlas Process diagram in Personal for the fictional repair pilot. Use swimlanes for Intake, Diagnostics and Repair, and Dispatch. Lay the work out in three phases: Receive and Assess, Restore and Verify, and Close the Loop. Record intake and branch on safety. Give one failed bench test a rework and retest. If the device remains unsafe or fails the retest, record the reason and route it to an approved recycler. Working devices go back to their owner or into reuse stock. Label each branch, add a short walkthrough of the decisions, validate, and return the diagram link.",
+    "previews": [
+      {
+        "file": "repair-flow.jpg",
+        "name": "Intake workflow",
+        "alt": "Three phased swimlanes trace the three repair outcomes through intake, a safety decision, one rework and retest, and dispatch.",
+        "reference": false
+      }
+    ]
+  },
+  {
+    "id": "repair-capabilities",
+    "group": "project",
+    "kindLabel": "Marketecture",
+    "title": "What makes repair work at scale?",
+    "description": "Explain the service in three columns a partner can present, with the pilot’s promise visible at a glance.",
+    "prompt": "Create an Atlas Marketecture in Personal for the fictional Second Life Repair Service. Make a 16:9 presentation canvas with three pillars: Collect (book a return, keep it traceable), Restore (diagnose before repair, repair and verify) and Return (return or rehome, record the alternative). A completed repair must pass a verification step, and unsafe devices go to an approved recycler. Use two readable customer-facing cards in each pillar. Highlight Repair and verify and show a final band with the pilot promise: 30 days, the first 80 devices and a recorded outcome for every return. Link the accessible repair process and “30-day repair pilot” project if available; the pillar and pilot facts above stand alone. Validate the diagram and return its link.",
+    "previews": [
+      {
+        "file": "repair-capabilities.jpg",
+        "name": "Service capabilities",
+        "alt": "Three columns of customer capabilities for collecting, restoring and returning devices, above a band with the 30-day and 80-device commitments.",
+        "reference": false
+      }
+    ]
+  },
+  {
+    "id": "repair-project",
+    "group": "project",
+    "kindLabel": "Project",
+    "title": "Run the first 30 days",
+    "description": "Turn a one-month repair pilot into a project your team can pick up and run.",
+    "prompt": "Create a Personal Atlas project named “30-day repair pilot” for a fictional electronics service. Add the goal of safely returning useful small electronics to owners or reuse, scope of the first 80 devices at one intake site over 30 days, a first decision to verify each repair before release, and a draft release note. Link the accessible repair process and pilot brief. If they are missing, create a small process diagram covering intake, safety assessment, one repair/retest, and return, reuse or approved recycling; create a one-page brief with the same goal, scope, decision and fictional measures below.\n\nAdd a native composition chart for the first 80 devices. Show two linked questions in separate cards: the whole intake (60 ready for reuse, 11 awaiting assessment and 9 recycled) and the split inside the 60 ready devices (42 repaired and 18 refurbished). Give each card its own denominator and keep the pending devices out of the ready total. Label these figures as fictional. Validate the chart, link it to the project and return both links.",
+    "previews": [
+      {
+        "file": "repair-project.jpg",
+        "name": "Project profile",
+        "alt": "The 30-day repair pilot project defines the first decision, the pilot plan and the review stage.",
+        "reference": false
+      },
+      {
+        "file": "repair-pilot.jpg",
+        "name": "Intake scorecard",
+        "alt": "Two composition cards show 60 ready devices out of 80 in the intake, then split the 60 ready devices into 42 repaired and 18 refurbished.",
+        "reference": true
+      },
+      {
+        "file": "repair-pilot-dark.jpg",
+        "name": "Scorecard dark",
+        "alt": "The same intake and ready-for-reuse composition cards in dark mode.",
+        "reference": true
+      }
+    ]
+  },
+  {
+    "id": "repair-chart",
+    "group": "project",
+    "kindLabel": "Chart",
+    "title": "A modular charging port drove the 18-minute saving",
+    "description": "A signed waterfall traces the 48-to-30-minute repair and shows how much time the added retest costs.",
+    "prompt": "Create a native Atlas waterfall chart in Personal for a fictional timed repair pilot. Use minutes per device. Start with a 48-minute baseline total. In this order, show guided intake −6, pre-kitted tools −3, modular charging port −13, and a new verification retest +4. Finish with a 30-minute pilot total. Keep the two totals anchored to zero and show signed labels on the intervening changes.\n\nExplain that the port redesign saved the most time and the retest adds four minutes back. Show the net 18-minute saving and the 37.5% reduction from baseline. Add walkthrough steps for the baseline, the drivers and the retest. Label the data as fictional, enable CSV download, validate the chart and return its link.",
+    "previews": [
+      {
+        "file": "repair-time-bridge.jpg",
+        "name": "Repair time bridge",
+        "alt": "A repair waterfall starts at 48 minutes. Intake, tool preparation and a modular port save 22 minutes, a retest adds four, and the pilot total is 30 minutes.",
+        "reference": false
+      },
+      {
+        "file": "repair-time-bridge-dark.jpg",
+        "name": "Dark view",
+        "alt": "The same repair waterfall in dark mode, with a 13-minute reduction from the modular charging port and four minutes added for the retest.",
+        "reference": false
+      }
+    ]
+  },
+  {
+    "id": "repair-product",
+    "group": "project",
+    "kindLabel": "Product",
+    "title": "The repair service, in one page",
+    "description": "A product profile that explains who it serves, what the service does, and where to inspect the workflow and pilot. It reads as a briefing page for a new partner.",
+    "prompt": "Create a Personal Atlas product profile for the fictional “Second Life Repair Service”, serving people returning small electronics. Describe Collect (book a return and confirm intake), Restore (assess, repair or refurbish eligible devices) and Return (return to owner, move to reuse, or recycle). Make its pilot limits explicit: first 80 devices, 30 days, one intake site; repairs depend on parts, safety and assessment. Link an accessible Second Life capability map, repair process and “30-day repair pilot” project if they exist. If they are missing, use labelled summaries of the same scope, safe intake and verification, and return/reuse/recycling outcomes, and list what assets should be created next. Leave real contacts and claims for me to provide. Return the Product link.",
+    "previews": [
+      {
+        "file": "repair-product.jpg",
+        "name": "Product profile",
+        "alt": "The Second Life Repair Service explains who it serves, its capabilities and pilot limits.",
+        "reference": false
+      }
+    ]
+  },
+  {
+    "id": "repair-theme",
+    "group": "project",
+    "kindLabel": "Theme",
+    "title": "One identity across a pilot pack",
+    "description": "Define a muted green accent once and see how it looks on a document, a slide, a diagram and an illustration.",
+    "prompt": "Prepare a private theme draft for the fictional repair pilot if I have Design access. Use documentary paper surfaces, dark readable ink and a single muted green for decisions or actions. Explain how the same roles carry into a diagram, document and story, and check readability in light and dark. Use existing theme roles. If I lack Design access, return a design brief with the intended roles and preview examples for the design owner.",
+    "previews": [
+      {
+        "file": "repair-theme.jpg",
+        "name": "Theme preview",
+        "alt": "The repair pilot accent is previewed across a Story slide, document, diagram and illustration with contrast ratios alongside.",
+        "reference": false
+      }
+    ]
+  },
+  {
+    "id": "repair-design",
+    "group": "project",
+    "kindLabel": "Document design",
+    "title": "The proposal that reads well on a screen and on paper",
+    "description": "Give the pilot proposal a readable web layout and a print design with a deliberate cover, contents page and chapter opener.",
+    "prompt": "Show how the fictional Second Life repair pilot brief should read in web and A4 print. Create one document with an opening decision to verify repairs before release, scope (30 days, 80 initial devices, one intake site), process figure, measures and next steps. Use the accessible repair process as the figure if possible; otherwise include a text summary covering intake, assessment, repair and retest, then return, reuse or approved recycling. Use fictional results of 60 devices ready for reuse, 11 awaiting assessment and 9 recycled; within the 60 ready, 42 repaired and 18 refurbished. Include the next review of safety, verification and each recorded outcome. If permitted, make a private whitepaper document design draft using existing type and colour roles, with a deliberate cover, contents and chapter opener. Otherwise make a Personal document using an accessible design and return a brief for the design owner. Return links to anything you create.",
+    "previews": [
+      {
+        "file": "repair-design.jpg",
+        "name": "A4 layout preview",
+        "alt": "Atlas previews the whitepaper design with a cover, contents page and chapter opener.",
+        "reference": false
+      }
+    ]
+  }
+]

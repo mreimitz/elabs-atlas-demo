@@ -1,0 +1,40 @@
+chart: 1
+title: The regions with the clearest expansion opportunity.
+form: ranked-bars
+data:
+  columns:
+    - key: category
+      label: Category
+      type: text
+    - key: value
+      label: Requests
+      type: number
+  rows:
+    - - North Loop
+      - 410
+    - - Westside
+      - 315
+    - - East Bay
+      - 235
+    - - River Park
+      - 190
+    - - Market Square
+      - 157
+    - - Hilltown
+      - 107
+encoding:
+  x: category
+  y: value
+text:
+  headline:
+    text: The regions with the clearest expansion opportunity.
+  subheader:
+    text: Verified requests from underserved districts.
+  source:
+    text: "Source: fictional ranked bars example."
+parts:
+  - id: chart
+    kind: chart
+    width: full
+design:
+  sort: desc

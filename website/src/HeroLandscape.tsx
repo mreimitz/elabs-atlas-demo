@@ -1,35 +1,32 @@
 import { useId, type CSSProperties } from "react";
 import { Bot, UserRound, GitBranch, FileText, Presentation, LayoutGrid, Check } from "lucide-react";
-import { HeatSymbol, exposures, heatPaths, temperatures, thermalRuns, passMark } from "./MissionChart";
+import { exposures, temperatures, thermalRuns, passMark } from "./MissionChart";
 import { BASE } from "./base";
 
-const ink = "currentColor";
+const ink = "var(--primary-foreground)";
 const accent = "var(--primary)";
 const paper = "var(--background)";
 const mutedInk = "var(--foreground-2)";
 
-const heat = "heat-wide";
-
-function HeatMap({ x, y, width, height, dark = false }: { x: number; y: number; width: number; height: number; dark?: boolean }) {
-  return <use href={`#${heat}`} x={x} y={y} width={width} height={height} fill={dark ? accent : ink}/>;
-}
-
-/** The focal chart, with its axis labels and measured values. */
-function DetailedHeatMap({ x, y, width, height }: { x: number; y: number; width: number; height: number }) {
-  const labelWidth = 31;
-  const headerHeight = 19;
+function HeatMap({ x, y, width, height, detailed = false, dark = false }: { x: number; y: number; width: number; height: number; detailed?: boolean; dark?: boolean }) {
+  const labelWidth = detailed ? 31 : 0;
+  const headerHeight = detailed ? 19 : 0;
   const cellWidth = (width - labelWidth) / 6;
   const cellHeight = (height - headerHeight) / 5;
-  const center = (column: number) => Math.round((labelWidth + (column + .5) * cellWidth - 1) * 10) / 10;
-  return <g transform={`translate(${x} ${y})`} fill={accent}>
-    <g fontSize={11} textAnchor="middle">{exposures.map((exposure, index) => <text key={exposure} x={center(index)} y={12}>{exposure}s</text>)}</g>
-    <g transform={`translate(${labelWidth} ${headerHeight})`}>{heatPaths(cellWidth, cellHeight, 2).map((d, tone) => <path key={tone} d={d} opacity={[.92, .46, .23][tone]}/>)}</g>
-    {thermalRuns.map((row, index) => <g key={index} transform={`translate(0 ${headerHeight + index * cellHeight})`} fontSize={10}>
-      <text y={12.6}>{temperatures[index]}°</text>
-      <g transform="translate(0 12.8)" fontWeight={650} textAnchor="middle">{row.map((value, column) => <text key={column} x={center(column)} fill={value >= passMark ? ink : undefined}>{value}</text>)}</g>
-      <rect className="landscape-heat-row" x={labelWidth} width={width - labelWidth - 2} height={cellHeight - 2} rx={1} opacity={0} style={{ "--row-delay": `${index * .13}s` } as CSSProperties}/>
+  return <g transform={`translate(${x} ${y})`}>
+    {detailed && exposures.map((exposure, index) => <text key={exposure} x={labelWidth + (index + .5) * cellWidth} y={12} fontSize={11} fill={accent} textAnchor="middle">{exposure}s</text>)}
+    {thermalRuns.map((row, index) => <g key={index} transform={`translate(0 ${headerHeight + index * cellHeight})`}>
+      {detailed && <text x={0} y={cellHeight * .67} fontSize={10} fill={accent}>{temperatures[index]}°</text>}
+      {row.map((value, column) => {
+        const intensity = value >= passMark ? .92 : value >= 108 ? .46 : .23;
+        return <g key={column} transform={`translate(${labelWidth + column * cellWidth} 0)`}>
+          <rect width={cellWidth - 2} height={cellHeight - 2} rx={1.4} fill={dark ? accent : ink} opacity={intensity}/>
+          {detailed && <text x={(cellWidth - 2) / 2} y={cellHeight * .68} fontSize={10} fontWeight={650} textAnchor="middle" fill={value >= passMark ? ink : accent}>{value}</text>}
+        </g>;
+      })}
+      {detailed && <rect className="landscape-heat-row" x={labelWidth} width={width - labelWidth - 2} height={cellHeight - 2} rx={1} fill={accent} opacity={0} style={{ "--row-delay": `${index * .13}s` } as CSSProperties}/>}
     </g>)}
-    <rect x={labelWidth + cellWidth * 2 - 1} y={headerHeight - 1} width={cellWidth} height={height - headerHeight} stroke={accent} strokeWidth={1.3} fill="none" rx={2}/>
+    {detailed && <rect x={labelWidth + cellWidth * 2 - 1} y={headerHeight - 1} width={cellWidth} height={height - headerHeight} stroke={accent} strokeWidth={1.3} fill="none" rx={2}/>}
   </g>;
 }
 
@@ -69,7 +66,7 @@ function ChartPlane() {
     <rect x={13} y={13} width={96} height={21} rx={3} fill={accent}/><text x={22} y={27.5} fontWeight={670} fontSize={11} fill={ink}>SHARED CHART</text>
     <text x={318} y={28} textAnchor="end" fontSize={11} fill={accent}>Approved · v2</text>
     <text x={17} y={59} fill={accent} fontSize={23} fontWeight={720} letterSpacing="-.6">Camera qualification</text>
-    <DetailedHeatMap x={17} y={68} width={298} height={113}/>
+    <HeatMap x={17} y={68} width={298} height={113} detailed dark/>
     <path d="M17 189H315" stroke={accent} strokeOpacity={.3}/>
     <GitBranch x={17} y={194} width={13} height={13} stroke={accent}/><text x={35} y={204} fill={accent} fontSize={11.5}>Source + revision history</text>
     <Check x={213} y={193} width={15} height={15} stroke={accent}/><text x={235} y={204} fill={accent} fontSize={11.5}>5/5 tests passed</text>
@@ -186,15 +183,15 @@ const inputRoutes = ["M253 142V175H400V224", "M488 84V224", "M660 101V170H600V22
 const outputRoutes = ["M510 441V462H280V477", "M518 441V522H535V543", "M678 341H695V455H803V482"];
 
 function Routes({ marker }: { marker: string }) {
-  return <g fill="none" strokeLinejoin="round" strokeLinecap="round" strokeWidth={1.35}>
+  return <g fill="none" strokeLinejoin="round" strokeLinecap="round">
     {[...inputRoutes, ...outputRoutes].map((d, index) => {
       const outgoing = index >= inputRoutes.length;
       const delay = outgoing ? (index - inputRoutes.length) * .27 : index * .18;
       return <g key={d} className={outgoing ? "landscape-route landscape-route-out" : "landscape-route landscape-route-in"} style={{ "--flow-delay": `${delay}s` } as CSSProperties}>
-        <path d={d} stroke={ink} markerEnd={`url(#${marker})`}/>
-        <path className="landscape-route-halo" d={d}/>
-        <path className="landscape-route-trace" d={d}/>
-        <circle className={`living-particle ${outgoing ? "living-particle-out" : "living-particle-in"}`} r={5.4} style={{ offsetPath: `path("${d}")` }}/>
+        <path d={d} stroke={ink} strokeOpacity={.58} strokeWidth={1.35} markerEnd={`url(#${marker})`}/>
+        <path className="landscape-route-halo" d={d} stroke={accent} strokeWidth={7} strokeDasharray="18 90" opacity={0}/>
+        <path className="landscape-route-trace" d={d} stroke="var(--primary-text)" strokeWidth={2.4} strokeDasharray="18 90" opacity={0}/>
+        <circle className={`living-particle ${outgoing ? "living-particle-out" : "living-particle-in"}`} r={5.4} fill={accent} stroke={ink} strokeWidth={1.25} style={{ offsetPath: `path("${d}")`, "--flow-delay": `${delay}s` } as CSSProperties}/>
       </g>;
     })}
   </g>;
@@ -213,7 +210,6 @@ export function HeroLandscape() {
   const storyShade = useId();
   return <svg className="living-drawing living-drawing-wide" viewBox="0 0 960 725" aria-hidden="true" fill={ink}>
     <defs>
-      <HeatSymbol id={heat}/>
       <marker id={marker} viewBox="0 0 8 8" refX={6.2} refY={4} markerWidth={5} markerHeight={5} orient="auto-start-reverse"><path d="M0 0 8 4 0 8Z" fill={ink}/></marker>
       <pattern id={grid} width="100" height="100" patternUnits="userSpaceOnUse">
         <path d="M20 0v100M40 0v100M60 0v100M80 0v100M0 20h100M0 40h100M0 60h100M0 80h100" stroke={ink} strokeOpacity={.065} strokeWidth={.7}/>

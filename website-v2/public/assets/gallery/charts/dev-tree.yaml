@@ -1,0 +1,31 @@
+chart: 1
+title: How the company is organised
+form: tree
+data:
+  columns:
+    - { key: unit, label: Unit, type: text }
+    - { key: parent, label: Part of, type: text }
+    - { key: people, label: People, type: number }
+  rows:
+    - [Company, "", 120]
+    - [Sales, Company, 40]
+    - [Operations, Company, 50]
+    - [Product, Company, 30]
+    - [North, Sales, 22]
+    - [South, Sales, 18]
+    - [Warehouse, Operations, 35]
+    - [Delivery, Operations, 15]
+encoding:
+  x: unit
+  y: [people]
+tree:
+  parent: parent
+parts:
+  - { id: chart, kind: chart }
+text:
+  headline:
+    text: Operations is the largest unit, with 50 of 120 people
+  subheader:
+    text: The company's units, what each is part of, and how many people work there.
+  source:
+    text: "Source: fictional sample data."

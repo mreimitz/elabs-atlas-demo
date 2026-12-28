@@ -1,18 +1,22 @@
 #!/bin/sh
-# The public website (website/) on Vercel, at <origin><websitePath>/ (atlas.elabs-ai.com/welcome/).
+# The public websites on Vercel, at <origin><websitePath>/ (atlas.elabs-ai.com/welcome/)
+# and <origin><websitePath>/v2/ (atlas.elabs-ai.com/welcome/v2/).
 #
 #   ./deploy/vercel/website.sh [--skip-build]
 #
-# The website is a static Vite build in its own Vercel project (websiteProject in settings.json),
+# website/ is the live site at /welcome/. website-v2/ is the redesign at /welcome/v2/.
+# Both are static Vite builds in the same Vercel project (websiteProject in settings.json),
 # not part of the edition image. The workspace deployment (deploy.sh) passes websitePath through
-# to this project's production address (websiteUpstream), so the website answers under the
+# to this project's production address (websiteUpstream), so both sites answer under the
 # workspace's own domain. This script:
 #
-#   1. builds website/ with ATLAS_PUBLIC_SITE_URL=<origin> (canonical URLs, sitemap), unless
-#      --skip-build is given and website/dist already exists;
-#   2. stages the build under <websitePath>/ with website/vercel.json (caching headers, no build
-#      on Vercel's side) and deploys it to production of the website project;
-#   3. checks that the website's production address and the public origin both serve it.
+#   1. builds website/ for /welcome/ and website-v2/ for /welcome/v2/, each with
+#      ATLAS_PUBLIC_SITE_URL=<origin> (canonical URLs, sitemap), unless --skip-build is given
+#      and both dist trees already exist;
+#   2. stages website/dist under <websitePath>/ and website-v2/dist under <websitePath>/v2/,
+#      with website/vercel.json (caching headers, the /welcome/v2 trailing-slash redirect, no
+#      build on Vercel's side) and deploys it to production of the website project;
+#   3. checks that the website's production address and the public origin both serve both sites.
 #
 # Input: VERCEL_TOKEN (environment, a Vercel token for the team; secret). Without it, the Vercel
 # CLI's own login on this machine is used. Names and IDs come from settings.json.
@@ -47,22 +51,35 @@ upstream=$(setting websiteUpstream)
 [ -n "$project_id" ] && [ -n "$upstream" ] || usage 'set websiteProjectId and websiteUpstream in deploy/vercel/settings.json'
 case $path in /*[!/]) ;; *) usage 'websitePath in settings.json must start with / and not end with /' ;; esac
 
-site="$root/website"
+live="$root/website"
+preview="$root/website-v2"
+preview_path="$path/v2"
+
+build_site() {
+  dir=$1
+  (cd "$dir" && pnpm install --frozen-lockfile && ATLAS_PUBLIC_SITE_URL=$origin pnpm build) ||
+    fail "the website build in $dir failed; nothing deployed"
+}
+
 if [ -n "$build" ]; then
-  (cd "$site" && pnpm install --frozen-lockfile && ATLAS_PUBLIC_SITE_URL=$origin pnpm build) ||
-    fail 'the website build failed; nothing deployed'
+  build_site "$live"
+  build_site "$preview"
 fi
-[ -f "$site/dist/index.html" ] || usage 'website/dist/index.html is missing: build first, or drop --skip-build'
-# The build must have been made for this path, or every asset link points elsewhere.
-grep -q "\"$path/assets/" "$site/dist/index.html" ||
+[ -f "$live/dist/index.html" ] || usage 'website/dist/index.html is missing: build first, or drop --skip-build'
+[ -f "$preview/dist/index.html" ] || usage 'website-v2/dist/index.html is missing: build first, or drop --skip-build'
+# Each build must have been made for its path, or every asset link points elsewhere.
+grep -q "\"$path/assets/" "$live/dist/index.html" ||
   fail "website/dist was not built for $path/ (vite.config.ts siteBase); nothing deployed"
+grep -q "\"$preview_path/assets/" "$preview/dist/index.html" ||
+  fail "website-v2/dist was not built for $preview_path/ (vite.config.ts siteBase); nothing deployed"
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-mkdir -p "$work/.vercel" "$work$path"
+mkdir -p "$work/.vercel" "$work$path" "$work$preview_path"
 printf '{"orgId":"%s","projectId":"%s"}\n' "$org_id" "$project_id" >"$work/.vercel/project.json"
-cp -R "$site/dist/." "$work$path/"
-cp "$site/vercel.json" "$work/vercel.json"
+cp -R "$live/dist/." "$work$path/"
+cp -R "$preview/dist/." "$work$preview_path/"
+cp "$live/vercel.json" "$work/vercel.json"
 
 if [ -n "${VERCEL_TOKEN:-}" ]; then
   vc() { vercel --token "$VERCEL_TOKEN" --scope "$team" "$@"; }
@@ -84,9 +101,17 @@ check() {
 check "$upstream$path/" ||
   fail "$upstream$path/ does not serve the website; roll back with: vercel rollback --scope $team (in the website project)"
 echo "deploy/vercel/website: $upstream$path/ serves the website" >&2
+check "$upstream$preview_path/" ||
+  fail "$upstream$preview_path/ does not serve the redesign; roll back with: vercel rollback --scope $team (in the website project)"
+echo "deploy/vercel/website: $upstream$preview_path/ serves the redesign" >&2
 if check "$origin$path/"; then
   echo "deploy/vercel/website: $origin$path/ serves the website" >&2
 else
   # Not fatal: the workspace's routes arrive with its next release (deploy.sh).
   echo "deploy/vercel/website: warning: $origin$path/ does not serve the website yet; release the workspace (deploy.sh) to add its routes" >&2
+fi
+if check "$origin$preview_path/"; then
+  echo "deploy/vercel/website: $origin$preview_path/ serves the redesign" >&2
+else
+  echo "deploy/vercel/website: warning: $origin$preview_path/ does not serve the redesign yet; release the workspace (deploy.sh) to add its routes" >&2
 fi

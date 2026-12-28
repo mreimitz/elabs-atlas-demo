@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowRight, ArrowUpRight, Pause, Play, RotateCcw } from "lucide-react";
 import { Button } from "@elabs-ai/components-ui";
 import { WorkflowFilmArt } from "./WorkflowFilmArt";
+import { links } from "./content";
 import "./workflow-film.css";
 
 type ChapterIndex = 0 | 1 | 2 | 3 | 4;
@@ -142,7 +143,7 @@ export function WorkflowFilm() {
   const buttonLabel = finished ? "Replay workflow film" : playRequested ? "Pause workflow film" : "Play workflow film";
   const PlaybackIcon = finished ? RotateCcw : playRequested ? Pause : Play;
 
-  return <section id="workflow-film" className="workflow-film-section" data-theme="dark" aria-labelledby="workflow-film-heading">
+  return <section id="how-it-works" className="workflow-film-section" data-theme="dark" aria-labelledby="workflow-film-heading">
     <div className="page-width workflow-film-inner">
       <div className="workflow-film-heading">
         <div><h2 id="workflow-film-heading">From idea to <span>connected work.</span></h2><p>See how people and AI create, publish, share and build on the same assets in Atlas.</p></div>
@@ -166,7 +167,7 @@ export function WorkflowFilm() {
         </div>
         <figcaption className="workflow-film-caption"><span>Illustrated with fictional checkout examples and native Atlas asset renderings.</span><details><summary>Read the workflow</summary><ol>{chapters.map(item => <li key={item.label}><strong>{item.title}</strong> {item.narration} {item.context}</li>)}</ol></details></figcaption>
       </figure>
-      <div className="workflow-film-next"><div><strong>Now try it yourself.</strong><p>Build the same assets, explore a story detour and publish an update to see the live references change together.</p></div><div><Button size="lg" asChild><a href="#live-workflow">Try the connected workflow <ArrowDown size={19}/></a></Button><Button variant="outline" size="lg" asChild><a href="#example-library">Browse the recipes <ArrowUpRight size={17}/></a></Button></div></div>
+      <div className="workflow-film-next"><div><strong>Now try it yourself.</strong><p>Build the same assets, explore a story detour and publish an update to see the live references change together.</p></div><div><Button size="lg" asChild><a href="#live-workflow">Try the connected workflow <ArrowDown size={19}/></a></Button><Button variant="outline" size="lg" asChild><a href={links.examples}>Explore examples <ArrowUpRight size={17}/></a></Button></div></div>
     </div>
   </section>;
 }

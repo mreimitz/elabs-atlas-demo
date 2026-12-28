@@ -26,7 +26,7 @@ export function AtlasArchitectureBlueprint() {
   return <figure className="closing-blueprint blueprint-paper">
     <picture>
       <source media="(max-width: 560px)" srcSet={`${BASE}assets/brand/atlas-blueprint-detail.svg`} />
-      <img src={`${BASE}assets/brand/atlas-blueprint.svg`} alt="Atlas blueprint of YAML compiling into an architecture linking sources, an engine, apps and people." loading="eager" width="520" height="400" />
+      <img src={`${BASE}assets/brand/atlas-blueprint.svg`} alt="Atlas blueprint of YAML compiling into an architecture linking sources, an engine, apps and people." loading="lazy" width="520" height="400" />
     </picture>
   </figure>;
 }

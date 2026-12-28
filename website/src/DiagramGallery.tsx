@@ -118,19 +118,6 @@ const diagrams: DiagramSample[] = [
   },
 ];
 
-/** Pixel sizes of the captures that are not 1600 × 937, so the frame is reserved before an image loads. */
-const captureSizes: Record<string, [width: number, height: number]> = {
-  "battery-passport.webp": [1458, 1000],
-  "checkout-v1.webp": [1600, 648],
-  "checkout-v2.webp": [1600, 648],
-  "circular-capabilities.webp": [1600, 946],
-  "circular-return.webp": [1600, 946],
-  "clearance-gate.webp": [1600, 408],
-  "cloud-catalog.webp": [1600, 686],
-  "energy-tree.webp": [1600, 660],
-  "fallback-sequence.webp": [1600, 946],
-};
-
 export function DiagramGallery() {
   const uid = useId();
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -143,7 +130,6 @@ export function DiagramGallery() {
   const sample = diagrams[selectedIndex];
   const view = sample.views[viewIndex];
   const capture = view.captures[stepIndex];
-  const [captureWidth, captureHeight] = captureSizes[capture.file] ?? [1600, 937];
   const source = view.source ?? sample.source;
 
   useEffect(() => {
@@ -206,10 +192,10 @@ export function DiagramGallery() {
         <div className="dg-lens-switch" role="group" aria-label="Diagram view">
           {sample.views.map((option, index) => <button type="button" key={option.label} className="dg-view-button" aria-pressed={index === viewIndex} onClick={() => selectView(index)}>{option.label}</button>)}
         </div>
-        <div className="dg-provenance"><span aria-hidden="true" /> Actual Atlas viewer output · fictional system</div>
+        <div className="dg-provenance"><span aria-hidden="true" /> Actual Atlas viewer output</div>
       </div>
       <figure className={`dg-canvas ${view.dark ? "dg-canvas-dark" : ""}`}>
-        <img key={capture.file} src={assetRoot + capture.file} alt={capture.alt} width={captureWidth} height={captureHeight} loading="eager" decoding="async" />
+        <img key={capture.file} src={assetRoot + capture.file} alt={capture.alt} loading="lazy" decoding="async" />
         <Dialog>
           <DialogTrigger asChild><Button type="button" variant="secondary" size="sm" className="dg-inspect"><Maximize2 size={16} /> Inspect diagram</Button></DialogTrigger>
           <DialogContent className="dg-dialog">
@@ -223,7 +209,7 @@ export function DiagramGallery() {
         <Button type="button" variant="outline" size="icon" aria-label="Previous diagram step" disabled={stepIndex === 0} onClick={() => setStepIndex(stepIndex - 1)}><ChevronLeft size={18} /></Button>
         <div aria-live="polite"><strong>{capture.caption}</strong><span>Step {stepIndex + 1} of {view.captures.length} · Captured from the Atlas walkthrough</span></div>
         <Button type="button" variant="outline" size="icon" aria-label="Next diagram step" disabled={stepIndex === view.captures.length - 1} onClick={() => setStepIndex(stepIndex + 1)}><ChevronRight size={18} /></Button>
-      </div> : <div className="dg-caption"><span>{capture.caption}</span></div>}
+      </div> : <div className="dg-caption"><span>{capture.caption}</span><span className="dg-fictional">Fictional example</span></div>}
       <div className="dg-use-case"><div><span>Why use this form?</span><p>{sample.payoff}</p></div><Button type="button" variant="ghost" size="sm" aria-expanded={showPrompt} aria-controls={uid + "-authoring"} onClick={() => setShowPrompt(!showPrompt)}><BookOpen size={16} /> {showPrompt ? "Hide authoring details" : "How to create it"}<ArrowRight size={14} aria-hidden="true" /></Button></div>
       {showPrompt && <div id={uid + "-authoring"} className="dg-prompt"><h5>Author this diagram with your AI assistant</h5><p>Paste the prompt into an AI client connected to Atlas. The source is included so the result can be checked against the same diagram.</p><textarea aria-label="Copyable diagram authoring prompt" readOnly value={sourceError ? authoring + " Download the YAML source above." : sourceText ? prompt : "Loading the editable source…"}/>{sample.dependencies?.map(file => <a key={file} href={assetRoot + file} download>Download {file}</a>)}</div>}
       <span className="dg-sr-only" role="status">{copied ? "Authoring prompt copied to clipboard." : sourceError ? "Source could not be loaded for copying. Download the YAML file instead." : ""}</span>

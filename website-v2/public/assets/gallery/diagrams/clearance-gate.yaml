@@ -1,0 +1,15 @@
+diagram: "1"
+title: Reusable risk clearance gate
+component:
+  icon: lucide/shield-check
+  description: Shared validation before a shipment can be released.
+nodeStyle: card
+direction: LR
+legend: none
+nodes:
+  - { id: validate, title: Validate, subtitle: Required evidence, icon: lucide/file-check }
+  - { id: assess, title: Assess risk, subtitle: Rule-based screening, icon: lucide/shield-check, fill: highlight }
+  - { id: decide, title: Decide, subtitle: Release or quarantine, icon: lucide/check-circle }
+flows:
+  - validate -> assess
+  - assess -> decide

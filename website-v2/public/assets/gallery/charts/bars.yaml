@@ -1,0 +1,37 @@
+chart: 1
+title: Where did the response team spend its time?
+form: bars
+data:
+  columns:
+    - key: category
+      label: Category
+      type: text
+    - key: value
+      label: Hours
+      type: number
+      unit: hours
+  rows:
+    - - Investigation
+      - 28
+    - - Fix & verification
+      - 22
+    - - Communication
+      - 12
+    - - Follow-up review
+      - 7
+    - - Coordination
+      - 5
+encoding:
+  x: category
+  y: value
+text:
+  headline:
+    text: Where did the response team spend its time?
+  subheader:
+    text: Hours by workstream after a fictional service incident.
+  source:
+    text: "Source: fictional bars example."
+parts:
+  - id: chart
+    kind: chart
+    width: full

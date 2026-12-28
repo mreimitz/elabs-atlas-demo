@@ -20,11 +20,10 @@
 .start-drawing-node strong, .start-drawing-node small { display: block; }
 .start-drawing-node strong { font-weight: 690; font-size: 17px; }
 .start-drawing-node small { color: var(--foreground-2); font-size: 13px; line-height: 1.35; }
-.start-drawing-edge { height: 54px; position: relative; color: var(--foreground-2); }
+.start-drawing-edge { height: 46px; display: flex; justify-content: center; align-items: end; position: relative; color: var(--foreground-2); }
 .start-drawing-edge::before { content: ""; position: absolute; width: 1px; height: 100%; left: calc(50% - .5px); background: var(--primary-text); }
-/* The label sits to the right of the shaft, clear of the 20px arrow head. */
-.start-drawing-edge > span { position: absolute; left: calc(50% + 20px); top: 50%; translate: 0 -50%; font-size: 13px; line-height: 1.2; white-space: nowrap; }
-.start-drawing-edge > svg { position: absolute; left: calc(50% - 10px); bottom: 0; color: var(--primary-text); }
+.start-drawing-edge > span { position: relative; padding: 2px 9px; font-size: 12px; color: var(--foreground-2); background: var(--card); margin: 0 0 9px 19px; }
+.start-drawing-edge > svg { position: absolute; left: calc(50% - 10px); bottom: 0; color: var(--primary-text); background: var(--card); }
 .start-drawing-result { background: var(--primary); color: var(--primary-foreground); }
 .start-drawing-result small, .start-drawing-result > svg { color: var(--primary-foreground); }
 .start-drawing-result > svg:last-child { margin-left: auto; }
@@ -116,7 +115,7 @@
 .start-team p { max-width: 65ch; font-size: 15px; color: var(--foreground-2); line-height: 1.6; }
 .start-demo { padding-top: 27px; padding-bottom: 0; border-bottom: none; }
 .start-demo > a { justify-self: start; }
-.start-trust-section { background: var(--card); border-top: 1px solid var(--border-strong); padding-block: clamp(39px,5.5vw,75px); }
+.start-trust-section { background: var(--card); border-top: 1px solid var(--border-strong); padding-block: clamp(39px,5.5vw,75px); scroll-margin-top: 80px; }
 .start-trust-section .start-release-tag { margin-bottom: 10px; }
 .start-trust-layout { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr); gap: clamp(28px,4vw,51px); align-items: start; }
 .start-trust-row { display: grid; grid-template-columns: 25px minmax(0,1fr); gap: 13px; padding: 15px 0; border-bottom: 1px solid var(--border); }
@@ -164,7 +163,7 @@
   .start-drawing-node > svg { width: 22px; height: 22px; }
   .start-drawing-node strong { font-size: 15px; }
   .start-drawing-node small { font-size: 12px; }
-  .start-drawing-edge { height: 46px; }
+  .start-drawing-edge { height: 37px; }
   .start-section-heading { margin-bottom: 20px; gap: 10px; }
   .start-section-heading p, .start-step > p, .start-step > h3 + p { font-size: 15px; }
   .start-route { padding: 19px 13px; }

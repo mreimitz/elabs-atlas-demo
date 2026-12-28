@@ -1,0 +1,36 @@
+chart: 1
+title: Where do applicants drop out?
+form: funnel
+data:
+  columns:
+    - key: category
+      label: Category
+      type: text
+    - key: value
+      label: People
+      type: number
+  rows:
+    - - Interest
+      - 2400
+    - - Application
+      - 1420
+    - - Eligibility
+      - 1100
+    - - Interview
+      - 810
+    - - Funded place
+      - 610
+encoding:
+  x: category
+  y: value
+text:
+  headline:
+    text: Where do applicants drop out?
+  subheader:
+    text: Fictional skills programme applicants through its admissions flow.
+  source:
+    text: "Source: fictional funnel example."
+parts:
+  - id: chart
+    kind: chart
+    width: full

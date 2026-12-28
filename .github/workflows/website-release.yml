@@ -1,10 +1,11 @@
-# The public website (website/) to Vercel, at https://atlas.elabs-ai.com/welcome/.
+# The public websites (website/ and website-v2/) to Vercel, at
+# https://atlas.elabs-ai.com/welcome/ and https://atlas.elabs-ai.com/welcome/v2/.
 #
-# Triggers: a push to main that touches the website, and a manual dispatch ONLY. Never
+# Triggers: a push to main that touches either website, and a manual dispatch ONLY. Never
 # pull_request or pull_request_target: this job holds VERCEL_TOKEN from the GitHub environment
 # `production`. Pull requests run website-check.yml instead, which has no secrets.
 #
-# The website is its own static Vercel project (deploy/vercel/settings.json, websiteProject).
+# The websites share one static Vercel project (deploy/vercel/settings.json, websiteProject).
 # The workspace deployment (release.yml, deploy/vercel/deploy.sh) passes /welcome/ through to
 # it, so a website-only change never rebuilds or redeploys the workspace.
 name: Website release
@@ -13,6 +14,7 @@ on:
     branches: [main]
     paths:
       - 'website/**'
+      - 'website-v2/**'
       - 'pack/atlas-demo/theme/**'
       - 'deploy/vercel/website.sh'
       - 'deploy/vercel/settings.json'
@@ -27,23 +29,23 @@ jobs:
   release:
     runs-on: ubuntu-24.04
     environment: production
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '22'
       - run: npm install --global pnpm@11.8.0 vercel@69.0.0
-      - name: Build for atlas.elabs-ai.com/welcome/
-        working-directory: website
+      - name: Build for atlas.elabs-ai.com/welcome/ and /welcome/v2/
         run: |
-          pnpm install --frozen-lockfile
-          ATLAS_PUBLIC_SITE_URL="$(sed -n 's/^[[:space:]]*"origin":[[:space:]]*"\([^"]*\)".*/\1/p' ../deploy/vercel/settings.json)" pnpm build
+          origin="$(sed -n 's/^[[:space:]]*"origin":[[:space:]]*"\([^"]*\)".*/\1/p' deploy/vercel/settings.json)"
+          (cd website && pnpm install --frozen-lockfile && ATLAS_PUBLIC_SITE_URL="$origin" pnpm build)
+          (cd website-v2 && pnpm install --frozen-lockfile && ATLAS_PUBLIC_SITE_URL="$origin" pnpm build)
       - name: Browser tests
-        working-directory: website
         run: |
-          pnpm exec playwright install --with-deps chromium
-          pnpm test
+          pnpm --dir website exec playwright install --with-deps chromium
+          pnpm --dir website test
+          pnpm --dir website-v2 test
       - name: Deploy and check
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}

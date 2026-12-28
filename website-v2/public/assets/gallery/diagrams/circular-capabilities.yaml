@@ -1,0 +1,38 @@
+diagram: "2"
+kind: marketecture
+title: Operating model for circular products
+regions:
+  - id: stages
+    type: row
+    connector: chevron
+    gap: 26
+    children:
+      - id: design
+        type: column
+        title: Design to last
+        children:
+          - { label: Modular design, icon: lucide/puzzle, size: card, fill: zone, outline: solid, caption: Replace a part, not the product. }
+          - { label: Product passport, icon: lucide/scan-line, size: card, fill: zone, outline: solid, caption: Trace materials and parts. }
+      - id: use
+        type: column
+        title: Use and maintain
+        children:
+          - { label: Remote diagnostics, icon: lucide/activity, size: card, fill: zone, outline: solid, caption: Identify wear early. }
+          - { label: Repair network, icon: lucide/wrench, size: card, fill: zone, outline: solid, caption: Route to the nearest service. }
+      - id: recover
+        type: column
+        title: Recover the value
+        children:
+          - { label: Refurbish and certify, icon: lucide/check-circle, size: card, fill: highlight, outline: solid }
+          - { label: Recover materials, icon: lucide/recycle, size: card, fill: zone, outline: solid, caption: Return materials to production. }
+  - id: backbone
+    type: band
+    title: Shared data and governance
+    direction: row
+    fill: zone
+    outline: solid
+    children:
+      - { label: Asset identity, size: chip, icon: lucide/fingerprint }
+      - { label: Service history, size: chip, icon: lucide/history }
+      - { label: Material provenance, size: chip, icon: lucide/database }
+      - { label: Quality evidence, size: chip, icon: lucide/shield-check }

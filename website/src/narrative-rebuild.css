@@ -1,3 +1,6 @@
+.sign-in-link { height: auto; min-height: 44px; padding-block: 6px; gap: 11px; }
+.sign-in-link > span { display: block; text-align: left; line-height: 1.3; }
+.sign-in-link small { display: block; font-size: 12px; font-weight: 400; color: var(--muted-foreground); }
 
 /* The source and its rendered output form one editorial evidence figure. */
 .narrative-heading { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: clamp(20px,4vw,60px); align-items: end; margin-bottom: 35px; }
@@ -28,11 +31,48 @@
 .authoring-benefits h3 { color: var(--site-ink); font-size: 21px; letter-spacing: -.02em; font-weight: 700; }
 .authoring-benefits p { grid-column: 2; font-size: 15px; color: var(--foreground-2); }
 
+/* Ownership is substantiated by an actual draft and linked product contracts. */
+.ownership-content { padding-block: clamp(54px,6vw,91px); }
+.ownership-narrative { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); align-items: start; gap: clamp(30px,6vw,84px); }
+.ownership-story { min-width: 0; }
+.ownership-story > h2 { color: var(--site-ink); font-size: clamp(2.4rem,4.8vw,4.8rem); font-weight: 750; line-height: 1.01; letter-spacing: -.035em; }
+.ownership-story > h2 span { color: var(--primary-text); }
+.ownership-story > p { max-width: 530px; font-size: clamp(1rem,1.5vw,1.2rem); color: var(--foreground-2); line-height: 1.55; margin-top: 20px; }
+.ownership-artifact { overflow: hidden; margin-top: 31px; border: 1px solid var(--border-strong); border-radius: var(--site-image-radius); background: var(--card); }
+.ownership-artifact img { width: 100%; height: auto; }
+.ownership-artifact figcaption { display: flex; align-items: center; gap: 10px; padding: 12px 15px; border-top: 1px solid var(--border); color: var(--foreground-2); font-size: 13px; line-height: 1.4; }
+.ownership-artifact figcaption svg { color: var(--primary-text); flex-shrink: 0; }
+.ownership-claims { border-top: 1px solid var(--border-strong); }
+.ownership-claim { display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 16px; padding: 21px 0 22px; border-bottom: 1px solid var(--border); }
+.ownership-claim:last-child { border-bottom: 0; padding-bottom: 0; }
+.ownership-claim > svg { color: var(--primary-text); margin-top: 2px; }
+.ownership-claim h3 { color: var(--site-ink); font-size: clamp(1.18rem,1.85vw,1.55rem); letter-spacing: -.02em; line-height: 1.15; font-weight: 710; }
+.ownership-claim p { color: var(--foreground-2); font-size: 15px; line-height: 1.55; margin-top: 7px; }
+.ownership-claim .evidence-link { margin-top: 9px; font-size: 13px; }
+
+/* One theme's setting beside the preview set, with the genuine full editor available. */
+.organization-design { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: clamp(26px,4vw,60px); align-items: center; margin-top: clamp(44px,5vw,72px); padding-top: clamp(35px,4vw,60px); border-top: 1px solid var(--border-strong); }
+.organization-design-copy { min-width: 0; }
+.organization-design-copy > svg { color: var(--primary-text); margin-bottom: 12px; }
+.organization-design-copy h3 { color: var(--site-ink); font-size: clamp(1.95rem,3.15vw,3rem); font-weight: 730; letter-spacing: -.035em; line-height: 1.08; }
+.organization-design-copy p { color: var(--foreground-2); max-width: 475px; font-size: 16px; margin-top: 15px; }
+.theme-setting { background: var(--card); border: 1px solid var(--border-strong); border-radius: 5px; overflow: hidden; margin-top: 22px; max-width: 540px; }
+.theme-setting img { width: 100%; height: auto; }
+.theme-setting figcaption { border-top: 1px solid var(--border); padding: 8px 12px; color: var(--foreground-2); line-height: 1.4; font-size: 12px; }
+.organization-design-preview { position: relative; overflow: hidden; border-radius: var(--site-image-radius); border: 1px solid var(--border-strong); background: var(--card); }
+.organization-design-preview > img { width: 100%; height: auto; }
+.organization-design-preview figcaption { border-top: 1px solid var(--border); padding: 11px 14px; color: var(--foreground-2); font-size: 13px; }
+.theme-expand { position: absolute; top: 10px; right: 10px; }
 .closing-band .closing-deploy { background: transparent; border-color: var(--primary-foreground); color: var(--primary-foreground); }
 .closing-band .closing-deploy:hover { background: color-mix(in srgb,var(--primary-foreground) 10%,transparent); }
 
 @media (max-width: 850px) {
   .narrative-heading { grid-template-columns: 1fr; gap: 15px; margin-bottom: 25px; }
+  .ownership-narrative { grid-template-columns: minmax(0,1fr); gap: 28px; }
+  .ownership-story > p { max-width: 640px; }
+  .ownership-artifact { max-width: 630px; }
+  .organization-design { grid-template-columns: minmax(0,1fr); }
+  .organization-design-copy h3 { font-size: clamp(2rem,5vw,3rem); }
 }
 @media (max-width: 620px) {
   .how-section { padding-block: 34px; }
@@ -44,6 +84,18 @@
   .authoring-benefits { grid-template-columns: minmax(0,1fr); row-gap: 12px; margin-top: 21px; }
   .authoring-benefits h3 { font-size: 19px; }
   .authoring-benefits p { font-size: 14px; }
+  .ownership-content { padding-block: 34px; }
+  .ownership-story > h2 { font-size: clamp(2.15rem,7.8vw,3.4rem); }
+  .ownership-artifact { margin-top: 21px; }
+  .ownership-artifact figcaption { padding: 9px 10px; font-size: 12px; }
+  .ownership-claim { padding: 14px 0; gap: 12px; grid-template-columns: 24px minmax(0,1fr); }
+  .ownership-claim p { font-size: 14px; }
+  .ownership-claim > svg { width: 22px; height: 22px; }
+  .organization-design { margin-top: 30px; padding-top: 28px; gap: 19px; }
+  .organization-design-preview figcaption { padding: 9px 10px; font-size: 12px; }
+  .organization-design-copy p { font-size: 15px; }
+  .theme-setting { margin-top: 17px; }
+  .theme-expand { top: 6px; right: 6px; }
   .closing-band h2 { font-size: clamp(2.2rem,9vw,2.8rem); }
 }
 

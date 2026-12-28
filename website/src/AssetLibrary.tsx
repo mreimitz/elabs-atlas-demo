@@ -32,7 +32,7 @@ export function ImagePreview({ item, className = "" }: { item: GalleryExample; c
       <picture>
         {item.compactSrc && <source media="(max-width: 620px)" srcSet={item.compactSrc} />}
         {!item.src && <source media="(max-width: 620px)" srcSet={`${exampleThumbnail(item.image, 360)} 360w, ${exampleThumbnail(item.image, 720)} 720w`} sizes="calc(100vw - 36px)" />}
-        <img src={imageSource} alt={item.alt} loading="eager" decoding="async" />
+        <img src={imageSource} alt={item.alt} loading="lazy" />
       </picture>
       {item.compactSrc && <span className="atlas-compact-image-label">Diagram detail · expand for full view</span>}
       <DialogTrigger asChild>
@@ -90,7 +90,7 @@ function AssetDetails({ kind, selected, onSelect, onNavigate }: {
 
 const expandedGalleries = { diagrams: DiagramGallery, charts: ChartGallery, documents: DocumentGallery, stories: StoryGallery, tables: TableGallery } as const;
 
-export function AssetLibrary() {
+export function AssetLibrary({ catalog = false }: { catalog?: boolean } = {}) {
   const [activeKind, setActiveKind] = useState(() => {
     const requested = new URLSearchParams(typeof window === "undefined" ? "" : window.location.search).get("asset");
     return assetKinds.find(kind => kind.id === requested)?.id ?? assetKinds[0].id;
@@ -102,8 +102,11 @@ export function AssetLibrary() {
     requestAnimationFrame(() => tabStrip.current?.querySelector<HTMLElement>('[role="tab"][data-state="active"]')?.focus());
   };
 
-  return <section id="assets" className="atlas-asset-exhibit page-width section-space" aria-labelledby="asset-heading">
-    <h2 id="asset-heading" className="atlas-gallery-sr">Visual asset examples</h2>
+  return <section id="assets" data-catalog={catalog} className="atlas-asset-exhibit page-width section-space" aria-labelledby="asset-heading">
+    {catalog ? <h2 id="asset-heading" className="atlas-gallery-sr">Visual asset examples</h2> : <div className="atlas-asset-intro">
+      <h2 id="asset-heading">What will you create with Atlas?</h2>
+      <p>Explore native diagram and chart forms, designed documents, interactive stories and structured table previews. Each asset can have its own source and identity.</p>
+    </div>}
     <Tabs value={activeKind} onValueChange={setActiveKind} className="atlas-asset-tabs">
       <TabsList ref={tabStrip} variant="underline" className="atlas-asset-index" aria-label="Asset types">
         {assetKinds.map(kind => <TabsTrigger key={kind.id} value={kind.id} className={`atlas-asset-index-tab${kind.preview ? " atlas-asset-index-preview" : ""}`}><kind.icon size={19} /><span>{kind.name}</span>{kind.preview && <Badge variant="outline">In development</Badge>}</TabsTrigger>)}

@@ -3,13 +3,17 @@ on:
   pull_request:
     paths:
       - 'website/**'
+      - 'website-v2/**'
       - 'pack/atlas-demo/theme/**'
+      - 'deploy/vercel/website.sh'
       - '.github/workflows/website-check.yml'
   push:
     branches: [main]
     paths:
       - 'website/**'
+      - 'website-v2/**'
       - 'pack/atlas-demo/theme/**'
+      - 'deploy/vercel/website.sh'
       - '.github/workflows/website-check.yml'
   workflow_dispatch: {}
 permissions:
@@ -17,17 +21,25 @@ permissions:
 jobs:
   website:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    defaults:
-      run:
-        working-directory: website
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '22'
       - run: npm install --global pnpm@11.8.0
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm build
-      - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm test
+      - name: Build the live site for /welcome/
+        working-directory: website
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+      - name: Build the redesign for /welcome/v2/
+        working-directory: website-v2
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+      - name: Browser tests
+        run: |
+          pnpm --dir website exec playwright install --with-deps chromium
+          pnpm --dir website test
+          pnpm --dir website-v2 test

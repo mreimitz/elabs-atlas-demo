@@ -1,4 +1,4 @@
-.live-workflow { background: var(--background); color: var(--foreground); position: relative; isolation: isolate; }
+.live-workflow { background: var(--background); color: var(--foreground); scroll-margin-top: 12px; position: relative; isolation: isolate; }
 .live-workflow-inner { padding-block: clamp(58px,6.2vw,100px); }
 .workflow-intro { display: flex; justify-content: space-between; align-items: start; gap: clamp(25px,5vw,74px); margin-bottom: clamp(23px,2.1vw,34px); }
 .workflow-intro-kicker { color: var(--primary); font-size: 14px; font-weight: 660; display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }

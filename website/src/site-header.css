@@ -15,7 +15,7 @@
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 24px;
-  min-height: var(--site-header-height);
+  min-height: 72px;
 }
 
 /* Lockup */
@@ -111,8 +111,7 @@
   .site-github-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 @media (max-width: 1100px) {
-  :root { --site-header-height: 64px; }
-  .site-nav { grid-template-columns: 1fr auto; }
+  .site-nav { grid-template-columns: 1fr auto; min-height: 64px; }
   .desktop-nav, .site-nav .site-nav-actions { display: none; }
   .site-nav .mobile-menu-toggle { display: inline-flex; justify-self: end; }
   .mobile-nav { display: grid; gap: 4px; padding-bottom: 18px; }
@@ -128,7 +127,7 @@
   .mobile-nav > .site-signin { justify-self: start; margin-top: 12px; }
 }
 @media (max-width: 620px) {
-  :root { --site-header-height: 60px; }
+  .site-nav { min-height: 60px; }
   .site-brand { gap: 10px; }
   .site-brand svg { width: 28px; height: 28px; }
   .site-brand-rule { height: 20px; }

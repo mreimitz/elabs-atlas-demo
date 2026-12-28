@@ -1,5 +1,5 @@
 /* One guided mission, five actions, four actual-sized asset previews. */
-.mission-tour { position: relative; isolation: isolate; background: var(--background); color: var(--foreground); }
+.mission-tour { position: relative; isolation: isolate; background: var(--background); color: var(--foreground); scroll-margin-top: 12px; }
 .mission-tour > .drafting-sheet { --sheet-inset: 14px; opacity: .55; mask-image: linear-gradient(90deg,black,transparent 14%,transparent 86%,black); }
 .mission-tour-shell { padding-block: clamp(38px,4.7vw,70px) clamp(60px,6vw,94px); }
 .mission-cover { overflow: hidden; position: relative; isolation: isolate; display: flex; align-items: center; min-height: clamp(320px,34vw,480px); border: 1px solid var(--border-strong); border-radius: 6px; background: var(--background); }

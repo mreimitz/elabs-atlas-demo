@@ -1,0 +1,63 @@
+chart: 1
+title: Test every prototype instead of choosing by average.
+form: strip
+data:
+  columns:
+    - key: category
+      label: Category
+      type: text
+    - key: s0
+      label: Prototype A
+      type: number
+      unit: km
+    - key: s1
+      label: Prototype B
+      type: number
+      unit: km
+  rows:
+    - - "1"
+      - 42
+      - 37
+    - - "2"
+      - 45
+      - 55
+    - - "3"
+      - 43
+      - 39
+    - - "4"
+      - 41
+      - 49
+    - - "5"
+      - 42
+      - 54
+    - - "6"
+      - 44
+      - 52
+    - - "7"
+      - 45
+      - 48
+    - - "8"
+      - 42
+      - 40
+    - - "9"
+      - 44
+      - 56
+    - - "10"
+      - 43
+      - 50
+encoding:
+  x: category
+  y:
+    - s0
+    - s1
+text:
+  headline:
+    text: Test every prototype instead of choosing by average.
+  subheader:
+    text: Range-test endurance from ten trials for each design.
+  source:
+    text: "Source: fictional strip plot example."
+parts:
+  - id: chart
+    kind: chart
+    width: full

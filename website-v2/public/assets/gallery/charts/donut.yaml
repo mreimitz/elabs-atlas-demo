@@ -1,0 +1,36 @@
+chart: 1
+title: Where service capacity is committed
+form: donut
+data:
+  columns:
+    - key: work
+      label: Work
+      type: text
+    - key: hours
+      label: Hours
+      type: number
+  rows:
+    - - Maintenance
+      - 120
+    - - Emergency
+      - 54
+    - - Training
+      - 36
+    - - Travel
+      - 30
+encoding:
+  x: work
+  y:
+    - hours
+parts:
+  - id: chart
+    kind: chart
+    width: full
+text:
+  headline:
+    text: Where service capacity is committed.
+  subheader:
+    text: Allocation of 240 planned technician hours in a fictional field-service
+      team.
+  source:
+    text: "Source: fictional sample data."

@@ -3,15 +3,19 @@ import { Bot, UserRound, Pause, Play } from "lucide-react";
 import { Button } from "@elabs-ai/components-ui";
 import "./living-asset-diagram.css";
 import { HeroLandscape } from "./HeroLandscape";
-import { HeatSymbol } from "./MissionChart";
+import { thermalRuns, passMark } from "./MissionChart";
 
 const ink = "currentColor";
 const paper = "var(--background)";
 const accent = "var(--primary)";
-const heat = "heat-compact";
-
 function HeatGrid({ width, height, dark = false }: { width: number; height: number; dark?: boolean }) {
-  return <use href={`#${heat}`} width={width} height={height} fill={dark ? accent : ink} />;
+  const cellWidth = width / 6;
+  const cellHeight = height / 5;
+  return <g>
+    {thermalRuns.map((row, index) => <g key={index} transform={`translate(0 ${index * cellHeight})`}>
+      {row.map((value, column) => <rect key={column} x={column * cellWidth} width={Math.max(2, cellWidth - 2)} height={Math.max(2, cellHeight - 1.6)} rx={.8} fill={dark ? accent : ink} opacity={value >= passMark ? .91 : value >= 108 ? .46 : .22} />)}
+    </g>)}
+  </g>;
 }
 
 function Contributor({ x, y, width, height, person, delay, human = false }: { x: number; y: number; width: number; height: number; person: string; delay: number; human?: boolean }) {
@@ -108,7 +112,7 @@ function CompactDrawing() {
   const inputRoutes = centers.map((node, index) => `M${node} 65V82H${175 + (index - 1) * 25}V120`);
   const outputRoutes = centers.map(node => `M175 234V309H${node}V322`);
   return <svg className="living-drawing living-drawing-compact" viewBox="0 0 350 410" aria-hidden="true" fill={ink}>
-    <defs><HeatSymbol id={heat} /><marker id={arrow} viewBox="0 0 8 8" refX={6.5} refY={4} markerWidth={5.5} markerHeight={5.5} orient="auto-start-reverse"><path d="M0 0 8 4 0 8Z" fill={ink} /></marker></defs>
+    <defs><marker id={arrow} viewBox="0 0 8 8" refX={6.5} refY={4} markerWidth={5.5} markerHeight={5.5} orient="auto-start-reverse"><path d="M0 0 8 4 0 8Z" fill={ink} /></marker></defs>
     <text x={12} y={17} className="living-drawing-label">People &amp; AI assistants</text>
     <rect x={9} y={100} width={332} height={302} rx={7} stroke={ink} strokeOpacity={.35} strokeDasharray="5 5" fill="none" />
     <text x={19} y={116} className="living-drawing-label">Your workspace</text>
@@ -116,10 +120,10 @@ function CompactDrawing() {
       const outgoing = index >= inputRoutes.length;
       const delay = (outgoing ? index - inputRoutes.length : index) * .25;
       return <g key={d} className={outgoing ? "landscape-route landscape-route-out" : "landscape-route landscape-route-in"} fill="none" style={{ "--flow-delay": `${delay}s` } as CSSProperties}>
-        <path d={d} stroke={ink} strokeWidth={1.35} strokeLinejoin="round" markerEnd={`url(#${arrow})`} />
-        <path d={d} className="landscape-route-halo" />
-        <path d={d} className="landscape-route-trace" />
-        <circle className={`living-particle ${outgoing ? "living-particle-out" : "living-particle-in"}`} r={3.5} style={{ offsetPath: `path("${d}")` }} />
+        <path d={d} stroke={ink} strokeWidth={1.35} strokeLinejoin="round" strokeOpacity={.84} markerEnd={`url(#${arrow})`} />
+        <path d={d} className="landscape-route-halo" stroke={accent} strokeWidth={4.5} strokeDasharray="18 90" strokeLinecap="round" opacity={0}/>
+        <path d={d} className="landscape-route-trace" stroke="var(--primary-text)" strokeWidth={1.8} strokeDasharray="18 90" strokeLinecap="round" opacity={0}/>
+        <circle className={`living-particle ${outgoing ? "living-particle-out" : "living-particle-in"}`} r={3.5} fill={accent} stroke={ink} strokeWidth={.85} style={{ offsetPath: `path("${d}")`, "--flow-delay": `${delay}s` } as CSSProperties} />
       </g>;
     })}
     <Contributor x={8} y={30} width={104} height={35} person="AI agent A" delay={0} />
