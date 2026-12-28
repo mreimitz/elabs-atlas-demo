@@ -1,31 +1,23 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
-test("the animated Atlas blueprint can be paused and respects motion preferences", async ({ page }) => {
+test("the hero studio canvas shows the camera qualification chart and respects motion preferences", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/welcome/v2/");
-  const blueprint = page.getByRole("img", { name: /A living Atlas blueprint/ });
-  await expect(blueprint).toBeVisible();
-  const particle = blueprint.locator(".living-drawing-wide .living-particle").first();
-  await expect(particle).toHaveCSS("animation-play-state", "running");
-  const trace = blueprint.locator(".living-drawing-wide .landscape-route-trace").first();
-  await expect(trace).toHaveCSS("animation-play-state", "running, running");
-  await expect.poll(async () => {
-    const first = await trace.evaluate(element => getComputedStyle(element).strokeDashoffset);
-    await page.waitForTimeout(90);
-    return first !== await trace.evaluate(element => getComputedStyle(element).strokeDashoffset);
-  }).toBe(true);
-  await page.getByRole("button", { name: "Pause blueprint animation" }).click();
-  await expect(particle).toHaveCSS("animation-play-state", "paused");
-  await expect.poll(() => trace.evaluate(element => element.getAnimations().map(animation => animation.playState))).toEqual(["paused", "paused"]);
-  await page.getByRole("button", { name: "Play blueprint animation" }).click();
-  await expect(particle).toHaveCSS("animation-play-state", "running");
+  const studio = page.locator(".hero-studio");
+  await expect(studio).toBeVisible();
+  await expect(page.getByText("Atlas by Elabs AI · Open-source MCP workspace")).toBeVisible();
+  await expect(studio.getByRole("table", { name: "Thermal qualification heat map, revision 2" })).toBeVisible();
+  await expect(studio).toContainText("Report · synced v2");
+  await expect(studio).toContainText("Story · synced v2");
+  await expect(studio).toContainText('claude → atlas.publish("camera-qualification")');
+  await expect(studio.getByText("One shared asset. Many reusable views.")).toBeVisible();
+  const windowEl = studio.locator(".hero-studio-window");
+  await expect.poll(() => windowEl.evaluate(element => getComputedStyle(element).animationName)).toContain("hero-studio-float");
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(particle).toHaveCSS("visibility", "hidden");
-  await expect(page.getByRole("button", { name: "Pause blueprint animation" })).toBeHidden();
+  await expect.poll(() => windowEl.evaluate(element => getComputedStyle(element).animationName)).toBe("none");
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(blueprint.locator(".living-drawing-compact")).toBeVisible();
-  await expect(blueprint.locator(".living-drawing-wide")).toBeHidden();
+  await expect(studio.getByRole("table", { name: "Thermal qualification heat map, revision 2" })).toBeVisible();
 });
 
 test("the examples workflow film plays, seeks, pauses and respects motion preferences", async ({ page }) => {
@@ -419,6 +411,18 @@ test("the hero names only verified MCP client support", async ({ page }) => {
   await expect(page.locator(".hero-clients")).not.toContainText(/ChatGPT|Cursor/);
 });
 
+test("the FAQ accordion keeps every answer in the document and opens the first item", async ({ page }) => {
+  await page.goto("/welcome/v2/");
+  const faq = page.locator("#faq");
+  await expect(faq.getByRole("heading", { name: "Questions, answered." })).toBeVisible();
+  await expect(faq.locator("details")).toHaveCount(6);
+  await expect(faq.locator("details").first()).toHaveAttribute("open", "");
+  await expect(faq.getByText("Atlas does not call a model and does not need a model API key.")).toBeVisible();
+  await faq.getByText("Which AI assistants work with Atlas?").click();
+  await expect(faq.getByText("Claude Code is verified.")).toBeVisible();
+  await expect(faq.locator("details p")).toHaveCount(6);
+});
+
 test("the homepage revision toggle updates the chart, report and story together", async ({ page }) => {
   await page.goto("/welcome/v2/");
   const band = page.locator("#how-it-works");
@@ -439,6 +443,7 @@ test("the theme swatches start at Atlas lime and recolor all four assets", async
   await page.goto("/welcome/v2/");
   const demo = page.locator(".theme-demo");
   await expect(page.getByRole("radio", { name: "Lime" })).toBeChecked();
+  await expect(page.locator(".theme-token-readout")).toContainText("--atlas-accent: #D6EE54");
   await expect(demo.locator("svg")).toHaveCount(4);
   const accent = () => demo.evaluate(element => getComputedStyle(element).getPropertyValue("--demo-fill").trim().toLowerCase());
   expect(await accent()).toBe("#d6ee54");

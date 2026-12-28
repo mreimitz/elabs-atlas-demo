@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowUpRight, ChartNoAxesCombined, FileText, Presentation } from "lucide-react";
 import { Button } from "@elabs-ai/components-ui";
 import { ThermalChart, type MissionRevision } from "./MissionChart";
@@ -34,11 +34,14 @@ const evidence = {
 /** The homepage's one product story: a new revision of a chart reaches the report and the story. */
 export function UpdateBand() {
   const [revision, setRevision] = useState<MissionRevision>(1);
+  const [ripple, setRipple] = useState(0);
   const content = evidence[revision];
+  useEffect(() => { setRipple(value => value + 1); }, [revision]);
   return <section id="how-it-works" className="update-band" data-theme="dark" aria-labelledby="update-heading">
     <div className="page-width update-inner">
       <div className="update-intro">
         <div>
+          <p className="section-index">01 / LIVE SYNC</p>
           <h2 id="update-heading">Edit a source once and update every live view</h2>
           <p>The First Light camera chart starts with 24 test runs. Publish the six hot-test runs, and the report and the story show all 30.</p>
         </div>
@@ -50,7 +53,7 @@ export function UpdateBand() {
           </label>)}
         </fieldset>
       </div>
-      <div className="update-stage" data-revision={revision}>
+      <div className="update-stage" data-revision={revision} data-ripple={ripple}>
         <article className="update-view update-source" aria-label="First Light source chart">
           <header><span><ChartNoAxesCombined size={16} aria-hidden="true" /> Source chart</span><span className="update-revision">v{revision}</span></header>
           <div className="update-chart"><ThermalChart revision={revision} variant="embedded" interactive={false} /></div>
@@ -74,7 +77,7 @@ export function UpdateBand() {
       </div>
       <p className="update-status" role="status">{content.status}</p>
       <div className="update-footer">
-        <p>Fictional data, and nothing is written to a workspace. Live views follow the latest readable source; saved views keep their revision until an editor refreshes and publishes them.</p>
+        <p>Fictional data. Live views follow the latest source; saved views keep their pin until republish.</p>
         <Button variant="outline" asChild><a href={`${links.examples}#shared-asset`}>Take the full First Light tour <ArrowUpRight size={16} /></a></Button>
       </div>
     </div>

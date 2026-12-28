@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from "react";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { links } from "./content";
 
 /**
@@ -7,10 +7,10 @@ import { links } from "./content";
  * readable as text on paper and on charcoal. Lime is the default.
  */
 const accents = [
-  { id: "lime", name: "Lime", fill: "#D6EE54", ink: "#1E1D24", paper: "oklch(0.44 0.14 116.5)", dark: "#D6EE54" },
-  { id: "powder-blue", name: "Powder blue", fill: "oklch(0.76 0.075 241.8)", ink: "#1E1D24", paper: "oklch(0.45 0.09 241.8)", dark: "oklch(0.8 0.075 241.8)" },
-  { id: "forest", name: "Muted forest", fill: "oklch(0.48 0.075 155)", ink: "#FFFFFF", paper: "oklch(0.42 0.075 155)", dark: "oklch(0.78 0.08 155)" },
-  { id: "amber", name: "Signal amber", fill: "oklch(0.79 0.155 70)", ink: "#1E1D24", paper: "oklch(0.47 0.11 60)", dark: "oklch(0.82 0.15 72)" },
+  { id: "lime", name: "Lime", fill: "#D6EE54", hex: "#D6EE54", ink: "#1E1D24", paper: "oklch(0.44 0.14 116.5)", dark: "#D6EE54" },
+  { id: "powder-blue", name: "Powder blue", fill: "oklch(0.76 0.075 241.8)", hex: "#86B8DD", ink: "#1E1D24", paper: "oklch(0.45 0.09 241.8)", dark: "oklch(0.8 0.075 241.8)" },
+  { id: "forest", name: "Muted forest", fill: "oklch(0.48 0.075 155)", hex: "#386A4B", ink: "#FFFFFF", paper: "oklch(0.42 0.075 155)", dark: "oklch(0.78 0.08 155)" },
+  { id: "amber", name: "Signal amber", fill: "oklch(0.79 0.155 70)", hex: "#F9A733", ink: "#1E1D24", paper: "oklch(0.47 0.11 60)", dark: "oklch(0.82 0.15 72)" },
 ] as const;
 
 const ink = "var(--foreground)";
@@ -91,14 +91,21 @@ export function ThemeBand() {
   return <section id="themes" className="theme-band" aria-labelledby="theme-heading">
     <div className="page-width theme-inner">
       <div className="theme-copy">
+        <p className="section-index">04 / THEMING</p>
         <h2 id="theme-heading">One organization theme across every Atlas asset</h2>
         <p>Set colors, typography and visual identity once. Slides, documents, diagrams and illustrations follow your organization's design.</p>
         <fieldset className="theme-swatches">
           <legend>Try an accent</legend>
-          {accents.map(item => <label key={item.id}>
-            <input type="radio" name="theme-accent" value={item.id} checked={item.id === selected} onChange={() => setSelected(item.id)} />
-            <span className="theme-swatch"><span className="theme-swatch-chip" style={{ background: item.fill, color: item.ink }} aria-hidden="true"><Check size={17} strokeWidth={2.6} /></span>{item.name}</span>
-          </label>)}
+          <div className="theme-token-bar">
+            {accents.map(item => <label key={item.id}>
+              <input type="radio" name="theme-accent" value={item.id} checked={item.id === selected} onChange={() => setSelected(item.id)} />
+              <span className="theme-swatch">
+                <span className="theme-swatch-chip" style={{ background: item.fill }} aria-hidden="true" />
+                {item.name}
+              </span>
+            </label>)}
+          </div>
+          <p className="theme-token-readout"><span>--atlas-accent:</span> {accent.hex}</p>
         </fieldset>
         <a className="evidence-link" href={`${links.examples}?example=repair-theme`}>See the actual Atlas theme editor <ArrowUpRight size={14} /></a>
       </div>
