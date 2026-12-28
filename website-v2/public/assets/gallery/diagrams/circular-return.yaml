@@ -1,0 +1,30 @@
+diagram: "2"
+kind: process
+title: A returned device becomes stock again
+legend: none
+direction: LR
+lanes:
+  - { id: service, title: Service desk, icon: lucide/headset }
+  - { id: lab, title: Repair lab, icon: lucide/wrench }
+  - { id: warehouse, title: Inventory, icon: lucide/warehouse }
+phases:
+  - { id: receive, title: Receive }
+  - { id: restore, title: Restore }
+  - { id: resolve, title: Resolve }
+steps:
+  - { id: start, type: start, title: Return received, lane: service, phase: receive }
+  - { id: intake, title: Record condition, lane: service, phase: receive }
+  - { id: evaluate, title: Diagnose device, lane: lab, phase: restore }
+  - { id: decision, type: decision, title: Repair viable?, lane: lab, phase: restore }
+  - { id: repair, title: Replace faulty part, lane: lab, phase: restore }
+  - { id: certify, title: Verify quality, lane: lab, phase: resolve }
+  - { id: stock, type: end, title: Ready for resale, lane: warehouse, phase: resolve }
+  - { id: recycle, type: end, title: Recover materials, lane: warehouse, phase: resolve }
+next:
+  - start -> intake
+  - intake -> evaluate
+  - evaluate -> decision
+  - decision -> repair: Yes
+  - decision -> recycle: No
+  - repair -> certify
+  - certify -> stock

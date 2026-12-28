@@ -1,0 +1,63 @@
+chart: 1
+title: The largest cost areas in a cloud estate.
+form: treemap
+data:
+  columns:
+    - key: service
+      label: Service
+      type: text
+    - key: group
+      label: Group
+      type: text
+    - key: spend
+      label: Spend
+      type: number
+      unit: k€
+  rows:
+    - - Compute
+      - Compute
+      - 78
+    - - Functions
+      - Compute
+      - 7
+    - - Object storage
+      - Data
+      - 52
+    - - Database
+      - Data
+      - 37
+    - - Backup
+      - Data
+      - 8
+    - - Network
+      - Network & tools
+      - 16
+    - - Observability
+      - Network & tools
+      - 14
+    - - CI
+      - Network & tools
+      - 12
+    - - Security
+      - Network & tools
+      - 9
+    - - Other
+      - Network & tools
+      - 6
+encoding:
+  x: service
+  series: group
+  y: spend
+text:
+  headline:
+    text: The largest cost areas in a cloud estate.
+  subheader:
+    text: Monthly spend by service, in thousands of euros.
+  source:
+    text: "Source: fictional treemap example."
+parts:
+  - id: chart
+    kind: chart
+    width: full
+design:
+  palette: sequential

@@ -1,0 +1,28 @@
+diagram: "2"
+kind: tree
+title: Where does the peak demand come from?
+direction: TB
+variant: tidy
+nodes:
+  - id: demand
+    title: Factory peak demand
+    icon: lucide/zap
+    children:
+      - id: process
+        title: Production equipment
+        icon: lucide/factory
+        children:
+          - { id: motors, title: Drive systems, description: Variable speed control }
+          - { id: heat, title: Process heat, description: Batch scheduling }
+      - id: environment
+        title: Building services
+        icon: lucide/building-2
+        children:
+          - { title: Cooling, description: Reset setpoints }
+          - { title: Lighting, description: Occupancy controls }
+      - id: utility
+        title: Site utilities
+        icon: lucide/power
+        children:
+          - { title: Compressed air, description: Find leaks }
+          - { title: Pumps, description: Shift pumping cycles }

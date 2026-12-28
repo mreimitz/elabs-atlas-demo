@@ -1,0 +1,59 @@
+chart: 1
+title: Where will we land?
+form: forecast
+period:
+  label: Q3 (Jul–Sep)
+  asOf: 2026-08-31T09:40Z
+  day: 62
+  days: 92
+data:
+  columns:
+    - { key: week, label: Week, type: text }
+    - { key: revenue, label: Revenue, type: number }
+    - { key: orders, label: Orders shipped, type: number }
+  rows:
+    - [ W1, 298000, 655 ]
+    - [ W2, 302000, 668 ]
+    - [ W3, 295000, 672 ]
+    - [ W4, 310000, 690 ]
+    - [ W5, 305000, 701 ]
+    - [ W6, 315000, 685 ]
+    - [ W7, 308000, 710 ]
+    - [ W8, 318000, 695 ]
+    - [ W9, 322000, 718 ]
+    - [ W10, null, null ]
+    - [ W11, null, null ]
+    - [ W12, null, null ]
+    - [ W13, null, null ]
+measures:
+  - id: revenue
+    label: Revenue
+    unit: currency
+    currency: EUR
+    accumulates: true
+    series: revenue
+    labels: week
+    noun: weeks
+    baselines:
+      - { id: target, label: Quarter target, value: 4500000 }
+    thresholds: { onTrack: 4500000, atRisk: 4275000 }
+  - id: orders
+    label: Orders shipped
+    unit: count
+    accumulates: true
+    series: orders
+    labels: week
+    noun: weeks
+    baselines:
+      - { id: target, label: Quarter target, value: 9200 }
+    thresholds: { onTrack: 9200, atRisk: 8740 }
+options:
+  periods: 13
+  window: 4
+  minBand: 8
+text:
+  source:
+    text: "Source: fictional quarterly delivery data"
+parts:
+  - { id: revenue-card, kind: card, measure: revenue, width: half }
+  - { id: orders-card, kind: card, measure: orders, width: half }

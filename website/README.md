@@ -39,10 +39,12 @@ The site is served at **<https://atlas.elabs-ai.com/welcome/>**, on the same add
 
 Two Vercel projects share the address:
 
-- **`atlas-public-website`** holds only this static site. `deploy/vercel/website.sh` builds it, places the build under `welcome/` together with `website/vercel.json` (caching headers; Vercel builds nothing) and deploys it to production. Its production address is `https://atlas-public-website.vercel.app/welcome/`.
+- **`atlas-public-website`** holds this static site and the redesign in `website-v2/`. `deploy/vercel/website.sh` builds both, places `website/dist` under `welcome/` and `website-v2/dist` under `welcome/v2/`, together with `website/vercel.json` (caching headers, the `/welcome/v2` trailing-slash redirect; Vercel builds nothing) and deploys it to production. The production addresses are `https://atlas-public-website.vercel.app/welcome/` and `https://atlas-public-website.vercel.app/welcome/v2/`.
 - **`elabs-atlas-demo`**, the workspace container, carries routes that pass `/welcome/…` and `/robots.txt` through to that address and redirect `/welcome` to `/welcome/`. `deploy/vercel/deploy.sh` writes them into the candidate's `vercel.json` from `websitePath` and `websiteUpstream` in `deploy/vercel/settings.json`, and refuses to promote a candidate that does not serve `/welcome/`. Vercel ignores `rewrites` on container deployments; only the legacy `routes` key works there.
 
-Releases follow the workspace's pattern. A push to `main` that touches `website/` (or the pack theme) runs `.github/workflows/website-release.yml`: build with `ATLAS_PUBLIC_SITE_URL=https://atlas.elabs-ai.com`, browser tests, then `website.sh`. It uses the same `VERCEL_TOKEN` from the GitHub environment `production`. A website-only change never redeploys the workspace. By hand, with the Vercel CLI logged in to the `elabs-ai` team:
+The redesign stays at `/welcome/v2/` until it is promoted. Promotion is: set `siteBase` in `website-v2/vite.config.ts` back to `/welcome/`, replace `website/` with that tree, drop `website-v2/`, and return `website.sh` to a single `/welcome/` build.
+
+Releases follow the workspace's pattern. A push to `main` that touches `website/`, `website-v2/` (or the pack theme) runs `.github/workflows/website-release.yml`: build both sites with `ATLAS_PUBLIC_SITE_URL=https://atlas.elabs-ai.com`, browser tests, then `website.sh`. It uses the same `VERCEL_TOKEN` from the GitHub environment `production`. A website-only change never redeploys the workspace. By hand, with the Vercel CLI logged in to the `elabs-ai` team:
 
 ```sh
 ./deploy/vercel/website.sh

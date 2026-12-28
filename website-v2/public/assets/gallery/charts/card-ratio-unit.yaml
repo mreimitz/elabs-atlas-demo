@@ -1,0 +1,42 @@
+chart: 1
+title: How big is it in human terms?
+form: ratio-unit
+period:
+  label: Q3 (Jul–Sep)
+  asOf: 2026-08-31T09:40Z
+  day: 62
+  days: 92
+data:
+  columns:
+    - { key: answer, label: Answer, type: text }
+    - { key: share, label: Share of answers, type: number }
+    - { key: share_last_year, label: Share of answers last year, type: number }
+  rows:
+    - [ promoters, 50, 48 ]
+    - [ passives, 42, 42 ]
+    - [ detractors, 8, 10 ]
+measures:
+  - id: late
+    label: Late deliveries
+    unit: percent
+    direction: lower-better
+    value: 8.6
+    noun: deliveries
+    baselines:
+      - { id: last-year, label: last year, value: 6.9 }
+  - id: answers
+    label: Would recommend us
+    unit: percent
+    series: share
+    labels: answer
+    noun: customers
+    baselines:
+      - { id: last-year, label: last year, series: share_last_year }
+options:
+  outOf: 10
+text:
+  source:
+    text: "Source: fictional quarterly delivery data"
+parts:
+  - { id: late-card, kind: card, measure: late, width: half }
+  - { id: answers-card, kind: card, measure: answers, width: half }

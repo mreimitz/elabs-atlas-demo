@@ -1,0 +1,68 @@
+chart: 1
+title: Better or worse than normal?
+form: trend-reference
+period:
+  label: Q3 (Jul–Sep)
+  asOf: 2026-08-31T09:40Z
+  day: 62
+  days: 92
+data:
+  columns:
+    - { key: week, label: Week, type: text }
+    - { key: orders, label: Orders shipped, type: number }
+    - { key: orders_last_year, label: Orders shipped last year, type: number }
+    - { key: hours, label: Delivery time, type: number }
+    - { key: hours_last_year, label: Delivery time last year, type: number }
+    - { key: score, label: Customer score, type: number }
+    - { key: score_last_year, label: Customer score last year, type: number }
+  rows:
+    - [ W1, 655, 598, 35, 33.2, 37, 33 ]
+    - [ W2, 668, 610, 35.6, 33.8, 39, 35 ]
+    - [ W3, 672, 605, 34.4, 32.6, 36, 32 ]
+    - [ W4, 690, 622, 36.2, 34.4, 41, 37 ]
+    - [ W5, 701, 630, 35.1, 33.3, 38, 34 ]
+    - [ W6, 685, 615, 37, 35.2, 43, 39 ]
+    - [ W7, 710, 640, 35.4, 33.6, 39, 35 ]
+    - [ W8, 695, 625, 37.4, 35.6, 44, 40 ]
+    - [ W9, 718, 648, 35.8, 34, 40, 36 ]
+    - [ W10, 702, 632, 37.8, 36, 45, 41 ]
+    - [ W11, 725, 655, 36, 34.2, 41, 37 ]
+    - [ W12, 708, 638, 38, 36.4, 46, 42 ]
+    - [ W13, 712, 660, 36.2, 34.5, 42, 38 ]
+measures:
+  - id: orders
+    label: Orders shipped per week
+    unit: count
+    series: orders
+    labels: week
+    noun: weeks
+    baselines:
+      - { id: last-year, label: the same week last year, series: orders_last_year }
+    normal: { low: 665, high: 705 }
+  - id: delivery-time
+    label: Delivery time
+    unit: duration
+    duration: hours
+    direction: lower-better
+    series: hours
+    labels: week
+    noun: weeks
+    baselines:
+      - { id: last-year, label: the same week last year, series: hours_last_year }
+    normal: { low: 33, high: 35 }
+  - id: score
+    label: Customer score
+    unit: points
+    series: score
+    labels: week
+    noun: weeks
+    baselines:
+      - { id: last-year, label: the same week last year, series: score_last_year }
+    normal: { low: 38, high: 44 }
+text:
+  source:
+    text: "Source: fictional quarterly delivery data"
+parts:
+  - { id: orders-card, kind: card, measure: orders }
+  - { id: delivery-time-card, kind: card, measure: delivery-time }
+  - { id: score-card, kind: card, measure: score }

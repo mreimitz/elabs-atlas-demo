@@ -1,0 +1,48 @@
+chart: 1
+title: Hospital wait times improve by department.
+form: two-point-rows
+data:
+  columns:
+    - key: category
+      label: Category
+      type: text
+    - key: s0
+      label: Before
+      type: number
+      unit: min
+    - key: s1
+      label: After
+      type: number
+      unit: min
+  rows:
+    - - Imaging
+      - 54
+      - 30
+    - - Lab
+      - 38
+      - 20
+    - - Consult
+      - 65
+      - 44
+    - - Pharmacy
+      - 24
+      - 17
+    - - Discharge
+      - 39
+      - 26
+encoding:
+  x: category
+  y:
+    - s0
+    - s1
+text:
+  headline:
+    text: Hospital wait times improve by department.
+  subheader:
+    text: Median minutes before and after a flow redesign.
+  source:
+    text: "Source: fictional two-point rows example."
+parts:
+  - id: chart
+    kind: chart
+    width: full

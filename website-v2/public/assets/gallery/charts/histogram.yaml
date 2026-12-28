@@ -1,0 +1,127 @@
+chart: 1
+title: A few long waits influence the average.
+form: histogram
+data:
+  columns:
+    - key: category
+      label: Category
+      type: text
+    - key: value
+      label: Response time
+      type: number
+      unit: min
+  rows:
+    - - Case 1
+      - 56
+    - - Case 2
+      - 70
+    - - Case 3
+      - 31
+    - - Case 4
+      - 50
+    - - Case 5
+      - 51
+    - - Case 6
+      - 24
+    - - Case 7
+      - 64
+    - - Case 8
+      - 66
+    - - Case 9
+      - 37
+    - - Case 10
+      - 74
+    - - Case 11
+      - 53
+    - - Case 12
+      - 35
+    - - Case 13
+      - 62
+    - - Case 14
+      - 34
+    - - Case 15
+      - 38
+    - - Case 16
+      - 74
+    - - Case 17
+      - 36
+    - - Case 18
+      - 55
+    - - Case 19
+      - 76
+    - - Case 20
+      - 38
+    - - Case 21
+      - 53
+    - - Case 22
+      - 56
+    - - Case 23
+      - 25
+    - - Case 24
+      - 60
+    - - Case 25
+      - 51
+    - - Case 26
+      - 36
+    - - Case 27
+      - 75
+    - - Case 28
+      - 60
+    - - Case 29
+      - 40
+    - - Case 30
+      - 67
+    - - Case 31
+      - 39
+    - - Case 32
+      - 36
+    - - Case 33
+      - 57
+    - - Case 34
+      - 37
+    - - Case 35
+      - 53
+    - - Case 36
+      - 80
+    - - Case 37
+      - 44
+    - - Case 38
+      - 56
+    - - Case 39
+      - 63
+    - - Case 40
+      - 28
+    - - Case 41
+      - 42
+    - - Case 42
+      - 51
+    - - Case 43
+      - 34
+    - - Case 44
+      - 74
+    - - Case 45
+      - 66
+    - - Case 46
+      - 44
+    - - Case 47
+      - 72
+    - - Case 48
+      - 45
+    - - Case 49
+      - 19
+    - - Case 50
+      - 56
+encoding:
+  x: category
+  y: value
+text:
+  headline:
+    text: A few long waits influence the average.
+  subheader:
+    text: Distribution of 50 support response times, in minutes.
+  source:
+    text: "Source: fictional histogram example."
+parts:
+  - id: chart
+    kind: chart
+    width: full

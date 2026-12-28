@@ -1,0 +1,27 @@
+diagram: "2"
+kind: erd
+title: The battery passport data model
+direction: LR
+detail: columns
+arrangement: layered
+entities:
+  - name: battery_pack
+    title: Battery pack
+    columns: [pack_id uuid pk, chemistry text, built_on date, capacity_kwh decimal]
+  - name: module
+    title: Module
+    columns: [module_id uuid pk, pack_id uuid fk, serial_no text, cell_count int]
+  - name: inspection
+    title: Safety inspection
+    columns: [inspection_id uuid pk, pack_id uuid fk, checked_at timestamptz, result text]
+  - name: service_event
+    title: Service event
+    columns: [event_id uuid pk, module_id uuid fk, action text, performed_at timestamptz]
+  - name: lifecycle_status
+    title: Lifecycle status
+    columns: [status_id uuid pk, pack_id uuid fk, state text, recorded_at timestamptz]
+relations:
+  - module.pack_id -> battery_pack.pack_id: many-one
+  - inspection.pack_id -> battery_pack.pack_id: many-one
+  - lifecycle_status.pack_id -> battery_pack.pack_id: many-one
+  - service_event.module_id -> module.module_id: many-one

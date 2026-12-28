@@ -1,0 +1,43 @@
+chart: 1
+title: The four service teams in numbers
+form: key-figure
+data:
+  columns:
+    - key: team
+      label: Team
+      type: text
+    - key: resolved
+      label: Resolved this month
+      type: number
+    - key: previous
+      label: Last month
+      type: number
+  rows:
+    - - Customer care
+      - 1260
+      - 1080
+    - - Technical support
+      - 842
+      - 910
+    - - Billing
+      - 516
+      - 470
+    - - Onboarding
+      - 732
+      - 604
+encoding:
+  x: team
+  y:
+    - resolved
+    - previous
+parts:
+  - id: chart
+    kind: chart
+    width: full
+text:
+  headline:
+    text: Three service teams resolved more requests this month.
+  subheader:
+    text: Resolved requests across four teams, compared with the previous month.
+  source:
+    text: "Source: fictional service desk data."

@@ -1,0 +1,36 @@
+diagram: "2"
+kind: sequence
+title: Recover a timed-out checkout
+participants:
+  - { id: shopper, title: Storefront, type: actor }
+  - { id: router, title: Payment router, icon: lucide/git-branch }
+  - { id: primary, title: Primary processor, icon: lucide/credit-card }
+  - { id: backup, title: Backup processor, icon: lucide/shield-check }
+messages:
+  - shopper -> router: Authorize order
+  - router -> primary: Token + amount
+  - id: timeout
+    from: primary
+    to: router
+    label: Deadline exceeded
+    kind: return
+  - id: alternate
+    from: router
+    to: backup
+    label: Retry with same idempotency key
+    step: 1
+  - id: success
+    from: backup
+    to: router
+    label: Authorized
+    kind: return
+  - router --> shopper: Order confirmed
+fragments:
+  - type: opt
+    title: Primary processor unavailable
+    from: timeout
+    to: success
+story:
+  steps:
+    - title: Alternate authorization
+      targets: [alternate, success]

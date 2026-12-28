@@ -1,0 +1,51 @@
+chart: 1
+title: What is it made of?
+form: composition
+period:
+  label: Q3 (Jul–Sep)
+  asOf: 2026-08-31T09:40Z
+  day: 62
+  days: 92
+data:
+  columns:
+    - { key: part, label: Part, type: text }
+    - { key: revenue, label: Revenue, type: number }
+    - { key: revenue_last_year, label: Revenue last year, type: number }
+    - { key: shipments, label: Shipments, type: number }
+    - { key: shipments_last_year, label: Shipments last year, type: number }
+  rows:
+    - [ Direct, 1326500, 1166000, null, null ]
+    - [ Partners, 980000, 900000, null, null ]
+    - [ Marketplace, 460000, 424000, null, null ]
+    - [ Other, 119370, 160000, null, null ]
+    - [ North, null, null, 2600, 2450 ]
+    - [ South, null, null, 1700, 1650 ]
+    - [ East, null, null, 1100, 1020 ]
+    - [ West, null, null, 750, 700 ]
+    - [ Central, null, null, 150, 160 ]
+measures:
+  - id: revenue
+    label: Revenue by channel
+    unit: currency
+    currency: EUR
+    series: revenue
+    labels: part
+    noun: channels
+    baselines:
+      - { id: last-year, label: Last year, series: revenue_last_year }
+  - id: shipments
+    label: Shipments by region
+    unit: count
+    series: shipments
+    labels: part
+    noun: regions
+    baselines:
+      - { id: last-year, label: Last year, series: shipments_last_year }
+options:
+  mergeBelow: 3
+text:
+  source:
+    text: "Source: fictional quarterly delivery data"
+parts:
+  - { id: revenue-card, kind: card, measure: revenue, width: half }
+  - { id: shipments-card, kind: card, measure: shipments, width: half }

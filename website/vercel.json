@@ -3,6 +3,23 @@
   "installCommand": "",
   "buildCommand": "",
   "outputDirectory": ".",
+  "redirects": [
+    {
+      "source": "/welcome/v2",
+      "destination": "/welcome/v2/",
+      "permanent": true
+    },
+    {
+      "source": "/welcome/v2/examples",
+      "destination": "/welcome/v2/examples/",
+      "permanent": true
+    },
+    {
+      "source": "/welcome/v2/get-started",
+      "destination": "/welcome/v2/get-started/",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/welcome/assets/:file",
@@ -22,6 +39,26 @@
     },
     {
       "source": "/welcome/get-started/:path*",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+    },
+    {
+      "source": "/welcome/v2/assets/:file",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/welcome/v2/assets/:folder/:file",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }]
+    },
+    {
+      "source": "/welcome/v2/",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+    },
+    {
+      "source": "/welcome/v2/examples/:path*",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+    },
+    {
+      "source": "/welcome/v2/get-started/:path*",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
     }
   ]

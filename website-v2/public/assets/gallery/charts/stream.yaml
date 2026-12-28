@@ -1,0 +1,79 @@
+chart: 1
+title: How the festival finds its audience.
+form: stream
+data:
+  columns:
+    - key: category
+      label: Category
+      type: text
+    - key: s0
+      label: Music
+      type: number
+    - key: s1
+      label: Cinema
+      type: number
+    - key: s2
+      label: Workshops
+      type: number
+    - key: s3
+      label: Talks
+      type: number
+  rows:
+    - - W1
+      - 45
+      - 13
+      - 8
+      - 12
+    - - W2
+      - 50
+      - 22
+      - 31
+      - 18
+    - - W3
+      - 64
+      - 38
+      - 49
+      - 41
+    - - W4
+      - 72
+      - 47
+      - 73
+      - 62
+    - - W5
+      - 66
+      - 58
+      - 66
+      - 58
+    - - W6
+      - 47
+      - 71
+      - 36
+      - 45
+    - - W7
+      - 31
+      - 75
+      - 22
+      - 35
+    - - W8
+      - 22
+      - 52
+      - 11
+      - 19
+encoding:
+  x: category
+  y:
+    - s0
+    - s1
+    - s2
+    - s3
+text:
+  headline:
+    text: How the festival finds its audience.
+  subheader:
+    text: Ticket bookings by programme, weeks 1–8.
+  source:
+    text: "Source: fictional stream example."
+parts:
+  - id: chart
+    kind: chart
+    width: full

@@ -1,0 +1,48 @@
+diagram: "1"
+title: Resilient checkout
+nodeStyle: card
+layout: manual
+direction: LR
+legend: none
+nodes:
+  - id: storefront
+    title: Storefront
+    subtitle: Submit basket
+    type: actor
+    icon: lucide/shopping-cart
+    position: { x: 0, y: 135 }
+  - id: checkout
+    title: Checkout API
+    subtitle: Validate order
+    icon: lucide/server
+    position: { x: 325, y: 135 }
+  - id: router
+    title: Payment router
+    subtitle: Authorize payment
+    icon: lucide/git-branch
+    position: { x: 650, y: 135 }
+  - id: primary
+    title: Primary processor
+    subtitle: Card authorization
+    type: external
+    icon: lucide/credit-card
+    position: { x: 1005, y: 23 }
+  - id: backup
+    title: Backup processor
+    subtitle: Timeout recovery
+    type: external
+    icon: lucide/shield-check
+    fill: highlight
+    position: { x: 1005, y: 247 }
+  - id: ledger
+    title: Order ledger
+    subtitle: Persist order state
+    type: datastore
+    icon: lucide/database
+    position: { x: 325, y: 328 }
+flows:
+  - storefront -> checkout: Submit
+  - checkout -> router: Pay
+  - router -> primary: Authorize
+  - router -> backup: { label: On timeout, emphasis: focal }
+  - checkout -> ledger: Store order

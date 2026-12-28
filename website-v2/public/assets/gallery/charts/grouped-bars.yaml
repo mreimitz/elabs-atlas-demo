@@ -1,0 +1,43 @@
+chart: 1
+title: Pilot performance differs by location.
+form: grouped-bars
+data:
+  columns:
+    - key: category
+      label: Category
+      type: text
+    - key: s0
+      label: Before
+      type: number
+    - key: s1
+      label: After
+      type: number
+  rows:
+    - - Station A
+      - 51
+      - 72
+    - - Station B
+      - 44
+      - 63
+    - - Station C
+      - 37
+      - 69
+    - - Station D
+      - 58
+      - 79
+encoding:
+  x: category
+  y:
+    - s0
+    - s1
+text:
+  headline:
+    text: Pilot performance differs by location.
+  subheader:
+    text: Orders processed per station per shift, old and new workflow.
+  source:
+    text: "Source: fictional grouped bars example."
+parts:
+  - id: chart
+    kind: chart
+    width: full

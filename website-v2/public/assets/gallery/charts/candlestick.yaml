@@ -1,0 +1,133 @@
+chart: 1
+title: Price volatility settles after a volatile August.
+form: candlestick
+data:
+  columns:
+    - key: day
+      label: Date
+      type: date
+    - key: open
+      label: Open
+      type: number
+      unit: USD
+    - key: high
+      label: High
+      type: number
+      unit: USD
+    - key: low
+      label: Low
+      type: number
+      unit: USD
+    - key: close
+      label: Close
+      type: number
+      unit: USD
+  rows:
+    - - 2026-08-03
+      - 100
+      - 106
+      - 98
+      - 104
+    - - 2026-08-04
+      - 104
+      - 108
+      - 101
+      - 105
+    - - 2026-08-05
+      - 106
+      - 110
+      - 101
+      - 103
+    - - 2026-08-06
+      - 105
+      - 107
+      - 98
+      - 101
+    - - 2026-08-07
+      - 101
+      - 104
+      - 99
+      - 101
+    - - 2026-08-08
+      - 98
+      - 106
+      - 95
+      - 102
+    - - 2026-08-09
+      - 97
+      - 101
+      - 95
+      - 99
+    - - 2026-08-10
+      - 100
+      - 103
+      - 95
+      - 98
+    - - 2026-08-11
+      - 104
+      - 108
+      - 98
+      - 100
+    - - 2026-08-12
+      - 108
+      - 110
+      - 104
+      - 107
+    - - 2026-08-13
+      - 109
+      - 115
+      - 107
+      - 112
+    - - 2026-08-14
+      - 107
+      - 114
+      - 104
+      - 110
+    - - 2026-08-15
+      - 104
+      - 106
+      - 101
+      - 103
+    - - 2026-08-16
+      - 101
+      - 104
+      - 94
+      - 97
+    - - 2026-08-17
+      - 101
+      - 105
+      - 97
+      - 99
+    - - 2026-08-18
+      - 103
+      - 108
+      - 100
+      - 106
+    - - 2026-08-19
+      - 108
+      - 115
+      - 106
+      - 112
+    - - 2026-08-20
+      - 111
+      - 115
+      - 108
+      - 111
+encoding:
+  x: day
+  y:
+    - open
+    - high
+    - low
+    - close
+text:
+  headline:
+    text: Price volatility settles after a volatile August.
+  subheader:
+    text: "Daily fictional market replay: open, high, low and close."
+  source:
+    text: "Source: fictional candlestick example."
+parts:
+  - id: chart
+    kind: chart
+    width: full

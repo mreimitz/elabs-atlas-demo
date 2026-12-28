@@ -1,0 +1,35 @@
+chart: 1
+title: Where product investment is directed.
+form: pie
+data:
+  columns:
+    - key: category
+      label: Category
+      type: text
+    - key: value
+      label: Budget share
+      type: number
+      unit: "%"
+  rows:
+    - - Core platform
+      - 38
+    - - Growth
+      - 30
+    - - Research
+      - 18
+    - - Reliability
+      - 14
+encoding:
+  x: category
+  y: value
+text:
+  headline:
+    text: Where product investment is directed.
+  subheader:
+    text: Allocation of a £4 million fictional annual product budget.
+  source:
+    text: "Source: fictional pie example."
+parts:
+  - id: chart
+    kind: chart
+    width: full
