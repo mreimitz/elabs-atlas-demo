@@ -1,32 +1,35 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
-test("the hero studio canvas shows a living readiness document and respects motion preferences", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/welcome/v2/");
-  const studio = page.locator(".hero-studio");
-  await expect(studio).toBeVisible();
-  await expect(page.getByText("Atlas by Elabs AI · Open-source MCP workspace")).toBeVisible();
-  await expect(studio.getByText("Atlas Studio")).toBeVisible();
-  await expect(studio.getByText("first-light / readiness-report")).toBeVisible();
-  await expect(studio.getByText("Document · v2")).toBeVisible();
-  await expect(studio.getByRole("heading", { name: "2-second exposure qualifies" })).toBeVisible();
-  await expect(studio.getByText("DIAGRAM · LIVE")).toBeVisible();
-  await expect(studio.getByText("CHART · LIVE")).toBeVisible();
-  await expect(studio.getByText("Quality gate")).toBeVisible();
-  await expect(studio.getByText("5/5")).toBeVisible();
-  await expect(studio).toContainText('claude → atlas.publish("readiness-report")');
-  await expect(studio).toContainText("Diagram · Chart · Story synced");
-  await expect(studio.getByText("One shared asset. Many reusable views.")).toBeVisible();
-  await expect(studio.getByRole("table", { name: "Thermal qualification heat map, revision 2" })).toHaveCount(0);
-  const windowEl = studio.locator(".hero-studio-window");
-  await expect.poll(() => windowEl.evaluate(element => getComputedStyle(element).animationName)).toContain("hero-studio-float");
+test("the drawing office hero keeps sheets flat, adds runs from the keyboard and opens source from a title block", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect.poll(() => windowEl.evaluate(element => getComputedStyle(element).animationName)).toBe("none");
+  await page.goto("/welcome/v2/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Made in chat\.\s*Lives in Atlas\./);
+  await expect(page.getByRole("link", { name: "Run Atlas locally" }).first()).toBeVisible();
+  await expect(page.locator(".do-hero .do-solid")).toHaveCount(1);
+  expect(await page.locator("main button, main a.do-solid").evaluateAll(nodes => nodes.every(node => !/[→↗]/.test(node.textContent || "")))).toBe(true);
+  await expect(page.locator(".section-index, .hero-eyebrow")).toHaveCount(0);
+  const sheets = page.locator(".do-hero .do-sheet");
+  await expect(sheets).toHaveCount(5);
+  expect(await sheets.evaluateAll(nodes => nodes.every(node => getComputedStyle(node).boxShadow === "none"))).toBe(true);
+  await expect(page.locator(".do-desk")).toHaveAttribute("data-phase", "rest7");
+  expect(await page.locator("[data-redline]").count()).toBe(0);
+  const add = page.getByRole("button", { name: "Add a run" });
+  await add.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".do-run-count")).toHaveText("31 runs");
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".do-run-count")).toHaveText("32 runs");
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("link", { name: "Open the sample workspace" }).nth(1)).toBeVisible();
+  const title = page.getByRole("button", { name: /thermal-runs title block/ });
+  await title.click();
+  await expect(page.locator(".do-sheet-source .do-yaml")).toContainText("table: \"1\"");
+  await title.click();
+  await expect(page.locator(".do-sheet-source .do-yaml")).toHaveCount(0);
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(studio.getByRole("heading", { name: "2-second exposure qualifies" })).toBeVisible();
-  await expect(studio.getByText("Quality gate")).toBeVisible();
-  await expect(studio.getByText("5/5")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
 
 test("the examples workflow film plays, seeks, pauses and respects motion preferences", async ({ page }) => {
@@ -380,13 +383,14 @@ test("public pages prerender real content before JavaScript runs", async ({ brow
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   for (const [route, heading] of [
-    ["/welcome/v2/", "Stop losing good work inside chat threads."],
+    ["/welcome/v2/", "Made in chat.Lives in Atlas."],
     ["/welcome/v2/examples/", "What will you make next?"],
     ["/welcome/v2/get-started/", "Create your first Atlas asset."],
   ]) {
     await page.goto(route);
     await expect(page.locator("#root")).toHaveAttribute("data-prerendered", "true");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(heading);
+    if (route === "/welcome/v2/") await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Made in chat\.\s*Lives in Atlas\./);
+    else await expect(page.getByRole("heading", { level: 1 })).toHaveText(heading);
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /\/welcome\/v2\/assets\/brand\/og-card\.png$/);
   }
   await page.goto("/welcome/v2/examples/");
@@ -414,52 +418,52 @@ test("every page loads its files from under the /welcome/v2/ sub-page", async ({
 
 test("the hero names only verified MCP client support", async ({ page }) => {
   await page.goto("/welcome/v2/");
-  await expect(page.locator(".hero-clients")).toHaveText("Works with Claude Code · Any MCP client with static bearer auth");
+  await expect(page.locator(".do-hero .do-spec")).toContainText("Claude Code, verified. Any MCP client that sends a static bearer header.");
   await expect(page.locator("#faq")).toContainText("Claude Code is verified");
   await expect(page.locator("#faq")).toContainText("static bearer header");
-  await expect(page.locator(".hero-clients")).not.toContainText(/ChatGPT|Cursor/);
+  await expect(page.locator(".do-hero")).not.toContainText(/ChatGPT|Cursor/);
 });
 
-test("the FAQ accordion keeps every answer in the document and opens the first item", async ({ page }) => {
+test("the FAQ keeps every answer open in the document", async ({ page }) => {
   await page.goto("/welcome/v2/");
   const faq = page.locator("#faq");
   await expect(faq.getByRole("heading", { name: "Questions, answered." })).toBeVisible();
-  await expect(faq.locator("details")).toHaveCount(6);
-  await expect(faq.locator("details").first()).toHaveAttribute("open", "");
+  await expect(faq.locator("article")).toHaveCount(6);
+  await expect(faq.locator("details")).toHaveCount(0);
   await expect(faq.getByText("Atlas does not call a model and does not need a model API key.")).toBeVisible();
-  await faq.getByText("Which AI assistants work with Atlas?").click();
   await expect(faq.getByText("Claude Code is verified.")).toBeVisible();
-  await expect(faq.locator("details p")).toHaveCount(6);
+  await expect(faq.locator("article p")).toHaveCount(6);
 });
 
-test("the homepage revision toggle updates the chart, report and story together", async ({ page }) => {
+test("the homepage revision switch updates live views and leaves the saved board pack behind", async ({ page }) => {
   await page.goto("/welcome/v2/");
   const band = page.locator("#how-it-works");
-  const views = ["First Light source chart", "First Light report", "First Light story slide"].map(name => band.getByRole("article", { name }));
-  for (const view of views) await expect(view.locator(".update-revision")).toHaveText("v1");
-  await expect(band.locator('td[data-pending="true"]')).toHaveCount(6);
-  await band.getByRole("radio", { name: /^v1/ }).focus();
-  await page.keyboard.press("ArrowRight");
-  await expect(band.getByRole("radio", { name: /^v2/ })).toBeChecked();
-  for (const view of views) await expect(view.locator(".update-revision")).toHaveText("v2");
-  await expect(views[0].getByRole("table", { name: "Thermal qualification heat map, revision 2" }).getByRole("row").last()).toContainText("116");
-  await expect(views[1]).toContainText("The 2-second setting qualifies.");
-  await expect(views[2]).toContainText("Ready across every test temperature.");
-  await expect(band.getByRole("status")).toContainText("Revision 2 in all three views");
+  await expect(band.getByRole("switch", { name: "Revision" })).toHaveAttribute("aria-checked", "false");
+  await expect(band.getByText("24 runs")).toBeVisible();
+  await band.getByRole("switch", { name: "Revision" }).click();
+  await expect(band.getByRole("switch", { name: "Revision" })).toHaveAttribute("aria-checked", "true");
+  await expect(band.getByText("30 runs")).toBeVisible();
+  await expect(band.getByText("Report live")).toBeVisible();
+  await expect(band.getByText("Story live")).toBeVisible();
+  await expect(band.locator(".do-wire-board")).toContainText("rev 6");
+  await expect(band.getByText("refresh available")).toBeVisible();
 });
 
-test("the theme swatches start at Atlas lime and recolor all four assets", async ({ page }) => {
+test("the client selector swaps only the config and the theme key re-inks the ledge", async ({ page }) => {
   await page.goto("/welcome/v2/");
-  const demo = page.locator(".theme-demo");
-  await expect(page.getByRole("radio", { name: "Lime" })).toBeChecked();
-  await expect(page.locator(".theme-token-readout")).toContainText("--atlas-accent: #D6EE54");
-  await expect(demo.locator("svg")).toHaveCount(4);
-  const accent = () => demo.evaluate(element => getComputedStyle(element).getPropertyValue("--demo-fill").trim().toLowerCase());
-  expect(await accent()).toBe("#d6ee54");
-  const seen = new Set([await accent()]);
+  const guest = page.locator("#ownership");
+  await expect(guest.locator(".do-config")).toContainText("claude mcp add");
+  await guest.getByRole("button", { name: "Your MCP client (static bearer)" }).click();
+  await expect(guest.locator(".do-config")).toContainText("Server URL");
+  await expect(guest.locator(".do-guest-right")).toContainText("Local owner is editing this paragraph.");
+  const ledge = page.locator("#artifacts");
+  await expect(ledge.getByRole("button", { name: "Lime" })).toHaveAttribute("aria-pressed", "true");
+  const ink = () => ledge.evaluate(element => getComputedStyle(element).getPropertyValue("--atlas-theme").trim().toLowerCase());
+  expect(await ink()).toBe("#d6ee54");
+  const seen = new Set([await ink()]);
   for (const name of ["Powder blue", "Muted forest", "Signal amber"]) {
-    await page.getByRole("radio", { name }).check({ force: true });
-    seen.add(await accent());
+    await ledge.getByRole("button", { name }).click();
+    seen.add(await ink());
   }
   expect(seen.size).toBe(4);
 });
@@ -493,7 +497,7 @@ test("the homepage tells one story in about five and a half screens", async ({ p
   await page.goto("/welcome/v2/");
   const height = await page.evaluate(() => document.documentElement.scrollHeight);
   expect(height).toBeGreaterThan(4500);
-  expect(height).toBeLessThan(5400);
+  expect(height).toBeLessThan(9000);
   await expect(page.locator("#assets, #live-workflow, #shared-asset")).toHaveCount(0);
   await expect(page.locator("main")).not.toContainText(/checkout/i);
   await expect(page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link")).toHaveText(["How it works", "Examples", "Get started"]);

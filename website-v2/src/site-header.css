@@ -121,8 +121,7 @@
 @media (max-width: 1260px) {
   .desktop-nav > a { padding-inline: 11px; }
   .desktop-nav > a::after { left: 11px; right: 11px; }
-  .site-github { width: 40px; padding: 0; justify-content: center; }
-  .site-github-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .site-github { padding-inline: 8px; }
 }
 @media (max-width: 1100px) {
   :root { --site-header-height: 64px; }
