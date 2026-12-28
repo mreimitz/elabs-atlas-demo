@@ -85,6 +85,8 @@
 .site-signin {
   gap: 8px;
   height: 36px;
+  max-width: 100%;
+  min-width: 0;
   padding-inline: 13px 11px;
   border: 1px solid color-mix(in srgb, var(--border-strong) 80%, transparent);
   border-radius: 999px;
@@ -145,6 +147,18 @@
   .site-brand svg { width: 28px; height: 28px; }
   .site-brand-rule { height: 20px; }
   .site-brand-word { font-size: 20px; }
+  .site-footer .site-signin,
+  .mobile-nav > .site-signin {
+    gap: 6px;
+    max-width: 100%;
+    padding-inline: 10px 8px;
+    font-size: 14px;
+  }
+  .site-footer .site-signin-note,
+  .mobile-nav .site-signin-note {
+    padding-inline: 6px 7px;
+    font-size: 11px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .desktop-nav > a::after, .site-signin svg { transition: none; }
