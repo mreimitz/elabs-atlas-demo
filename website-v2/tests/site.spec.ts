@@ -1,23 +1,32 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
-test("the hero studio canvas shows the camera qualification chart and respects motion preferences", async ({ page }) => {
+test("the hero studio canvas shows a living readiness document and respects motion preferences", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/welcome/v2/");
   const studio = page.locator(".hero-studio");
   await expect(studio).toBeVisible();
   await expect(page.getByText("Atlas by Elabs AI · Open-source MCP workspace")).toBeVisible();
-  await expect(studio.getByRole("table", { name: "Thermal qualification heat map, revision 2" })).toBeVisible();
-  await expect(studio).toContainText("Report · synced v2");
-  await expect(studio).toContainText("Story · synced v2");
-  await expect(studio).toContainText('claude → atlas.publish("camera-qualification")');
+  await expect(studio.getByText("Atlas Studio")).toBeVisible();
+  await expect(studio.getByText("first-light / readiness-report")).toBeVisible();
+  await expect(studio.getByText("Document · v2")).toBeVisible();
+  await expect(studio.getByRole("heading", { name: "2-second exposure qualifies" })).toBeVisible();
+  await expect(studio.getByText("DIAGRAM · LIVE")).toBeVisible();
+  await expect(studio.getByText("CHART · LIVE")).toBeVisible();
+  await expect(studio.getByText("Quality gate")).toBeVisible();
+  await expect(studio.getByText("5/5")).toBeVisible();
+  await expect(studio).toContainText('claude → atlas.publish("readiness-report")');
+  await expect(studio).toContainText("Diagram · Chart · Story synced");
   await expect(studio.getByText("One shared asset. Many reusable views.")).toBeVisible();
+  await expect(studio.getByRole("table", { name: "Thermal qualification heat map, revision 2" })).toHaveCount(0);
   const windowEl = studio.locator(".hero-studio-window");
   await expect.poll(() => windowEl.evaluate(element => getComputedStyle(element).animationName)).toContain("hero-studio-float");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect.poll(() => windowEl.evaluate(element => getComputedStyle(element).animationName)).toBe("none");
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(studio.getByRole("table", { name: "Thermal qualification heat map, revision 2" })).toBeVisible();
+  await expect(studio.getByRole("heading", { name: "2-second exposure qualifies" })).toBeVisible();
+  await expect(studio.getByText("Quality gate")).toBeVisible();
+  await expect(studio.getByText("5/5")).toBeVisible();
 });
 
 test("the examples workflow film plays, seeks, pauses and respects motion preferences", async ({ page }) => {
