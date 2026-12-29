@@ -29,7 +29,7 @@ p { margin-top: auto; font-size: 31px; font-weight: 560; line-height: 1.25; lett
 aside { display: grid; place-items: center; padding: 26px; background-color: var(--primary);
   background-image: linear-gradient(90deg, #0000000f 1px, transparent 1px), linear-gradient(#0000000f 1px, transparent 1px); background-size: 30px 30px; }
 aside svg { width: 100%; height: auto; }
-</style><main><div class="mark">${mark.replace(/<\?xml[^>]*>/, "")}</div><h1>Atlas<span>by Elabs AI</span></h1><p>The open-source MCP workspace for<br>diagrams, charts, documents and stories</p></main><aside>${blueprint}</aside>`;
+</style><main><div class="mark">${mark.replace(/<\?xml[^>]*>/, "")}</div><h1>Atlas<span>by Elabs AI</span></h1><p>The open-source MCP workspace for<br>every asset your AI makes</p></main><aside>${blueprint}</aside>`;
 
 const browser = await chromium.launch({ executablePath: process.env.ATLAS_CHROMIUM || undefined });
 try {

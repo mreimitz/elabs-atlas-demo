@@ -3,7 +3,8 @@ import { atlasRelease, links } from "./content";
 import { faq, type FaqItem } from "./faq";
 import { heatMap, icons, sheetArt, sheetBody, sheetSize } from "./fable-art";
 import { FableStage } from "./FableStage";
-import { assetExamples, type AssetKind } from "./asset-source";
+import { assetExamples, assetKindLabel, type AssetKind } from "./asset-source";
+import { AssetShowcase, NativePreview } from "./AssetShowcase";
 import { CopyButton } from "./CopyButton";
 import { firstPrompt, localStart, mcpAdd } from "./quickstart";
 
@@ -256,19 +257,19 @@ function Files() {
     <div className="wrap" id="themes">
       <div className="files-top">
         <h2 id="files-heading">Your assets stay yours.</h2>
-        <p className="lede">Diagrams, charts, documents and stories live on your own server, under Apache 2.0. The source is readable, diffable and exportable, and it stays yours when you swap assistants. Each asset can reference the others. Documents and stories are in {atlasRelease.version}. A new API key lists core tools first; enable the charts and stories groups with tools_enable.</p>
+        <p className="lede">The assets stay yours, on your own server, under Apache 2.0. The source is readable, diffable and exportable, and it stays yours when you swap assistants. Each asset can reference the others. Diagrams and documents use the core tools in {atlasRelease.version}. Enable charts, stories and whiteboards with tools_enable. Tables, linked tables, workbooks and forms are on the roadmap and are marked as planned.</p>
       </div>
       <div className="kinds" role="tablist" aria-label="Asset kind">
-        {(Object.keys(assetExamples) as AssetKind[]).map(item => <button key={item} type="button" role="tab" aria-selected={kind === item} onClick={() => setKind(item)}><span dangerouslySetInnerHTML={{ __html: icons[item] }} />{item[0].toUpperCase() + item.slice(1)}</button>)}
+        {(Object.keys(assetExamples) as AssetKind[]).map(item => <button key={item} type="button" role="tab" aria-selected={kind === item} data-planned={item === "table" || item === "linked" || item === "form" ? "true" : undefined} onClick={() => setKind(item)}><span dangerouslySetInnerHTML={{ __html: icons[item] }} />{assetKindLabel[item]}{(item === "table" || item === "linked" || item === "form") ? " · planned" : ""}</button>)}
       </div>
       <div className="viewer">
         <pre tabIndex={0}><span className="file"><span dangerouslySetInnerHTML={{ __html: icons.file }} />{example.file}</span><span dangerouslySetInnerHTML={{ __html: highlight(example.source) }} /></pre>
         <div className="pv">
-          <img src={example.preview} alt={example.previewAlt} />
+          {example.preview ? <img src={example.preview} alt={example.previewAlt} /> : <NativePreview kind={example.kind === "linked" ? "linked" : example.kind === "form" ? "form" : "table"} />}
         </div>
       </div>
       <div className="under">
-        <p><b>Take it with you.</b> {example.origin} Download structured source such as YAML or Markdown. Export published views as self-contained HTML, SVG or PNG.</p>
+        <p><b>Take it with you.</b> {example.origin}{(example.kind === "table" || example.kind === "linked" || example.kind === "form") ? " This source is a roadmap format example, not an asset you can create in 0.1.0-rc.5." : " Download structured source such as YAML or Markdown. Export published views as self-contained HTML, SVG or PNG."}</p>
         <div className="theme"><span>One theme.<br />Every sheet follows.</span><div role="group" aria-label="Organisation theme">
           {themes.map((item, index) => <button key={item[0]} type="button" style={{ ["--c" as string]: item[1] }} aria-pressed={theme === index} aria-label={`${item[0]} theme`} onClick={() => setTheme(index)} />)}
         </div></div>
@@ -289,7 +290,7 @@ function TeamBand() {
         <li><b>Review</b><span>Propose a change, review it, and publish a specific revision. Ordinary asset approval is permission-dependent.</span></li>
         <li><b>Publish</b><span>Published views keep their history. Live views follow the source. Saved views keep their revision until an editor refreshes them.</span></li>
         <li><b>Permissions</b><span>A personal API key acts with its owner's access. Folder rights decide what a person, and so a connected assistant, can read.</span></li>
-        <li><b>Shared themes</b><span>The organisation theme, fonts and logo apply across diagrams, documents and stories.</span></li>
+        <li><b>Shared themes</b><span>The organisation theme, fonts and logo apply across the assets the workspace renders.</span></li>
       </ul>
       <div className="gov" id="security">
         <h3>Security and governance</h3>
@@ -349,10 +350,10 @@ export function FableHome() {
         <div className="hero-top">
           <div>
             <h1 id="hero-title">Made in chat.<br />Lives in Atlas<span className="dot" aria-hidden="true" /></h1>
-            <p className="category">Open-source MCP workspace for AI diagrams, charts and docs</p>
+            <p className="category">Open-source MCP workspace for every asset your AI makes</p>
           </div>
           <div>
-            <p className="lede">Your assistant draws the diagram, charts the data and writes the report. Atlas keeps those assets yours, on your own server, under Apache 2.0. The source is readable, diffable and exportable, and the work stays yours when you swap assistants.</p>
+            <p className="lede">Your assistant can draw the diagram, chart the data, write the document, illustrate the mechanism and present the story. Atlas keeps those assets yours, on your own server, under Apache 2.0. The source is readable, diffable and exportable, and the work stays yours when you swap assistants.</p>
             <div className="cta">
               <a className="btn" href={links.getStarted} data-track="cta_get_started" data-track-label="hero"><i className="led" />Run Atlas locally</a>
               <a className="link" href={links.examples} data-track="cta_examples" data-track-label="hero">Browse examples</a>
@@ -363,6 +364,7 @@ export function FableHome() {
         <FableStage />
       </div>
     </section>
+    <AssetShowcase />
     <Graveyard />
     <Mechanism />
     <Guest />

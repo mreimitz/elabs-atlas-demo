@@ -1,0 +1,20 @@
+workbook: 1
+title: Orders and suppliers
+lists:
+  status: { options: [Open, Delivered] }
+tables:
+  suppliers:
+    table: 1
+    title: Suppliers
+    one: supplier
+    columns: [{ key: name, label: Supplier, type: text }]
+    views: [{ id: all, name: All suppliers, kind: grid }]
+  orders:
+    table: 1
+    title: Orders
+    one: order
+    columns:
+      - { key: no, label: Order, type: text }
+      - { key: supplier, label: Supplier, type: link, table: ws/<suppliers> }
+      - { key: status, label: Status, type: choice, list: status }
+    views: [{ id: all, name: All orders, kind: grid }]

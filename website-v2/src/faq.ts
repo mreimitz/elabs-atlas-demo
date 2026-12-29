@@ -13,7 +13,7 @@ export const faq: FaqItem[] = [
   {
     id: "faq-what-is-atlas",
     question: "What is Atlas?",
-    answer: "Atlas by Elabs AI is an open-source, self-hosted workspace. People and MCP-compatible AI assistants create, edit, share, review and publish diagrams, charts, illustrations, whiteboards, documents and stories. Atlas does not call a model and does not need a model API key.",
+    answer: "Atlas by Elabs AI is an open-source, self-hosted workspace. People and MCP-compatible AI assistants create, edit, share, review and publish diagrams, charts, illustrations, whiteboards, documents and stories. User tables, linked tables, workbooks, forms and polls, and design systems as folder assets are on the Atlas roadmap and are not available in this release. Atlas does not call a model and does not need a model API key.",
   },
   {
     id: "faq-assistants",

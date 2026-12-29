@@ -1,0 +1,11 @@
+form: 1
+title: Report an open point
+intro: We read every point before Monday.
+table: ws/<table id>
+questions: [point, area, supplier]
+required: [point]
+names: { supplier: fixed }
+after: own
+once: true
+hideNames: false
+closes: 2027-01-31

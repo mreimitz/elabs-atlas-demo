@@ -2,9 +2,22 @@ import heatGrid from "./asset-source/heat-grid.yaml?raw";
 import coldChain from "./asset-source/cold-chain.yaml?raw";
 import whitepaper from "./asset-source/whitepaper.md?raw";
 import demoStory from "./asset-source/demo-story.story.md?raw";
+import ordersTable from "./asset-source/orders-table.yaml?raw";
+import linkedOrders from "./asset-source/linked-orders.yaml?raw";
+import openPointForm from "./asset-source/open-point-form.yaml?raw";
 import { BASE } from "./base";
 
-export type AssetKind = "chart" | "document" | "story" | "diagram";
+export type AssetKind = "chart" | "document" | "story" | "diagram" | "table" | "linked" | "form";
+
+export const assetKindLabel: Record<AssetKind, string> = {
+  chart: "Chart",
+  document: "Document",
+  story: "Story",
+  diagram: "Diagram",
+  table: "Table",
+  linked: "Linked table",
+  form: "Form",
+};
 
 export type AssetExample = {
   kind: AssetKind;
@@ -48,5 +61,29 @@ export const assetExamples: Record<AssetKind, AssetExample> = {
     preview: `${BASE}assets/gallery/diagrams/cold-chain.webp`,
     previewAlt: "Atlas architecture diagram of a fictional cold-chain process from sensor to release decision.",
     origin: "Gallery diagram example, native Atlas viewer output.",
+  },
+  table: {
+    kind: "table",
+    file: "orders-table.yaml",
+    source: ordersTable,
+    preview: "",
+    previewAlt: "Native preview of the documented table format.",
+    origin: "Planned user table. Format example only. Not available in 0.1.0-rc.5.",
+  },
+  linked: {
+    kind: "linked",
+    file: "linked-orders.yaml",
+    source: linkedOrders,
+    preview: "",
+    previewAlt: "Native preview of a documented link column.",
+    origin: "Planned linked table. Format example of a link column. Not available in 0.1.0-rc.5.",
+  },
+  form: {
+    kind: "form",
+    file: "open-point-form.yaml",
+    source: openPointForm,
+    preview: "",
+    previewAlt: "Native preview of the documented form format.",
+    origin: "Planned form. DG-590 Forms and polls is still planned. Not available in 0.1.0-rc.5.",
   },
 };

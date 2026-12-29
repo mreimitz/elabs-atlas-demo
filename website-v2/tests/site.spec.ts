@@ -282,9 +282,10 @@ test("examples page fits mobile and links to the table preview", async ({ page }
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.keyboard.press("Escape");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
-  await page.getByRole("link", { name: "View table preview" }).click();
+  await page.getByRole("link", { name: "View planned table preview" }).click();
   await expect(page).toHaveURL(/\/examples\/\?asset=tables#assets$/);
-  await expect(page.getByRole("tab", { name: /Tables In development/ })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("tab", { name: /Tables/ })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("tab", { name: /Tables/ })).toContainText("On the roadmap");
 });
 
 test("direct examples and type filters help visitors find reusable assets", async ({ page }) => {
@@ -515,7 +516,7 @@ test("each page is described for search engines and AI assistants in its HTML", 
   type Entry = { "@type": string; [key: string]: unknown };
   const version = /version: "([^"]+)"/.exec(readFileSync(new URL("../src/content.ts", import.meta.url), "utf8"))![1];
   for (const [route, title, types] of [
-    ["/welcome/v2/", "Atlas by Elabs AI — Open-Source MCP Workspace for AI Diagrams, Charts &amp; Docs", ["SoftwareApplication", "Organization", "FAQPage"]],
+    ["/welcome/v2/", "Atlas by Elabs AI — Open-Source MCP Workspace for Every Asset Your AI Makes", ["SoftwareApplication", "Organization", "FAQPage"]],
     ["/welcome/v2/examples/", "", ["WebPage", "Organization", "BreadcrumbList"]],
     ["/welcome/v2/get-started/", "", ["WebPage", "Organization", "BreadcrumbList"]],
   ] as const) {
@@ -545,7 +546,7 @@ test("the homepage names the category under the headline", async ({ page }) => {
   await page.goto("/welcome/v2/");
   const heading = page.getByRole("heading", { level: 1 });
   await expect(heading).toHaveText(/Made in chat\.\s*Lives in Atlas\.?/);
-  await expect(page.locator(".category")).toHaveText("Open-source MCP workspace for AI diagrams, charts and docs");
+  await expect(page.locator(".category")).toHaveText("Open-source MCP workspace for every asset your AI makes");
   const headingBox = await heading.boundingBox();
   const categoryBox = await page.locator(".category").boundingBox();
   expect(categoryBox!.y).toBeGreaterThan(headingBox!.y);
@@ -584,6 +585,20 @@ test("the three v2 pages share the homepage header shell", async ({ page }) => {
   }
   expect(home.font.toLowerCase()).toContain("archivo");
   expect(home.signinRadius).toBe("6px");
+});
+
+test("the homepage showcase renders every asset tile", async ({ page }) => {
+  await page.goto("/welcome/v2/");
+  for (const id of ["diagram", "chart", "document", "illustration", "story", "whiteboard", "table", "linked-table", "workbook", "form", "design-system"]) {
+    await expect(page.locator(`[data-asset-tile="${id}"]`)).toBeVisible();
+  }
+  for (const id of ["table", "linked-table", "workbook", "form", "design-system"]) {
+    await expect(page.locator(`[data-asset-tile="${id}"]`)).toHaveAttribute("data-planned", "true");
+    await expect(page.locator(`[data-asset-tile="${id}"]`)).toContainText("On the roadmap");
+  }
+  await expect(page.locator("#get-started")).not.toContainText(/tables|forms and polls|workbooks/i);
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 
 test("v2 pages are marked noindex until promotion", async ({ request }) => {

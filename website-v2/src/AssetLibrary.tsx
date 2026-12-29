@@ -15,7 +15,7 @@ type GalleryExample = Example & { src?: string; compactSrc?: string };
 
 const libraryCopy: Record<string, { title: string; description: string }> = {
   illustrations: { title: "Show how things work.", description: "Explore exploded technical assemblies and parts with structured, editable source and a shared visual style." },
-  whiteboards: { title: "Bring the evidence together.", description: "Arrange your existing charts, diagrams, documents and stories beside working notes and decisions." },
+  whiteboards: { title: "Bring the evidence together.", description: "Arrange your existing diagrams, charts, documents, illustrations and stories beside working notes and decisions." },
   images: { title: "Give your visuals a home.", description: "Keep the source imagery in Atlas with descriptive metadata and reuse it in stories, documents and whiteboards." },
 };
 
@@ -106,7 +106,7 @@ export function AssetLibrary() {
     <h2 id="asset-heading" className="atlas-gallery-sr">Visual asset examples</h2>
     <Tabs value={activeKind} onValueChange={setActiveKind} className="atlas-asset-tabs">
       <TabsList ref={tabStrip} variant="underline" className="atlas-asset-index" aria-label="Asset types">
-        {assetKinds.map(kind => <TabsTrigger key={kind.id} value={kind.id} className={`atlas-asset-index-tab${kind.preview ? " atlas-asset-index-preview" : ""}`}><kind.icon size={19} /><span>{kind.name}</span>{kind.preview && <Badge variant="outline">In development</Badge>}</TabsTrigger>)}
+        {assetKinds.map(kind => <TabsTrigger key={kind.id} value={kind.id} className={`atlas-asset-index-tab${kind.preview ? " atlas-asset-index-preview" : ""}`}><kind.icon size={19} /><span>{kind.name}</span>{kind.preview && <Badge variant="outline">On the roadmap</Badge>}</TabsTrigger>)}
       </TabsList>
       {assetKinds.map(kind => {
         const Gallery = expandedGalleries[kind.id as keyof typeof expandedGalleries];

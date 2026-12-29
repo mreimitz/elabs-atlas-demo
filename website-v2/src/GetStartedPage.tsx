@@ -63,7 +63,7 @@ export function GetStartedPage() {
           <div className="start-hero-copy">
             <div className="start-release-tag"><span className="start-status-dot" /> Release candidate <a href={links.release}>{releaseVersion}</a></div>
             <h1 id="start-title">Create your first<br className="start-break" /> Atlas asset.</h1>
-            <p>Set up a workspace you control, connect a compatible AI assistant, and make something you can inspect, edit and keep.</p>
+            <p>Set up a workspace you control, connect a compatible AI assistant, and make an asset you can inspect, edit and keep. The first prompt makes a diagram with the core tools. Charts, stories, whiteboards and illustrations need their tool groups.</p>
             <div className="start-hero-actions">
               <Button asChild size="lg"><a href="#local">Start with Docker Desktop <ArrowDown size={19} /></a></Button>
               <a className="start-text-link" href={returnHref}>{recipe ? `Return to ${recipe.title}` : "Explore examples"} <ArrowUpRight size={17} /></a>
@@ -150,7 +150,7 @@ export function GetStartedPage() {
 
             <article id="first-asset" className="start-step">
               <div className="start-step-heading"><span className="start-step-icon"><GitBranch size={24} /></span><div><span>Step 3</span><h2>Make one asset that stays yours.</h2></div></div>
-              <p>With your client connected, paste this simple prompt into the assistant. It uses a core diagram tool instead of depending on extra asset types.</p>
+              <p>With your client connected, paste this simple prompt into the assistant. It uses a core diagram tool. After that, ask for a chart, document, story, illustration or whiteboard once the matching tool group is enabled.</p>
               <Copyable text={firstPrompt} label="Copy first asset prompt" variant="prompt" />
               <div className="start-expected">
                 <div><strong>Expected structure</strong><small>Illustration of the requested diagram</small></div>
@@ -187,7 +187,7 @@ export function GetStartedPage() {
             <div className="start-trust-intro">
               <div className="start-trust-row"><ShieldCheck size={23} /><div><h3>People, permissions and keys</h3><p>A personal key acts with its owner's access and allowed tool groups. Revoke a key when it is no longer needed. Ordinary asset approval is permission-dependent; design proposals require a person to approve in Atlas.</p></div></div>
               <div className="start-trust-row"><KeyRound size={23} /><div><h3>Data and the AI client</h3><p>Atlas does not call a model provider itself. A connected assistant can receive content its key is authorized to access. Its provider's handling of that content depends on your client and configuration.</p></div></div>
-              <div className="start-trust-row"><Link2 size={23} /><div><h3>Supported asset reuse</h3><p>Charts can be placed in documents, story slides and whiteboards in this release. Whiteboard tiles may show the latest or an approved version. Whiteboards cannot yet be placed inside documents or stories. Standalone tables are in development.</p></div></div>
+              <div className="start-trust-row"><Link2 size={23} /><div><h3>Supported asset reuse</h3><p>Charts can be placed in documents, story slides and whiteboards in this release. Whiteboard tiles may show the latest or an approved version. Whiteboards cannot yet be placed inside documents or stories. Illustrations are drawn with the diagrams tool group. User tables, linked tables, workbooks, forms and polls are on the roadmap and are not part of this release.</p></div></div>
             </div>
             <div className="start-release-panel">
               <FileText size={26} /><h3>Release candidate, with documented limitations.</h3><p>The release notes report that complete production readiness has not been established. An edition needs its own compatibility and export checks. Operator restore and import do not support charts, stories and whiteboards. Recovering these requires a database restore.</p><div className="start-release-links"><a href={links.release}>Release notes and verification limits <ArrowUpRight size={16} /></a><a href={links.releaseManifest}>Release manifest <ArrowUpRight size={16} /></a><a href={links.apiKeys}>Personal API key contract <ArrowUpRight size={16} /></a><a href={links.policy}>Managed access policy <ArrowUpRight size={16} /></a></div>
