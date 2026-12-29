@@ -167,7 +167,7 @@ export function LedgeBand() {
   return <section id="artifacts" className="do-ledge-band" aria-labelledby="ledge-heading" data-theme-ink={theme}>
     <div className="do-ledge-copy">
       <h2 id="ledge-heading">Not a chart library. Not a wiki.</h2>
-      <p>Diagrams, charts, documents and stories. Each one is a file, and each can reference the others.</p>
+      <p>Diagrams, charts, documents, illustrations, stories and whiteboards. Each asset stays yours, and each can reference the others.</p>
     </div>
     <div className="do-ledge" id="themes">
       {ledge.map(item => <figure key={item.name} className={`do-ledge-item do-ledge-${item.shape}`} onMouseEnter={() => setOpen(item.name)} onMouseLeave={() => setOpen(null)}>

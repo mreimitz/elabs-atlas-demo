@@ -343,7 +343,7 @@ function TableExample({ example }: { example: TableExhibit }) {
   return <div className="artifact-table-stage" data-theme="light" aria-label={example.name + " table concept"}>
     <header className="artifact-table-heading">
       <div><span><Table2 size={16} aria-hidden="true"/> {example.name}</span><strong>{example.metric}<small>{example.metricLabel}</small></strong></div>
-      <span className="artifact-development-note">Standalone table · In development</span>
+      <span className="artifact-development-note">User table · On the roadmap</span>
     </header>
     <div className="artifact-table-toolbar">
       <div className="artifact-table-views" role="group" aria-label={example.name + " named views"}>
@@ -368,6 +368,6 @@ export function TableGallery() {
     <ExhibitSelector label="Table examples" exhibits={tableExamples} selected={selected} onSelect={setSelected}/>
     <div className="artifact-intro"><div><h3>{item.title}</h3><p>{item.description}</p></div></div>
     <TableExample key={selected} example={item}/>
-    <p className="artifact-table-note"><GitBranch size={17} aria-hidden="true"/> Explore the planned standalone table experience using named views, search and sort. This public simulation uses fictional data. Standalone tables are in development for the Atlas rc.5 deployment.</p>
+    <p className="artifact-table-note"><GitBranch size={17} aria-hidden="true"/> On the roadmap. This public simulation uses fictional data. User tables are not available in Atlas 0.1.0-rc.5.</p>
   </section>;
 }

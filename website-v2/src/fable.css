@@ -58,6 +58,14 @@
 .fable .hero-top { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(310px, .78fr); gap: clamp(24px, 4vw, 64px); align-items: end; padding: clamp(28px, 4.6vw, 60px) 0 clamp(28px, 3.4vw, 46px); }
 .fable h1 { font: 690 clamp(3.3rem, 9vw, 8.6rem)/.87 var(--disp); font-stretch: 79%; letter-spacing: -.047em; margin-left: -.04em; }
 .fable .category { margin-top: 18px; font: 500 15px/1.4 var(--mono); color: var(--graphite); max-width: 36em; }
+.fable .hero-range { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.fable .hero-range li { padding: 6px 10px; border-radius: 999px; background: #FDFCF9; color: #131518; box-shadow: inset 0 0 0 1px rgba(19, 21, 24, .16); font: 600 13px/1.2 var(--disp); }
+.fable .hero-range li.soon { background: #F4F3EF; }
+.fable .hero-range small { margin-left: 6px; font: 500 10px/1 var(--mono); color: #131518; }
+.fable .compose { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
+.fable .compose li { padding: 18px; background: var(--sheet); border-radius: 10px; box-shadow: var(--sh); }
+.fable .compose b { display: block; font: 650 18px/1.2 var(--disp); margin-bottom: 6px; }
+.fable .compose span { color: #3E434A; font-size: 15px; line-height: 1.45; }
 .fable h1 .dot { display: inline-block; width: .17em; height: .17em; margin-left: .035em; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 .028em var(--ink), 0 0 .5em .05em var(--accent); animation: fable-breathe 2.6s ease-in-out infinite; }
 @keyframes fable-breathe { 50% { box-shadow: 0 0 0 .028em var(--ink), 0 0 .9em .14em var(--accent); } }
 .fable .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 26px; }
@@ -313,10 +321,41 @@
 .fable .fine { margin-top: 22px; font-size: 15px; line-height: 1.5; color: #B6BAC0; max-width: 36em; }
 .fable .fine strong { color: #F2F1EC; font-weight: 600; }
 
-.fable .kinds { display: flex; flex-wrap: wrap; gap: 8px; margin-top: clamp(30px, 4vw, 52px); }
-.fable .kinds button { display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 18px 0 14px; border: 0; border-radius: 8px; background: rgba(19, 21, 24, .06); font-weight: 600; font-size: 16px; transition: background .2s; }
-.fable .kinds button[aria-selected="true"] { background: var(--ink); color: var(--sheet); }
-.fable .kinds button[aria-selected="true"] svg { color: var(--accent); }
+.fable .range { padding-top: clamp(36px, 5vw, 72px); }
+.fable .range-top { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 64px); align-items: end; }
+.fable .range h2 { font-size: clamp(2.2rem, 5vw, 4.4rem); }
+.fable .range-rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 72vw); gap: 14px; margin-top: 28px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x mandatory; }
+.fable .range-rail li { scroll-snap-align: start; }
+.fable .range-rail figure { margin: 0; background: var(--sheet); border-radius: 12px; overflow: hidden; box-shadow: var(--sh); min-height: 100%; }
+.fable .range-rail img, .fable .range-native { display: block; width: 100%; height: 188px; object-fit: contain; object-position: center; background: #E4E2DC; }
+.fable .range-native { padding: 16px; font: 500 12px/1.4 var(--mono); color: var(--ink); }
+.fable .range-native table { width: 100%; border-collapse: collapse; }
+.fable .range-native th, .fable .range-native td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--hair); }
+.fable .range-linked p { margin-top: 8px; }
+.fable .range-linked span, .fable .range-form label { display: block; margin-top: 4px; }
+.fable .range-form input { display: block; width: 100%; margin-top: 3px; border: 0; border-bottom: 1px solid var(--hair); background: transparent; font: inherit; }
+.fable .range-rail figcaption { display: grid; gap: 6px; padding: 14px 16px 16px; }
+.fable .range-rail b { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font: 650 18px/1.15 var(--disp); }
+.fable .range-rail span { color: var(--graphite); font-size: 14px; line-height: 1.4; }
+.fable .range-rail small { font: 500 11px/1.35 var(--mono); color: var(--graphite); }
+.fable .range-rail li.planned figure { background: #F4F3EF; box-shadow: inset 0 0 0 1px rgba(19, 21, 24, .22); }
+.fable .range-rail em { display: inline-block; padding: 3px 8px; border-radius: 999px; background: #131518; color: #FDFCF9; font: 500 10px/1.3 var(--mono); font-style: normal; letter-spacing: .02em; }
+.fable .scroll-hint { display: none; margin-top: 12px; font: 500 12px/1.4 var(--mono); color: #3E434A; }
+@media (max-width: 900px) {
+  .fable .scroll-hint { display: block; }
+}
+.fable .viewer-native { min-height: 440px; display: grid; place-items: center; font-size: 18px; }
+@media (min-width: 901px) {
+  .fable .range-rail { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-columns: unset; overflow: visible; }
+}
+.fable .kinds { display: flex; flex-wrap: nowrap; gap: 8px; margin-top: clamp(30px, 4vw, 52px); overflow-x: auto; padding-bottom: 4px; }
+.fable .kinds button { display: flex; align-items: center; gap: 8px; flex: none; height: 46px; padding: 0 16px 0 14px; border: 0; border-radius: 8px; background: #FDFCF9; color: #131518; box-shadow: inset 0 0 0 1px rgba(19, 21, 24, .18); font-weight: 600; font-size: 16px; white-space: nowrap; transition: background .15s, color .15s; }
+.fable .kinds button small { padding: 2px 6px; border-radius: 999px; background: #131518; color: #FDFCF9; font: 500 10px/1.2 var(--mono); }
+.fable .kinds button[aria-selected="true"] { background: #131518; color: #FDFCF9; box-shadow: none; }
+.fable .kinds button[aria-selected="true"] svg { color: #D4EE5A; }
+.fable .kinds button[aria-selected="true"] small { background: #D4EE5A; color: #131518; }
+.fable .kinds button[data-planned="true"] { background: #F4F3EF; color: #131518; }
+.fable .kinds button[data-planned="true"][aria-selected="true"] { background: #131518; color: #FDFCF9; }
 .fable .viewer { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.5fr); margin-top: 14px; border-radius: 12px; overflow: hidden; box-shadow: var(--sh); }
 .fable .viewer pre { margin: 0; padding: 20px 22px; background: #0F1114; color: #C9CCC6; font: 400 12.5px/1.8 var(--mono); white-space: pre; overflow: auto; min-height: 440px; max-height: 520px; }
 .fable .viewer pre b { color: var(--accent); font-weight: 400; }
@@ -371,7 +410,7 @@
 .fable .go .link { color: #F2F1EC; }
 
 @media (max-width: 900px) {
-  .fable .hero-top, .fable .grave, .fable .once-top, .fable .guest-top, .fable .files-top, .fable .doors, .fable .bound, .fable .viewer, .fable .go, .fable .faq dl, .fable .rig, .fable .stagebar, .fable .team-grid { grid-template-columns: 1fr; }
+  .fable .hero-top, .fable .range-top, .fable .grave, .fable .once-top, .fable .guest-top, .fable .files-top, .fable .doors, .fable .bound, .fable .viewer, .fable .go, .fable .faq dl, .fable .rig, .fable .stagebar, .fable .team-grid, .fable .compose { grid-template-columns: 1fr; }
   .fable .hero-top { align-items: start; }
   .fable .steps, .fable .plate { grid-template-columns: 1fr 1fr; }
   .fable .hist { margin: 14px 0 0; }

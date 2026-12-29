@@ -67,7 +67,7 @@ const llmsOrigin = origin ?? "https://atlas.elabs-ai.com";
 const llmsUrl = path => new URL(path, llmsOrigin).href;
 const llms = `# Atlas by Elabs AI
 
-> Atlas by Elabs AI is an open-source, self-hosted MCP workspace. People and compatible AI assistants create, share and reuse diagrams, charts, documents and stories. The assets stay yours when you switch clients.
+> Atlas by Elabs AI is an open-source, self-hosted MCP workspace for every asset your AI makes. People and compatible AI assistants create, share and reuse diagrams, charts, documents, illustrations, stories and whiteboards. The assets stay yours when you switch clients.
 
 Atlas is Apache 2.0 licensed. Release baseline: ${releaseVersion}. Atlas does not call a model and does not require a model API key. Compatible MCP clients use a static bearer header.
 
@@ -81,7 +81,11 @@ Atlas is Apache 2.0 licensed. Release baseline: ${releaseVersion}. Atlas does no
 
 ## Asset types
 
-Diagrams, charts, illustrations, whiteboards, documents and stories. Standalone tables are a development preview.
+Shipped in 0.1.0-rc.5: diagrams, charts, illustrations, whiteboards, documents and stories.
+
+## Planned
+
+On the Atlas roadmap, not available in 0.1.0-rc.5: tables, linked tables, workbooks, forms and design systems. A poll is a form with one question that shows totals.
 
 ## MCP
 

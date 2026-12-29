@@ -282,9 +282,10 @@ test("examples page fits mobile and links to the table preview", async ({ page }
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.keyboard.press("Escape");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
-  await page.getByRole("link", { name: "View table preview" }).click();
+  await page.getByRole("link", { name: "View planned table preview" }).click();
   await expect(page).toHaveURL(/\/examples\/\?asset=tables#assets$/);
-  await expect(page.getByRole("tab", { name: /Tables In development/ })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("tab", { name: /Tables/ })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("tab", { name: /Tables/ })).toContainText("On the roadmap");
 });
 
 test("direct examples and type filters help visitors find reusable assets", async ({ page }) => {
@@ -448,7 +449,7 @@ test("the homepage revision switch updates live views and leaves the saved board
   await band.getByRole("switch", { name: "Publish revision 7 of the chart" }).click();
   await expect(band.getByRole("switch", { name: "Publish revision 7 of the chart" })).toHaveAttribute("aria-checked", "true");
   await expect(band.getByText("30 runs").first()).toBeVisible();
-  await expect(band.getByText("Readiness report")).toBeVisible();
+  await expect(band.getByRole("heading", { name: "Readiness report" })).toBeVisible();
   await expect(band.getByText("saved at rev 6, one behind")).toBeVisible();
   await band.getByRole("button", { name: "Refresh to rev 7" }).click();
   await expect(band.getByText("saved at rev 7")).toBeVisible();
@@ -515,7 +516,7 @@ test("each page is described for search engines and AI assistants in its HTML", 
   type Entry = { "@type": string; [key: string]: unknown };
   const version = /version: "([^"]+)"/.exec(readFileSync(new URL("../src/content.ts", import.meta.url), "utf8"))![1];
   for (const [route, title, types] of [
-    ["/welcome/v2/", "Atlas by Elabs AI — Open-Source MCP Workspace for AI Diagrams, Charts &amp; Docs", ["SoftwareApplication", "Organization", "FAQPage"]],
+    ["/welcome/v2/", "Atlas by Elabs AI — Open-Source MCP Workspace for Every Asset Your AI Makes", ["SoftwareApplication", "Organization", "FAQPage"]],
     ["/welcome/v2/examples/", "", ["WebPage", "Organization", "BreadcrumbList"]],
     ["/welcome/v2/get-started/", "", ["WebPage", "Organization", "BreadcrumbList"]],
   ] as const) {
@@ -545,7 +546,7 @@ test("the homepage names the category under the headline", async ({ page }) => {
   await page.goto("/welcome/v2/");
   const heading = page.getByRole("heading", { level: 1 });
   await expect(heading).toHaveText(/Made in chat\.\s*Lives in Atlas\.?/);
-  await expect(page.locator(".category")).toHaveText("Open-source MCP workspace for AI diagrams, charts and docs");
+  await expect(page.locator(".category")).toHaveText("Open-source MCP workspace for every asset your AI makes");
   const headingBox = await heading.boundingBox();
   const categoryBox = await page.locator(".category").boundingBox();
   expect(categoryBox!.y).toBeGreaterThan(headingBox!.y);
@@ -584,6 +585,65 @@ test("the three v2 pages share the homepage header shell", async ({ page }) => {
   }
   expect(home.font.toLowerCase()).toContain("archivo");
   expect(home.signinRadius).toBe("6px");
+});
+
+test("the homepage showcase renders every asset tile", async ({ page }) => {
+  await page.goto("/welcome/v2/");
+  for (const id of ["diagram", "chart", "document", "illustration", "story", "whiteboard", "table", "linked-table", "workbook", "form", "design-system"]) {
+    await expect(page.locator(`[data-asset-tile="${id}"]`)).toBeVisible();
+  }
+  for (const id of ["table", "linked-table", "workbook", "form", "design-system"]) {
+    await expect(page.locator(`[data-asset-tile="${id}"]`)).toHaveAttribute("data-planned", "true");
+    await expect(page.locator(`[data-asset-tile="${id}"]`)).toContainText("On the roadmap");
+  }
+  await expect(page.locator("main")).not.toContainText(/DG-\d+|lookups|rollups|tools_enable/);
+  await expect(page.locator("#get-started")).not.toContainText(/tables|forms|workbooks/i);
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
+test("the homepage follows the asset-family spine", async ({ page }) => {
+  await page.goto("/welcome/v2/");
+  const order = await page.locator("main section").evaluateAll(sections => sections.map(section => section.id || section.getAttribute("aria-labelledby") || section.className));
+  expect(order.indexOf("asset-range")).toBeGreaterThan(order.findIndex(id => String(id).includes("graveyard")));
+  await expect(page.locator("#connect")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "You own the assets." })).toBeVisible();
+  await expect(page.locator(".hero-range")).toContainText("Whiteboards");
+  await expect(page.locator(".hero-range")).toContainText("On the roadmap");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator(".hero-range")).toBeVisible();
+  const rangeBox = await page.locator(".hero-range").boundingBox();
+  expect(rangeBox!.y + rangeBox!.height).toBeLessThan(844);
+});
+
+test("each asset viewer tab has a visible non-empty label", async ({ page }) => {
+  await page.goto("/welcome/v2/");
+  await expect(page.locator("#artifacts")).not.toContainText(/tools_enable|core tools/i);
+  const tabs = page.locator(".kinds [role=tab]");
+  await expect(tabs).toHaveCount(7);
+  for (const tab of await tabs.all()) {
+    await expect(tab).toBeVisible();
+    const label = (await tab.innerText()).replace(/\s+/g, " ").trim();
+    expect(label.length).toBeGreaterThan(0);
+    await tab.click();
+    await expect(tab).toHaveAttribute("aria-selected", "true");
+    await page.waitForTimeout(200);
+    const contrast = await tab.evaluate(element => {
+      const style = getComputedStyle(element);
+      const parse = (value: string) => value.match(/[\d.]+/g)!.map(Number);
+      const lum = ([r, g, b]: number[]) => {
+        const channel = (part: number) => {
+          const value = part / 255;
+          return value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+        };
+        return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+      };
+      const lighter = Math.max(lum(parse(style.color)), lum(parse(style.backgroundColor)));
+      const darker = Math.min(lum(parse(style.color)), lum(parse(style.backgroundColor)));
+      return (lighter + 0.05) / (darker + 0.05);
+    });
+    expect(contrast, label).toBeGreaterThanOrEqual(4.5);
+  }
 });
 
 test("v2 pages are marked noindex until promotion", async ({ request }) => {

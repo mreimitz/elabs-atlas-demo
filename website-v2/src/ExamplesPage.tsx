@@ -34,7 +34,7 @@ const families: { id: Family; label: string; kinds: string[]; terms?: string[] }
   { id: "image", label: "Images", kinds: ["Image"], terms: ["image", "images", "photo", "photos"] },
   { id: "workspace", label: "Workspace", kinds: ["Component", "Catalog entry", "Project", "Product"] },
   { id: "design", label: "Designs", kinds: ["Theme", "Document design", "Story design"] },
-  { id: "tables", label: "Tables (in development)", kinds: [] },
+  { id: "tables", label: "Tables (on the roadmap)", kinds: [] },
 ];
 
 const paths = [
@@ -337,7 +337,7 @@ export function ExamplesPage() {
         <DraftingSheet />
         <div>
           <h1 id="guide-title">What will you make next?</h1>
-          <p>Explore Atlas-native chart and diagram renderings, open designed documents and stories, and try structured table use cases. Copy a prompt or follow a whole workflow.</p>
+          <p>Explore the assets Atlas ships today: diagrams, charts, illustrations, documents, stories and whiteboards. Tables, linked tables, workbooks, forms and design systems are on the roadmap. Copy a prompt or follow a whole workflow.</p>
         </div>
         <div className="guide-setup"><strong>New to Atlas?</strong><div><Button size="lg" asChild className="guide-starter-action"><a href={`${links.getStarted}#first-asset`}>Build your first asset <ArrowRight size={17} /></a></Button></div><p>Get connected and try a small example. <a href="#example-library">Jump to project recipes</a> or <a href="#shared-asset">take the First Light tour</a>.</p></div>
       </section>
@@ -372,12 +372,12 @@ export function ExamplesPage() {
         </div>}
 
         <div className="guide-result-heading">
-          <div><h2 id="library-heading">{filters.family === "tables" ? "Tables" : "Examples"}</h2><p className="example-results" role="status">{filters.family === "tables" ? "Concept preview · In development" : <>{filtered.length} {filtered.length === 1 ? "example" : "examples"}{activePath ? ` · ${activePath.title}` : ""}{filters.family !== "all" ? ` · ${families.find(family => family.id === filters.family)?.label}` : ""}</>}</p></div>
+          <div><h2 id="library-heading">{filters.family === "tables" ? "Tables" : "Examples"}</h2><p className="example-results" role="status">{filters.family === "tables" ? "On the roadmap · Not in this release" : <>{filtered.length} {filtered.length === 1 ? "example" : "examples"}{activePath ? ` · ${activePath.title}` : ""}{filters.family !== "all" ? ` · ${families.find(family => family.id === filters.family)?.label}` : ""}</>}</p></div>
           {hasFilters && <Button type="button" variant="outline" onClick={clearFilters} className="guide-clear">Clear filters</Button>}
         </div>
         {filters.family === "tables" ? <div className="guide-table-concept">
-          <div><span className="recipe-kind">In development</span><h3>Explore the standalone table concept</h3><p>Try sorting and filtering fictional First Light camera qualification records. Standalone tables are not part of the current release and this preview has no released recipe.</p></div>
-          <Button asChild><a href={`${links.examples}?asset=tables#assets`}>View table preview <ArrowRight size={17} /></a></Button>
+          <div><span className="recipe-kind">On the roadmap</span><h3>Explore the planned user table</h3><p>Try sorting and filtering fictional First Light camera qualification records. User tables are not part of 0.1.0-rc.5, and this preview has no released recipe.</p></div>
+          <Button asChild><a href={`${links.examples}?asset=tables#assets`}>View planned table preview <ArrowRight size={17} /></a></Button>
         </div> : filtered.length ? !hasFilters ? <div className="guide-example-groups">
           {paths.map(path => <section key={path.id} aria-labelledby={`guide-group-${path.id}`} className="guide-example-group">
             <div className="guide-group-heading"><div><h3 id={`guide-group-${path.id}`}>{path.project}</h3><p>{path.detail}</p></div><Button variant="outline" size="sm" onClick={() => chooseWorkflow(path.id)}>Follow workflow <ArrowRight size={16} /></Button></div>
@@ -385,7 +385,7 @@ export function ExamplesPage() {
           </section>)}
         </div> : <div className="guide-example-grid">{filtered.map(recipe => <RecipeCard key={recipe.id} recipe={recipe} openRecipe={openRecipe} />)}</div> : <div className="guide-empty"><Search size={30} aria-hidden="true" /><h3>No examples match your search.</h3><p>Try another asset type, topic or workflow.</p></div>}
 
-        {filters.family !== "tables" && <div className="guide-tables"><div><h3>Looking for standalone tables?</h3><p>Tables are in development. Explore the interactive concept preview.</p></div><Button variant="outline" asChild><a href={`${links.examples}?asset=tables#assets`}>View table preview <ArrowRight size={17} /></a></Button></div>}
+        {filters.family !== "tables" && <div className="guide-tables"><div><h3>Looking for user tables?</h3><p>Tables are on the roadmap and are not available in this release. The preview is marked as planned.</p></div><Button variant="outline" asChild><a href={`${links.examples}?asset=tables#assets`}>View planned table preview <ArrowRight size={17} /></a></Button></div>}
       </section>
 
       <MissionTour />

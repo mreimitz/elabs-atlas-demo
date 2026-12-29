@@ -1,6 +1,6 @@
 # Atlas by Elabs AI
 
-> Atlas by Elabs AI is an open-source, self-hosted MCP workspace. People and compatible AI assistants create, share and reuse diagrams, charts, documents and stories. Assets stay in Atlas when you switch clients.
+> Atlas by Elabs AI is an open-source, self-hosted MCP workspace for every asset your AI makes. People and compatible AI assistants create, share and reuse diagrams, charts, documents, illustrations, stories and whiteboards. Assets stay yours when you switch clients.
 
 Atlas is Apache 2.0 licensed. Release baseline: 0.1.0-rc.5. Atlas does not call a model and does not require a model API key. Compatible MCP clients use a static bearer header.
 
@@ -14,7 +14,11 @@ Atlas is Apache 2.0 licensed. Release baseline: 0.1.0-rc.5. Atlas does not call 
 
 ## Asset types
 
-Diagrams, charts, illustrations, whiteboards, documents and stories. Standalone tables are a development preview.
+Shipped in 0.1.0-rc.5: diagrams, charts, illustrations, whiteboards, documents and stories.
+
+## Planned
+
+On the Atlas roadmap, not available in 0.1.0-rc.5: tables, linked tables, workbooks, forms and design systems. A poll is a form with one question that shows totals.
 
 ## MCP
 

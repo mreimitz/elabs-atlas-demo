@@ -321,7 +321,7 @@ export function FableStage() {
     </div>
     <div className="stagebar">
       <ol className="steps">
-        {["Claude Code appends the hot-test row over MCP.", "The chart, the report and the story follow. Nobody re-exports anything.", "The chat closes. The assets stay yours.", "Mara picks up the diagram in the editor. Same workspace, same history."].map((text, index) =>
+        {["Claude Code appends the hot-test row over MCP.", "The chart, the report and the story follow. The same workspace also holds diagrams and the other asset types.", "The chat closes. The assets stay yours.", "Mara picks up the diagram in the editor. Same workspace, same history."].map((text, index) =>
           <li key={text} className={step > index + 1 || step > 4 ? "done" : step === index + 1 ? "on" : ""}><b>0{index + 1}</b>{text}</li>)}
       </ol>
       <div className="ctl">
@@ -332,6 +332,6 @@ export function FableStage() {
         <button type="button" className="replay" onClick={() => void play()}>Replay</button>
       </div>
     </div>
-    <p className="note">Sample workspace with fictional data, shown as a recorded sequence. Drag any sheet: the links hold.</p>
+    <p className="note">Sample workspace with fictional data. The desk shows a chart, a diagram, a document and a story linked together. Drag any sheet: the links hold.</p>
   </>;
 }

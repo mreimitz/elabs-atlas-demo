@@ -44,6 +44,9 @@ export const icons: Record<string, string> = {
   document: '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 1.5h5.5L11 4v8.5H3z"/><path d="M5 7h4M5 9.5h4"/></svg>',
   story: '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.2" y="2.5" width="11.6" height="7.5" rx="1"/><path d="M5 12.5h4"/></svg>',
   diagram: '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1" y="1.5" width="4.5" height="4" rx="1"/><rect x="8.5" y="8.5" width="4.5" height="4" rx="1"/><path d="M5.5 3.5h3a2 2 0 0 1 2 2v3"/></svg>',
+  table: '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="2" width="11" height="10" rx="1"/><path d="M1.5 5.5h11M5.5 5.5v6.5"/></svg>',
+  linked: '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1" y="2" width="5" height="4" rx="1"/><rect x="8" y="8" width="5" height="4" rx="1"/><path d="M6 4.5h2.2A1.8 1.8 0 0 1 10 6.3V8"/></svg>',
+  form: '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="1.5" width="10" height="11" rx="1"/><path d="M4.5 5h5M4.5 7.5h5M4.5 10h3"/></svg>',
   file: '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 1.5h5.5L11 4v8.5H3z"/><path d="M8.5 1.5V4H11"/></svg>',
 };
 

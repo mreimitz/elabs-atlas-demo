@@ -138,7 +138,7 @@ export function HeroDesk() {
     <div className="do-hero-top">
       <h1 id="hero-title">Made in chat.<br />Lives in Atlas.</h1>
       <div className="do-hero-side">
-        <p className="do-lead">Atlas is an open-source, self-hosted workspace where you and your AI assistant build diagrams, charts, documents and stories as real files. Change a source once and every live view follows.</p>
+        <p className="do-lead">Atlas is an open-source, self-hosted workspace where you and your AI assistant make the assets you own: diagrams, charts, documents, illustrations, stories and whiteboards. Change a source once and every live view follows.</p>
         <div className="do-hero-actions">
           <a className="do-solid" href={links.getStarted}>Run Atlas locally</a>
           <a className="do-text-link" href={links.examples}>Open the sample workspace</a>

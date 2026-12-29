@@ -3,7 +3,8 @@ import { atlasRelease, links } from "./content";
 import { faq, type FaqItem } from "./faq";
 import { heatMap, icons, sheetArt, sheetBody, sheetSize } from "./fable-art";
 import { FableStage } from "./FableStage";
-import { assetExamples, type AssetKind } from "./asset-source";
+import { assetExamples, assetKindLabel, type AssetKind } from "./asset-source";
+import { AssetShowcase, NativePreview } from "./AssetShowcase";
 import { CopyButton } from "./CopyButton";
 import { firstPrompt, localStart, mcpAdd } from "./quickstart";
 
@@ -60,17 +61,17 @@ function Graveyard() {
     timer = window.setTimeout(tick, 1500);
     return () => { observer.disconnect(); window.clearTimeout(timer); };
   }, []);
-  const buried = count < 1 ? "The chart, fresh in the chat." : `The chart is ${count} message${count > 1 ? "s" : ""} up.`;
+  const buried = count < 1 ? "The work, fresh in the chat." : `The work is ${count} message${count > 1 ? "s" : ""} up.`;
   return <section className="night band" aria-labelledby="graveyard-heading">
     <div className="wrap grave">
       <div>
-        <h2 id="graveyard-heading">Chat is where good work goes to die.</h2>
+        <h2 id="graveyard-heading">Chat keeps the thread. The assets get buried.</h2>
         <ul className="truths">
-          <li>The diagram your assistant drew on Tuesday is forty messages up.</li>
-          <li>The chart in the deck is a screenshot of last month’s numbers.</li>
-          <li>Your colleague uses a different assistant and never saw either.</li>
+          <li>The diagram, the chart and the report are forty messages up.</li>
+          <li>The story in the deck is a screenshot of last month’s numbers.</li>
+          <li>Your colleague uses a different assistant and never saw any of it.</li>
         </ul>
-        <p className="verdict">A screenshot is not a deliverable.</p>
+        <p className="verdict">A screenshot is not the asset.</p>
       </div>
       <div aria-hidden="true">
         <div className="thread"><ol ref={thread}>
@@ -120,9 +121,9 @@ function Mechanism() {
   return <section className="band" id="how-it-works" aria-labelledby="mechanism-heading">
     <div className="wrap">
       <div className="once-top">
-        <h2 id="mechanism-heading">Change it once.</h2>
+        <h2 id="mechanism-heading">Change one asset. The others follow.</h2>
         <div>
-          <p className="lede">Every asset in Atlas can reference another. Publish a change to a source and the live views that use it follow. Saved views keep their revision until you refresh them.</p>
+          <p className="lede">A chart can sit in a document, a diagram can open a story, and a whiteboard can hold the same assets. Publish the source once and the live views that use it follow. Saved views keep their revision until you refresh them.</p>
           <div className="fader">
             <span>rev 6<small>24 runs</small></span>
             <button type="button" role="switch" aria-checked={rev === 7} aria-label="Publish revision 7 of the chart" onClick={flip}><i /></button>
@@ -154,6 +155,12 @@ function Mechanism() {
           </div>
         </div>
       </div>
+      <ul className="compose" id="connect">
+        <li><b>Chart in a document</b><span>The readiness report shows the same chart. Change the chart and the live figure follows.</span></li>
+        <li><b>Diagram in a story</b><span>A story scene can open the diagram the team already maintains.</span></li>
+        <li><b>Table feeding a chart</b><span>On the roadmap: a chart reads the table, so one change reaches every view.</span></li>
+        <li><b>Form filling a table</b><span>On the roadmap: a form writes each answer into the table its owner keeps.</span></li>
+      </ul>
     </div>
   </section>;
 }
@@ -255,20 +262,21 @@ function Files() {
   return <section className="band" id="artifacts" aria-labelledby="files-heading">
     <div className="wrap" id="themes">
       <div className="files-top">
-        <h2 id="files-heading">Your assets stay yours.</h2>
-        <p className="lede">Diagrams, charts, documents and stories live on your own server, under Apache 2.0. The source is readable, diffable and exportable, and it stays yours when you swap assistants. Each asset can reference the others. Documents and stories are in {atlasRelease.version}. A new API key lists core tools first; enable the charts and stories groups with tools_enable.</p>
+        <h2 id="files-heading">You own the assets.</h2>
+        <p className="lede">They stay on your own server, under Apache 2.0. The source is readable, diffable and exportable, and the work stays yours when you swap assistants.</p>
       </div>
       <div className="kinds" role="tablist" aria-label="Asset kind">
-        {(Object.keys(assetExamples) as AssetKind[]).map(item => <button key={item} type="button" role="tab" aria-selected={kind === item} onClick={() => setKind(item)}><span dangerouslySetInnerHTML={{ __html: icons[item] }} />{item[0].toUpperCase() + item.slice(1)}</button>)}
+        {(Object.keys(assetExamples) as AssetKind[]).map(item => <button key={item} type="button" role="tab" aria-selected={kind === item} data-planned={item === "table" || item === "linked" || item === "form" ? "true" : undefined} onClick={() => setKind(item)}><span aria-hidden="true" dangerouslySetInnerHTML={{ __html: icons[item] }} /><span className="kind-label">{assetKindLabel[item]}</span>{(item === "table" || item === "linked" || item === "form") && <small>Planned</small>}</button>)}
       </div>
+      <p className="scroll-hint">Swipe sideways to see every asset type, including planned ones.</p>
       <div className="viewer">
         <pre tabIndex={0}><span className="file"><span dangerouslySetInnerHTML={{ __html: icons.file }} />{example.file}</span><span dangerouslySetInnerHTML={{ __html: highlight(example.source) }} /></pre>
         <div className="pv">
-          <img src={example.preview} alt={example.previewAlt} />
+          {example.preview ? <img src={example.preview} alt={example.previewAlt} /> : <NativePreview kind={example.kind === "linked" ? "linked" : example.kind === "form" ? "form" : "table"} />}
         </div>
       </div>
       <div className="under">
-        <p><b>Take it with you.</b> {example.origin} Download structured source such as YAML or Markdown. Export published views as self-contained HTML, SVG or PNG.</p>
+        <p><b>Take it with you.</b> {example.origin}{(example.kind === "table" || example.kind === "linked" || example.kind === "form") ? " This source is a roadmap format example, not an asset you can create in 0.1.0-rc.5." : " Download structured source such as YAML or Markdown. Export published views as self-contained HTML, SVG or PNG."}</p>
         <div className="theme"><span>One theme.<br />Every sheet follows.</span><div role="group" aria-label="Organisation theme">
           {themes.map((item, index) => <button key={item[0]} type="button" style={{ ["--c" as string]: item[1] }} aria-pressed={theme === index} aria-label={`${item[0]} theme`} onClick={() => setTheme(index)} />)}
         </div></div>
@@ -289,7 +297,7 @@ function TeamBand() {
         <li><b>Review</b><span>Propose a change, review it, and publish a specific revision. Ordinary asset approval is permission-dependent.</span></li>
         <li><b>Publish</b><span>Published views keep their history. Live views follow the source. Saved views keep their revision until an editor refreshes them.</span></li>
         <li><b>Permissions</b><span>A personal API key acts with its owner's access. Folder rights decide what a person, and so a connected assistant, can read.</span></li>
-        <li><b>Shared themes</b><span>The organisation theme, fonts and logo apply across diagrams, documents and stories.</span></li>
+        <li><b>Shared themes</b><span>The organisation theme, fonts and logo apply across the assets the workspace renders.</span></li>
       </ul>
       <div className="gov" id="security">
         <h3>Security and governance</h3>
@@ -349,10 +357,15 @@ export function FableHome() {
         <div className="hero-top">
           <div>
             <h1 id="hero-title">Made in chat.<br />Lives in Atlas<span className="dot" aria-hidden="true" /></h1>
-            <p className="category">Open-source MCP workspace for AI diagrams, charts and docs</p>
+            <p className="category">Open-source MCP workspace for every asset your AI makes</p>
+            <ul className="hero-range" aria-label="Asset types">
+              <li>Diagrams</li><li>Charts</li><li>Documents</li><li>Illustrations</li><li>Stories</li><li>Whiteboards</li>
+              <li className="soon">Tables <small>On the roadmap</small></li>
+              <li className="soon">Forms <small>On the roadmap</small></li>
+            </ul>
           </div>
           <div>
-            <p className="lede">Your assistant draws the diagram, charts the data and writes the report. Atlas keeps those assets yours, on your own server, under Apache 2.0. The source is readable, diffable and exportable, and the work stays yours when you swap assistants.</p>
+            <p className="lede">Your assistant makes the diagram, chart, document, illustration, story or whiteboard. Atlas keeps those assets yours, on your own server, under Apache 2.0, and they stay yours when you swap assistants.</p>
             <div className="cta">
               <a className="btn" href={links.getStarted} data-track="cta_get_started" data-track-label="hero"><i className="led" />Run Atlas locally</a>
               <a className="link" href={links.examples} data-track="cta_examples" data-track-label="hero">Browse examples</a>
@@ -364,9 +377,10 @@ export function FableHome() {
       </div>
     </section>
     <Graveyard />
+    <AssetShowcase />
     <Mechanism />
-    <Guest />
     <Files />
+    <Guest />
     <TeamBand />
     <FaqAndYours />
   </>;

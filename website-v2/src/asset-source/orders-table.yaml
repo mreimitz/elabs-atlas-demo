@@ -1,0 +1,9 @@
+table: 1
+title: Orders
+one: order
+about: Orders to suppliers.
+columns:
+  - { key: no, label: Order, type: text }
+  - { key: days, label: Days, type: number, unit: days, total: sum }
+  - { key: status, label: Status, type: choice, options: [Open, Delivered, Paid] }
+  - { key: owner, label: Owner, type: person }

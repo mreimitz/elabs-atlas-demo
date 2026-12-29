@@ -84,7 +84,7 @@ export const assetKinds: AssetKind[] = [
   {
     id: "tables", name: "Tables", icon: Table2, preview: true,
     title: "Make structured knowledge reusable.",
-    description: "Standalone tables are being developed for structured records, columns and views. This preview shows the direction using fictional First Light test data, with a sortable view built from the same component system.",
+    description: "User tables are on the Atlas roadmap and are not available in 0.1.0-rc.5. This preview shows the planned direction using fictional First Light test data.",
     uses: ["Standalone structured records", "Named views", "Shared knowledge workspace"],
     examples: [],
   },
@@ -102,7 +102,7 @@ export const assetKinds: AssetKind[] = [
   {
     id: "documents", name: "Documents", icon: FileText,
     title: "Build documents from living knowledge.",
-    description: "Write structured Markdown with a visual editor and organization-owned designs. Bring in existing diagrams, charts and illustrations using references, then publish a readable web document or designed pages.",
+    description: "Write structured Markdown with a visual editor and organization-owned designs. Bring in existing diagrams, charts, illustrations and other assets using references, then publish a readable web document or designed pages.",
     uses: ["Embedded figures", "Shared document links", "Whiteboard tiles"],
     examples: [
       { title: "Northwind platform", kind: "Document", image: "readme-reuse-document.png", alt: "A Northwind platform document with an embedded architecture diagram", detail: "A diagram from the library becomes a figure inside the report." },
