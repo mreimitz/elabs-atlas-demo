@@ -18,6 +18,11 @@
       "source": "/welcome/v2/get-started",
       "destination": "/welcome/v2/get-started/",
       "permanent": true
+    },
+    {
+      "source": "/welcome/v2/sites-mockup",
+      "destination": "/welcome/v2/sites-mockup/",
+      "permanent": false
     }
   ],
   "headers": [
@@ -60,6 +65,13 @@
     {
       "source": "/welcome/v2/get-started/:path*",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+    },
+    {
+      "source": "/welcome/v2/sites-mockup/",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" },
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
     }
   ]
 }
