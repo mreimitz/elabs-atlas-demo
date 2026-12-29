@@ -65,8 +65,8 @@ test("the mockup bar reaches every screen and the label stays in view", async ({
 test("the mockup bar keeps every screen on one line from a small laptop up", async ({ page }) => {
   await open(page, "dashboard");
   const bar = page.getByRole("navigation", { name: "Mockup screens" });
-  // One width inside each form of the bar, and the two widths where the form changes.
-  for (const width of [1024, 1100, 1200, 1280, 1360, 1440]) {
+  // The narrowest width of each of the bar's three forms, where it has least room, and one more of each.
+  for (const width of [1024, 1100, 1280, 1366, 1440, 1920]) {
     await page.setViewportSize({ width, height: 800 });
     await expect(page.getByTestId("mockup-label")).toBeVisible();
     await expect(bar.getByRole("link")).toHaveCount(8);

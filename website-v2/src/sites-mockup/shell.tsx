@@ -65,10 +65,12 @@ export function AssistantTag({ site, className }: { site: SiteId; className?: st
 }
 
 /**
- * The bar above the product. From 64rem it is one line, and every screen stays on it: below 85rem
- * the tabs drop their icons, and below 75rem the wordmark and the words "Reset demo" and "version"
- * give way too. Under 64rem the screens are a second line that scrolls sideways on a phone, and
- * the current screen is brought to its middle.
+ * The bar above the product. From 64rem it is one line, and every screen stays on it: below 90rem
+ * the tabs drop their icons, and below 80rem they sit closer and the wordmark and the words
+ * "Reset demo" and "version" give way too. Each form has room to spare for text about a tenth
+ * wider than the font's own widths, because browsers round letter widths differently. Under 64rem
+ * the screens are a second line that scrolls sideways on a phone, and the current screen is brought
+ * to its middle.
  */
 export function MockupBar({ route, bare = false }: { route: Route; bare?: boolean }) {
   const state = useMock();
@@ -100,7 +102,7 @@ export function MockupBar({ route, bare = false }: { route: Route; bare?: boolea
           }}
         >
           <RotateCcw className="size-3.5" aria-hidden="true" />
-          <span className="sr-only sm:not-sr-only lg:sr-only @min-[75rem]:not-sr-only">Reset demo</span>
+          <span className="sr-only sm:not-sr-only lg:sr-only xl:not-sr-only">Reset demo</span>
         </button>
       )}
       <button
@@ -122,7 +124,7 @@ export function MockupBar({ route, bare = false }: { route: Route; bare?: boolea
         </span>
         <a
           href={href("overview")}
-          className="hidden items-center gap-2 rounded-sm text-body font-medium focus-ring sm:flex lg:hidden @min-[75rem]:flex"
+          className="hidden items-center gap-2 rounded-sm text-body font-medium focus-ring sm:flex lg:hidden xl:flex"
         >
           Atlas Sites
         </a>
@@ -147,13 +149,13 @@ export function MockupBar({ route, bare = false }: { route: Route; bare?: boolea
                 key={tab.screen}
                 href={tabHref(tab, route)}
                 aria-current={current ? "page" : undefined}
-                className="mk-bar-tab inline-flex h-8 shrink-0 items-center gap-1.5 rounded-sm px-2.5 text-caption font-medium focus-ring"
+                className="mk-bar-tab inline-flex h-8 shrink-0 items-center gap-1.5 rounded-sm px-2.5 text-caption font-medium focus-ring lg:px-2 xl:px-2.5"
               >
-                <tab.icon className="hidden size-3.5 @min-[85rem]:block" aria-hidden="true" />
+                <tab.icon className="hidden size-3.5 @min-[90rem]:block" aria-hidden="true" />
                 {tab.label}
                 {tab.next ? (
                   <span className="rounded-sm border border-current px-1 text-[0.6875rem] leading-4">
-                    Next<span className="lg:sr-only @min-[75rem]:not-sr-only"> version</span>
+                    Next<span className="lg:sr-only xl:not-sr-only"> version</span>
                   </span>
                 ) : null}
               </a>
