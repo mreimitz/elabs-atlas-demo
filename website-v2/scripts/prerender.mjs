@@ -49,6 +49,7 @@ for (const page of pages) {
     '<meta name="twitter:card" content="summary_large_image" />',
     `<script type="application/ld+json">${graph}</script>`,
   ];
+  if (base.includes("/v2/")) metadata.push('<meta name="robots" content="noindex, nofollow" />');
   if (origin) {
     const url = new URL(page.route, origin).href;
     metadata.push(`<link rel="canonical" href="${escapeAttribute(url)}" />`);
@@ -62,8 +63,37 @@ for (const page of pages) {
   await writeFile(file, result);
 }
 
-const llms = await readFile(resolve(dist, "llms.txt"), "utf8");
-if (!llms.includes(`Release baseline: ${releaseVersion}.`)) throw new Error(`public/llms.txt must name release ${releaseVersion} (src/content.ts).`);
+const llmsOrigin = origin ?? "https://atlas.elabs-ai.com";
+const llmsUrl = path => new URL(path, llmsOrigin).href;
+const llms = `# Atlas by Elabs AI
+
+> Atlas by Elabs AI is an open-source, self-hosted MCP workspace. People and compatible AI assistants create, share and reuse diagrams, charts, documents and stories. The assets stay yours when you switch clients.
+
+Atlas is Apache 2.0 licensed. Release baseline: ${releaseVersion}. Atlas does not call a model and does not require a model API key. Compatible MCP clients use a static bearer header.
+
+## Canonical URLs
+
+- Home: ${llmsUrl(base)}
+- Examples: ${llmsUrl(`${base}examples/`)}
+- Get started: ${llmsUrl(`${base}get-started/`)}
+- Source: https://github.com/mreimitz/elabs-atlas
+- License: https://github.com/mreimitz/elabs-atlas/blob/main/LICENSE
+
+## Asset types
+
+Diagrams, charts, illustrations, whiteboards, documents and stories. Standalone tables are a development preview.
+
+## MCP
+
+Connect a compatible MCP client to a workspace URL with an API key. See ${llmsUrl(`${base}get-started/`)}
+
+## Optional
+
+- Examples and recipes: ${llmsUrl(`${base}examples/`)}
+- Sitemap: ${llmsUrl(`${base}sitemap.xml`)}
+`;
+if (!llms.includes(`Release baseline: ${releaseVersion}.`)) throw new Error(`llms.txt must name release ${releaseVersion} (src/content.ts).`);
+await writeFile(resolve(dist, "llms.txt"), llms);
 
 const robots = ["User-agent: *", "Allow: /"];
 if (origin) {

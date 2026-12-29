@@ -8,7 +8,17 @@ export const siteBase = "/welcome/v2/";
 
 export default defineConfig(({ isSsrBuild }) => ({
   base: siteBase,
-  plugins: [react(), tailwindcss()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    {
+      name: "atlas-font-base",
+      transform(code, id) {
+        if (!id.endsWith("fable.css")) return;
+        return code.replaceAll('url("/fonts/', `url("${siteBase}fonts/`);
+      },
+    },
+  ],
   publicDir: isSsrBuild ? false : "public",
   ssr: { noExternal: [/^@elabs-ai\//] },
   build: isSsrBuild ? {

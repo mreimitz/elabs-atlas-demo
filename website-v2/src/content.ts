@@ -26,6 +26,13 @@ export const links = {
   apiKeys: `${releasedDocs}/managed-api-keys.md`,
   policy: `${releasedDocs}/managed-policy.md`,
   edition: "https://github.com/mreimitz/elabs-atlas-demo",
+  threatModel: `${releasedDocs}/managed-threat-model.md`,
+  dataHandling: `${releasedDocs}/managed-data-handling.md`,
+  identity: `${releasedDocs}/managed-identity.md`,
+  security: `${repository}/blob/main/.github/SECURITY.md`,
+  releases: `${repository}/tree/main/docs/releases`,
+  watch: `${repository}/subscription`,
+  invite: `${repository}/issues/new?title=${encodeURIComponent("Request an invite to the hosted Atlas demo")}&body=${encodeURIComponent("Please invite me to the invitation-only Atlas demo at https://atlas.elabs-ai.com/.\n\nName:\nOrganisation:\nWhy I want access:\n")}`,
 };
 
 export const example = (file: string) => `${BASE}assets/examples/${file}`;

@@ -58,7 +58,8 @@ The existing workspace front page continues to require an invitation; the site l
 
 - `src/structured-data.ts` builds one JSON-LD graph per page at prerender: `SoftwareApplication`, `Organization` and `FAQPage` on the homepage; `WebPage`, `Organization` and `BreadcrumbList` on the other two. The version comes from `atlasRelease` in `src/content.ts`.
 - `src/faq.ts` is the only source of the questions, for the page and for the JSON-LD.
-- `public/llms.txt` is served at `/welcome/v2/llms.txt`. The build fails if it does not name the release in `atlasRelease`. The origin-root `/llms.txt` stays the live site's file at `/welcome/llms.txt`.
+- The prerender writes `llms.txt` from `siteBase` and `ATLAS_PUBLIC_SITE_URL`, so a later promotion to `/welcome/` needs no URL edits. The file is served at `/welcome/v2/llms.txt`. The origin-root `/llms.txt` stays the live site's file at `/welcome/llms.txt`.
+- Until promotion, every v2 page is marked `noindex, nofollow`. Canonical, `og:url` and JSON-LD `@id` already follow `siteBase`.
 - `public/assets/brand/og-card.png` (1200 × 630) is the share image of every page. Regenerate it with `node scripts/generate-og-card.mjs`.
 - `src/moved-links.ts` sends homepage links shared before the gallery, tour and workshop moved to the same place on `/examples/`.
 - The prerendered homepage stays under 90 KB; a browser test checks it.

@@ -1,0 +1,199 @@
+chart: 1
+title: Facilities demand peaks in the afternoon.
+form: heat-grid
+data:
+  columns:
+    - key: hour
+      label: Hour
+      type: text
+    - key: day
+      label: Weekday
+      type: text
+    - key: load
+      label: Load
+      type: number
+      unit: kW
+  rows:
+    - - "06"
+      - Mon
+      - 42
+    - - "08"
+      - Mon
+      - 50
+    - - "10"
+      - Mon
+      - 54
+    - - "12"
+      - Mon
+      - 82
+    - - "14"
+      - Mon
+      - 93
+    - - "16"
+      - Mon
+      - 74
+    - - "18"
+      - Mon
+      - 60
+    - - "20"
+      - Mon
+      - 48
+    - - "06"
+      - Tue
+      - 45
+    - - "08"
+      - Tue
+      - 53
+    - - "10"
+      - Tue
+      - 57
+    - - "12"
+      - Tue
+      - 74
+    - - "14"
+      - Tue
+      - 96
+    - - "16"
+      - Tue
+      - 77
+    - - "18"
+      - Tue
+      - 52
+    - - "20"
+      - Tue
+      - 51
+    - - "06"
+      - Wed
+      - 48
+    - - "08"
+      - Wed
+      - 45
+    - - "10"
+      - Wed
+      - 60
+    - - "12"
+      - Wed
+      - 77
+    - - "14"
+      - Wed
+      - 88
+    - - "16"
+      - Wed
+      - 80
+    - - "18"
+      - Wed
+      - 55
+    - - "20"
+      - Wed
+      - 43
+    - - "06"
+      - Thu
+      - 51
+    - - "08"
+      - Thu
+      - 48
+    - - "10"
+      - Thu
+      - 52
+    - - "12"
+      - Thu
+      - 80
+    - - "14"
+      - Thu
+      - 91
+    - - "16"
+      - Thu
+      - 72
+    - - "18"
+      - Thu
+      - 58
+    - - "20"
+      - Thu
+      - 46
+    - - "06"
+      - Fri
+      - 43
+    - - "08"
+      - Fri
+      - 51
+    - - "10"
+      - Fri
+      - 55
+    - - "12"
+      - Fri
+      - 72
+    - - "14"
+      - Fri
+      - 94
+    - - "16"
+      - Fri
+      - 75
+    - - "18"
+      - Fri
+      - 61
+    - - "20"
+      - Fri
+      - 49
+    - - "06"
+      - Sat
+      - 32
+    - - "08"
+      - Sat
+      - 29
+    - - "10"
+      - Sat
+      - 44
+    - - "12"
+      - Sat
+      - 61
+    - - "14"
+      - Sat
+      - 83
+    - - "16"
+      - Sat
+      - 64
+    - - "18"
+      - Sat
+      - 39
+    - - "20"
+      - Sat
+      - 38
+    - - "06"
+      - Sun
+      - 35
+    - - "08"
+      - Sun
+      - 32
+    - - "10"
+      - Sun
+      - 47
+    - - "12"
+      - Sun
+      - 64
+    - - "14"
+      - Sun
+      - 75
+    - - "16"
+      - Sun
+      - 67
+    - - "18"
+      - Sun
+      - 42
+    - - "20"
+      - Sun
+      - 30
+encoding:
+  x: hour
+  series: day
+  y: load
+text:
+  headline:
+    text: Facilities demand peaks in the afternoon.
+  subheader:
+    text: Simulated data-centre electricity load by weekday and time.
+  source:
+    text: "Source: fictional heat grid example."
+parts:
+  - id: chart
+    kind: chart
+    width: full
