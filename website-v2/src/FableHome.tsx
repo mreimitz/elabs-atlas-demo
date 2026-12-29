@@ -61,17 +61,17 @@ function Graveyard() {
     timer = window.setTimeout(tick, 1500);
     return () => { observer.disconnect(); window.clearTimeout(timer); };
   }, []);
-  const buried = count < 1 ? "The chart, fresh in the chat." : `The chart is ${count} message${count > 1 ? "s" : ""} up.`;
+  const buried = count < 1 ? "The work, fresh in the chat." : `The work is ${count} message${count > 1 ? "s" : ""} up.`;
   return <section className="night band" aria-labelledby="graveyard-heading">
     <div className="wrap grave">
       <div>
-        <h2 id="graveyard-heading">Chat is where good work goes to die.</h2>
+        <h2 id="graveyard-heading">Chat keeps the thread. The assets get buried.</h2>
         <ul className="truths">
-          <li>The diagram your assistant drew on Tuesday is forty messages up.</li>
-          <li>The chart in the deck is a screenshot of last month’s numbers.</li>
-          <li>Your colleague uses a different assistant and never saw either.</li>
+          <li>The diagram, the chart and the report are forty messages up.</li>
+          <li>The story in the deck is a screenshot of last month’s numbers.</li>
+          <li>Your colleague uses a different assistant and never saw any of it.</li>
         </ul>
-        <p className="verdict">A screenshot is not a deliverable.</p>
+        <p className="verdict">A screenshot is not the asset.</p>
       </div>
       <div aria-hidden="true">
         <div className="thread"><ol ref={thread}>
@@ -121,9 +121,9 @@ function Mechanism() {
   return <section className="band" id="how-it-works" aria-labelledby="mechanism-heading">
     <div className="wrap">
       <div className="once-top">
-        <h2 id="mechanism-heading">Change it once.</h2>
+        <h2 id="mechanism-heading">Change one asset. The others follow.</h2>
         <div>
-          <p className="lede">Every asset in Atlas can reference another. Publish a change to a source and the live views that use it follow. Saved views keep their revision until you refresh them.</p>
+          <p className="lede">A chart can sit in a document, a diagram can open a story, and a whiteboard can hold the same assets. Publish the source once and the live views that use it follow. Saved views keep their revision until you refresh them.</p>
           <div className="fader">
             <span>rev 6<small>24 runs</small></span>
             <button type="button" role="switch" aria-checked={rev === 7} aria-label="Publish revision 7 of the chart" onClick={flip}><i /></button>
@@ -155,6 +155,12 @@ function Mechanism() {
           </div>
         </div>
       </div>
+      <ul className="compose" id="connect">
+        <li><b>Chart in a document</b><span>The readiness report shows the same chart. Change the chart and the live figure follows.</span></li>
+        <li><b>Diagram in a story</b><span>A story scene can open the diagram the team already maintains.</span></li>
+        <li><b>Table feeding a chart</b><span>On the roadmap: a chart reads the table, so one change reaches every view.</span></li>
+        <li><b>Form filling a table</b><span>On the roadmap: a form writes each answer into the table its owner keeps.</span></li>
+      </ul>
     </div>
   </section>;
 }
@@ -256,8 +262,8 @@ function Files() {
   return <section className="band" id="artifacts" aria-labelledby="files-heading">
     <div className="wrap" id="themes">
       <div className="files-top">
-        <h2 id="files-heading">Your assets stay yours.</h2>
-        <p className="lede">The assets stay yours, on your own server, under Apache 2.0. The source is readable, diffable and exportable, and it stays yours when you swap assistants. Each asset can reference the others. Diagrams, charts, documents, illustrations, stories and whiteboards ship today. Tables, linked tables, workbooks, forms and polls, and design systems are on the roadmap.</p>
+        <h2 id="files-heading">You own the assets.</h2>
+        <p className="lede">They stay on your own server, under Apache 2.0. The source is readable, diffable and exportable, and the work stays yours when you swap assistants.</p>
       </div>
       <div className="kinds" role="tablist" aria-label="Asset kind">
         {(Object.keys(assetExamples) as AssetKind[]).map(item => <button key={item} type="button" role="tab" aria-selected={kind === item} data-planned={item === "table" || item === "linked" || item === "form" ? "true" : undefined} onClick={() => setKind(item)}><span aria-hidden="true" dangerouslySetInnerHTML={{ __html: icons[item] }} /><span className="kind-label">{assetKindLabel[item]}</span>{(item === "table" || item === "linked" || item === "form") && <small>Planned</small>}</button>)}
@@ -352,9 +358,14 @@ export function FableHome() {
           <div>
             <h1 id="hero-title">Made in chat.<br />Lives in Atlas<span className="dot" aria-hidden="true" /></h1>
             <p className="category">Open-source MCP workspace for every asset your AI makes</p>
+            <ul className="hero-range" aria-label="Asset types">
+              <li>Diagrams</li><li>Charts</li><li>Documents</li><li>Illustrations</li><li>Stories</li><li>Whiteboards</li>
+              <li className="soon">Tables <small>On the roadmap</small></li>
+              <li className="soon">Forms <small>On the roadmap</small></li>
+            </ul>
           </div>
           <div>
-            <p className="lede">Your assistant can draw the diagram, chart the data, write the document, illustrate the mechanism and present the story. Atlas keeps those assets yours, on your own server, under Apache 2.0. The source is readable, diffable and exportable, and the work stays yours when you swap assistants.</p>
+            <p className="lede">Your assistant makes the diagram, chart, document, illustration, story or whiteboard. Atlas keeps those assets yours, on your own server, under Apache 2.0, and they stay yours when you swap assistants.</p>
             <div className="cta">
               <a className="btn" href={links.getStarted} data-track="cta_get_started" data-track-label="hero"><i className="led" />Run Atlas locally</a>
               <a className="link" href={links.examples} data-track="cta_examples" data-track-label="hero">Browse examples</a>
@@ -365,11 +376,11 @@ export function FableHome() {
         <FableStage />
       </div>
     </section>
-    <AssetShowcase />
     <Graveyard />
+    <AssetShowcase />
     <Mechanism />
-    <Guest />
     <Files />
+    <Guest />
     <TeamBand />
     <FaqAndYours />
   </>;

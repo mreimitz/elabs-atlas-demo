@@ -332,6 +332,6 @@ export function FableStage() {
         <button type="button" className="replay" onClick={() => void play()}>Replay</button>
       </div>
     </div>
-    <p className="note">Sample workspace with fictional data, shown as a recorded sequence. Drag any sheet: the links hold.</p>
+    <p className="note">Sample workspace with fictional data. The desk shows a chart, a diagram, a document and a story linked together. Drag any sheet: the links hold.</p>
   </>;
 }

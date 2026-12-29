@@ -337,7 +337,7 @@ export function ExamplesPage() {
         <DraftingSheet />
         <div>
           <h1 id="guide-title">What will you make next?</h1>
-          <p>Explore diagrams, charts, illustrations, documents, stories and whiteboards. Tables are on the roadmap and shown only as a marked preview. Copy a prompt or follow a whole workflow.</p>
+          <p>Explore the assets Atlas ships today: diagrams, charts, illustrations, documents, stories and whiteboards. Tables, linked tables, workbooks, forms and design systems are on the roadmap. Copy a prompt or follow a whole workflow.</p>
         </div>
         <div className="guide-setup"><strong>New to Atlas?</strong><div><Button size="lg" asChild className="guide-starter-action"><a href={`${links.getStarted}#first-asset`}>Build your first asset <ArrowRight size={17} /></a></Button></div><p>Get connected and try a small example. <a href="#example-library">Jump to project recipes</a> or <a href="#shared-asset">take the First Light tour</a>.</p></div>
       </section>

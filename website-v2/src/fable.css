@@ -58,6 +58,14 @@
 .fable .hero-top { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(310px, .78fr); gap: clamp(24px, 4vw, 64px); align-items: end; padding: clamp(28px, 4.6vw, 60px) 0 clamp(28px, 3.4vw, 46px); }
 .fable h1 { font: 690 clamp(3.3rem, 9vw, 8.6rem)/.87 var(--disp); font-stretch: 79%; letter-spacing: -.047em; margin-left: -.04em; }
 .fable .category { margin-top: 18px; font: 500 15px/1.4 var(--mono); color: var(--graphite); max-width: 36em; }
+.fable .hero-range { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.fable .hero-range li { padding: 6px 10px; border-radius: 999px; background: #FDFCF9; color: #131518; box-shadow: inset 0 0 0 1px rgba(19, 21, 24, .16); font: 600 13px/1.2 var(--disp); }
+.fable .hero-range li.soon { background: #F4F3EF; }
+.fable .hero-range small { margin-left: 6px; font: 500 10px/1 var(--mono); color: #131518; }
+.fable .compose { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
+.fable .compose li { padding: 18px; background: var(--sheet); border-radius: 10px; box-shadow: var(--sh); }
+.fable .compose b { display: block; font: 650 18px/1.2 var(--disp); margin-bottom: 6px; }
+.fable .compose span { color: #3E434A; font-size: 15px; line-height: 1.45; }
 .fable h1 .dot { display: inline-block; width: .17em; height: .17em; margin-left: .035em; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 .028em var(--ink), 0 0 .5em .05em var(--accent); animation: fable-breathe 2.6s ease-in-out infinite; }
 @keyframes fable-breathe { 50% { box-shadow: 0 0 0 .028em var(--ink), 0 0 .9em .14em var(--accent); } }
 .fable .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 26px; }
@@ -402,7 +410,7 @@
 .fable .go .link { color: #F2F1EC; }
 
 @media (max-width: 900px) {
-  .fable .hero-top, .fable .range-top, .fable .grave, .fable .once-top, .fable .guest-top, .fable .files-top, .fable .doors, .fable .bound, .fable .viewer, .fable .go, .fable .faq dl, .fable .rig, .fable .stagebar, .fable .team-grid { grid-template-columns: 1fr; }
+  .fable .hero-top, .fable .range-top, .fable .grave, .fable .once-top, .fable .guest-top, .fable .files-top, .fable .doors, .fable .bound, .fable .viewer, .fable .go, .fable .faq dl, .fable .rig, .fable .stagebar, .fable .team-grid, .fable .compose { grid-template-columns: 1fr; }
   .fable .hero-top { align-items: start; }
   .fable .steps, .fable .plate { grid-template-columns: 1fr 1fr; }
   .fable .hist { margin: 14px 0 0; }

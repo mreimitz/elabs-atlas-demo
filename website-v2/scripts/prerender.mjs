@@ -85,7 +85,7 @@ Shipped in 0.1.0-rc.5: diagrams, charts, illustrations, whiteboards, documents a
 
 ## Planned
 
-On the Atlas roadmap, not available in 0.1.0-rc.5: user tables, linked tables, workbooks, forms and polls, and design systems as an asset kind in folders.
+On the Atlas roadmap, not available in 0.1.0-rc.5: tables, linked tables, workbooks, forms and design systems. A poll is a form with one question that shows totals.
 
 ## MCP
 

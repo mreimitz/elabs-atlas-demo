@@ -449,7 +449,7 @@ test("the homepage revision switch updates live views and leaves the saved board
   await band.getByRole("switch", { name: "Publish revision 7 of the chart" }).click();
   await expect(band.getByRole("switch", { name: "Publish revision 7 of the chart" })).toHaveAttribute("aria-checked", "true");
   await expect(band.getByText("30 runs").first()).toBeVisible();
-  await expect(band.getByText("Readiness report")).toBeVisible();
+  await expect(band.getByRole("heading", { name: "Readiness report" })).toBeVisible();
   await expect(band.getByText("saved at rev 6, one behind")).toBeVisible();
   await band.getByRole("button", { name: "Refresh to rev 7" }).click();
   await expect(band.getByText("saved at rev 7")).toBeVisible();
@@ -596,9 +596,24 @@ test("the homepage showcase renders every asset tile", async ({ page }) => {
     await expect(page.locator(`[data-asset-tile="${id}"]`)).toHaveAttribute("data-planned", "true");
     await expect(page.locator(`[data-asset-tile="${id}"]`)).toContainText("On the roadmap");
   }
-  await expect(page.locator("#get-started")).not.toContainText(/tables|forms and polls|workbooks/i);
+  await expect(page.locator("main")).not.toContainText(/DG-\d+|lookups|rollups|tools_enable/);
+  await expect(page.locator("#get-started")).not.toContainText(/tables|forms|workbooks/i);
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
+test("the homepage follows the asset-family spine", async ({ page }) => {
+  await page.goto("/welcome/v2/");
+  const order = await page.locator("main section").evaluateAll(sections => sections.map(section => section.id || section.getAttribute("aria-labelledby") || section.className));
+  expect(order.indexOf("asset-range")).toBeGreaterThan(order.findIndex(id => String(id).includes("graveyard")));
+  await expect(page.locator("#connect")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "You own the assets." })).toBeVisible();
+  await expect(page.locator(".hero-range")).toContainText("Whiteboards");
+  await expect(page.locator(".hero-range")).toContainText("On the roadmap");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator(".hero-range")).toBeVisible();
+  const rangeBox = await page.locator(".hero-range").boundingBox();
+  expect(rangeBox!.y + rangeBox!.height).toBeLessThan(844);
 });
 
 test("each asset viewer tab has a visible non-empty label", async ({ page }) => {

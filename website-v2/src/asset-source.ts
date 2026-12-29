@@ -84,6 +84,6 @@ export const assetExamples: Record<AssetKind, AssetExample> = {
     source: openPointForm,
     preview: "",
     previewAlt: "Native preview of the documented form format.",
-    origin: "Planned form. DG-590 Forms and polls is still planned. Not available in 0.1.0-rc.5.",
+    origin: "Planned form. A poll is a form with one question that shows totals. Not available in this release.",
   },
 };

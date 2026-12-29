@@ -44,7 +44,7 @@ export function AssetShowcase() {
     <div className="wrap">
       <div className="range-top">
         <h2 id="range-heading">Every asset your assistant makes.</h2>
-        <p className="lede">Diagrams, charts, documents, illustrations, stories and whiteboards are in this release. Tables, linked tables, workbooks, forms and polls, and design systems are on the roadmap and are marked as planned.</p>
+        <p className="lede">Each tile is one kind of asset. Shipped kinds are ready in this release. Planned kinds stay marked until they ship.</p>
       </div>
       <p className="scroll-hint">Swipe sideways to see every asset type.</p>
       <ul className="range-rail">
