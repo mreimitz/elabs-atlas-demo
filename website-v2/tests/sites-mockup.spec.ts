@@ -62,6 +62,19 @@ test("the mockup bar reaches every screen and the label stays in view", async ({
   await expect(bar.getByRole("link", { name: /^Dashboard/ })).toContainText("Next version");
 });
 
+test("the mockup bar keeps every screen on one line from a small laptop up", async ({ page }) => {
+  await open(page, "dashboard");
+  const bar = page.getByRole("navigation", { name: "Mockup screens" });
+  // One width inside each form of the bar, and the two widths where the form changes.
+  for (const width of [1024, 1100, 1200, 1280, 1360, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    await expect(page.getByTestId("mockup-label")).toBeVisible();
+    await expect(bar.getByRole("link")).toHaveCount(8);
+    await expect(bar.getByRole("link", { name: /^Dashboard/ })).toBeInViewport({ ratio: 1 });
+    expect(await bar.evaluate((nav) => nav.scrollWidth - nav.clientWidth), `the bar at ${width}px`).toBeLessThanOrEqual(0);
+  }
+});
+
 test("approving the design change restyles all three sites", async ({ page }) => {
   await open(page, "overview");
   const scope = (site: string) => page.getByTestId(`site-card-${site}`).locator("[data-theme^=northline]").first();
@@ -290,10 +303,13 @@ test("every screen of the mockup fits a phone", async ({ page }) => {
     ["connect", "signin"],
     ["dashboard", "filter-bar"],
   ];
+  const current = page.getByRole("navigation", { name: "Mockup screens" }).locator('[aria-current="page"]');
   for (const [route, landmark] of screens) {
     await page.goto(`${MOCKUP}#/${route}`);
     await expect(page.getByTestId(landmark)).toBeVisible();
     await expect(page.getByTestId("mockup-label")).toBeVisible();
+    // The bar scrolls sideways here, and brings the screen you are on into view.
+    await expect(current).toBeInViewport({ ratio: 1 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth), route).toBe(390);
     const label = await page.getByTestId("mockup-label").boundingBox();
     expect(label!.x + label!.width, `${route}: the label is cut off`).toBeLessThanOrEqual(390);

@@ -2,7 +2,7 @@
  * The frame around every screen: the mockup bar (which is not part of the product and says so),
  * and the Atlas workspace chrome with its sidebar.
  */
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import {
   Blocks,
   ChartColumn,
@@ -64,10 +64,30 @@ export function AssistantTag({ site, className }: { site: SiteId; className?: st
   );
 }
 
+/**
+ * The bar above the product. From 64rem it is one line, and every screen stays on it: below 85rem
+ * the tabs drop their icons, and below 75rem the wordmark and the words "Reset demo" and "version"
+ * give way too. Under 64rem the screens are a second line that scrolls sideways on a phone, and
+ * the current screen is brought to its middle.
+ */
 export function MockupBar({ route, bare = false }: { route: Route; bare?: boolean }) {
   const state = useMock();
   const dispatch = useDispatch();
   const dark = state.appearance === "dark";
+  const strip = useRef<HTMLElement>(null);
+  const placed = useRef(false);
+  useEffect(() => {
+    const nav = strip.current;
+    const tab = nav?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!nav || !tab) return;
+    const from = nav.getBoundingClientRect();
+    const at = tab.getBoundingClientRect();
+    const left = nav.scrollLeft + at.left - from.left - (nav.clientWidth - at.width) / 2;
+    // No glide on the first screen, or for a reader who asked for less motion.
+    const still = !placed.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    nav.scrollTo({ left, behavior: still ? "auto" : "smooth" });
+    placed.current = true;
+  }, [route.screen]);
   const actions = (
     <>
       {bare ? null : (
@@ -80,7 +100,7 @@ export function MockupBar({ route, bare = false }: { route: Route; bare?: boolea
           }}
         >
           <RotateCcw className="size-3.5" aria-hidden="true" />
-          <span className="sr-only sm:not-sr-only">Reset demo</span>
+          <span className="sr-only sm:not-sr-only lg:sr-only @min-[75rem]:not-sr-only">Reset demo</span>
         </button>
       )}
       <button
@@ -100,14 +120,21 @@ export function MockupBar({ route, bare = false }: { route: Route; bare?: boolea
         <span className="mk-stamp inline-flex h-6 shrink-0 items-center whitespace-nowrap rounded-sm px-2 text-meta font-semibold" data-testid="mockup-label">
           {MOCKUP_LABEL}
         </span>
-        <a href={href("overview")} className="hidden items-center gap-2 rounded-sm text-body font-medium focus-ring sm:flex">
+        <a
+          href={href("overview")}
+          className="hidden items-center gap-2 rounded-sm text-body font-medium focus-ring sm:flex lg:hidden @min-[75rem]:flex"
+        >
           Atlas Sites
         </a>
         <div className="ms-auto flex items-center gap-1 lg:hidden">
           {actions}
         </div>
       </div>
-      <nav aria-label="Mockup screens" className="mk-no-scrollbar flex min-w-0 flex-1 items-center gap-0.5 overflow-x-auto px-2 pb-2 lg:pb-0">
+      <nav
+        ref={strip}
+        aria-label="Mockup screens"
+        className="mk-no-scrollbar flex min-w-0 flex-1 items-center gap-0.5 overflow-x-auto px-2 pb-2 lg:pb-0"
+      >
         {bare ? (
           <a href={href("sites", route.site)} className="mk-bar-tab inline-flex h-8 shrink-0 items-center gap-1.5 rounded-sm px-2.5 text-caption font-medium focus-ring">
             Back to the workspace
@@ -122,10 +149,12 @@ export function MockupBar({ route, bare = false }: { route: Route; bare?: boolea
                 aria-current={current ? "page" : undefined}
                 className="mk-bar-tab inline-flex h-8 shrink-0 items-center gap-1.5 rounded-sm px-2.5 text-caption font-medium focus-ring"
               >
-                <tab.icon className="size-3.5" aria-hidden="true" />
+                <tab.icon className="hidden size-3.5 @min-[85rem]:block" aria-hidden="true" />
                 {tab.label}
                 {tab.next ? (
-                  <span className="rounded-sm border border-current px-1 text-[0.6875rem] leading-4">Next version</span>
+                  <span className="rounded-sm border border-current px-1 text-[0.6875rem] leading-4">
+                    Next<span className="lg:sr-only @min-[75rem]:not-sr-only"> version</span>
+                  </span>
                 ) : null}
               </a>
             );
