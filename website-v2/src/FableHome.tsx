@@ -257,11 +257,12 @@ function Files() {
     <div className="wrap" id="themes">
       <div className="files-top">
         <h2 id="files-heading">Your assets stay yours.</h2>
-        <p className="lede">The assets stay yours, on your own server, under Apache 2.0. The source is readable, diffable and exportable, and it stays yours when you swap assistants. Each asset can reference the others. Diagrams and documents use the core tools in {atlasRelease.version}. Enable charts, stories and whiteboards with tools_enable. Tables, linked tables, workbooks and forms are on the roadmap and are marked as planned.</p>
+        <p className="lede">The assets stay yours, on your own server, under Apache 2.0. The source is readable, diffable and exportable, and it stays yours when you swap assistants. Each asset can reference the others. Diagrams, charts, documents, illustrations, stories and whiteboards ship today. Tables, linked tables, workbooks, forms and polls, and design systems are on the roadmap.</p>
       </div>
       <div className="kinds" role="tablist" aria-label="Asset kind">
-        {(Object.keys(assetExamples) as AssetKind[]).map(item => <button key={item} type="button" role="tab" aria-selected={kind === item} data-planned={item === "table" || item === "linked" || item === "form" ? "true" : undefined} onClick={() => setKind(item)}><span dangerouslySetInnerHTML={{ __html: icons[item] }} />{assetKindLabel[item]}{(item === "table" || item === "linked" || item === "form") ? " · planned" : ""}</button>)}
+        {(Object.keys(assetExamples) as AssetKind[]).map(item => <button key={item} type="button" role="tab" aria-selected={kind === item} data-planned={item === "table" || item === "linked" || item === "form" ? "true" : undefined} onClick={() => setKind(item)}><span aria-hidden="true" dangerouslySetInnerHTML={{ __html: icons[item] }} /><span className="kind-label">{assetKindLabel[item]}</span>{(item === "table" || item === "linked" || item === "form") && <small>Planned</small>}</button>)}
       </div>
+      <p className="scroll-hint">Swipe sideways to see every asset type, including planned ones.</p>
       <div className="viewer">
         <pre tabIndex={0}><span className="file"><span dangerouslySetInnerHTML={{ __html: icons.file }} />{example.file}</span><span dangerouslySetInnerHTML={{ __html: highlight(example.source) }} /></pre>
         <div className="pv">

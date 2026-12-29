@@ -601,6 +601,36 @@ test("the homepage showcase renders every asset tile", async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 
+test("each asset viewer tab has a visible non-empty label", async ({ page }) => {
+  await page.goto("/welcome/v2/");
+  await expect(page.locator("#artifacts")).not.toContainText(/tools_enable|core tools/i);
+  const tabs = page.locator(".kinds [role=tab]");
+  await expect(tabs).toHaveCount(7);
+  for (const tab of await tabs.all()) {
+    await expect(tab).toBeVisible();
+    const label = (await tab.innerText()).replace(/\s+/g, " ").trim();
+    expect(label.length).toBeGreaterThan(0);
+    await tab.click();
+    await expect(tab).toHaveAttribute("aria-selected", "true");
+    await page.waitForTimeout(200);
+    const contrast = await tab.evaluate(element => {
+      const style = getComputedStyle(element);
+      const parse = (value: string) => value.match(/[\d.]+/g)!.map(Number);
+      const lum = ([r, g, b]: number[]) => {
+        const channel = (part: number) => {
+          const value = part / 255;
+          return value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+        };
+        return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+      };
+      const lighter = Math.max(lum(parse(style.color)), lum(parse(style.backgroundColor)));
+      const darker = Math.min(lum(parse(style.color)), lum(parse(style.backgroundColor)));
+      return (lighter + 0.05) / (darker + 0.05);
+    });
+    expect(contrast, label).toBeGreaterThanOrEqual(4.5);
+  }
+});
+
 test("v2 pages are marked noindex until promotion", async ({ request }) => {
   for (const path of ["/welcome/v2/", "/welcome/v2/examples/", "/welcome/v2/get-started/"]) {
     const html = await (await request.get(path)).text();

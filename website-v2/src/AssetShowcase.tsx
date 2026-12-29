@@ -46,6 +46,7 @@ export function AssetShowcase() {
         <h2 id="range-heading">Every asset your assistant makes.</h2>
         <p className="lede">Diagrams, charts, documents, illustrations, stories and whiteboards are in this release. Tables, linked tables, workbooks, forms and polls, and design systems are on the roadmap and are marked as planned.</p>
       </div>
+      <p className="scroll-hint">Swipe sideways to see every asset type.</p>
       <ul className="range-rail">
         {assetTiles.map(tile => <li key={tile.id} data-asset-tile={tile.id} data-planned={tile.planned ? "true" : undefined} className={tile.planned ? "planned" : undefined}>
           <figure>
