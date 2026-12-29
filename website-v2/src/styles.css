@@ -4,6 +4,8 @@
 @source "../node_modules/@elabs-ai/components-ui/dist";
 @source "../node_modules/@elabs-ai/components-marketing/dist";
 @source "../node_modules/@elabs-ai/components-icons/dist";
+/* The Atlas Sites design mockup (src/sites-mockup) has its own stylesheet and build. */
+@source not "./sites-mockup";
 
 :root {
   --site-display: "Inter Tight Variable", Inter, system-ui, sans-serif;

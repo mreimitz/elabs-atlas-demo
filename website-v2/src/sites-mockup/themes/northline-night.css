@@ -1,0 +1,304 @@
+/*
+ * Northline Corporate v4, "Night line": the proposed design system in the mockup's design change.
+ *
+ * The same token names as v3, new values: dark, serif (Besley), brass on midnight blue, square
+ * corners and a new logo. Approving the change in the mockup points every Northline site at this
+ * block; no site content changes.
+ */
+[data-theme="northline-night"] {
+  color-scheme: dark;
+  /* Shape and type */
+  --radius-base: 0.125rem;
+  /* The base stylesheet derives --radius once, at :root. A design system that is applied
+     to part of a page (a site inside the workspace) has to derive it again, here. */
+  --radius: calc(var(--radius-base) * (1 - var(--decoration-factor)));
+  --radius-2xl: 0.25rem;
+  --radius-3xl: 0.375rem;
+  --font-sans: "Besley Variable", var(--font-cjk-sans), Georgia, "Times New Roman", serif;
+  --font-display: "Besley Variable", var(--font-cjk-sans), Georgia, "Times New Roman", serif;
+
+  /* Colour roles */
+  --background: oklch(0.205 0.04 268);
+  --foreground: oklch(0.94 0.022 85);
+  --card: oklch(0.245 0.045 268);
+  --card-foreground: oklch(0.94 0.022 85);
+  --popover: oklch(0.265 0.045 268);
+  --popover-foreground: oklch(0.94 0.022 85);
+  --primary: oklch(0.8 0.115 82);
+  --primary-foreground: oklch(0.2 0.04 268);
+  --primary-text: oklch(0.83 0.11 82);
+  --secondary: oklch(0.29 0.045 268);
+  --secondary-foreground: oklch(0.94 0.022 85);
+  --muted: oklch(0.27 0.042 268);
+  --muted-foreground: oklch(0.77 0.03 85);
+  --accent: oklch(0.32 0.045 82);
+  --accent-foreground: oklch(0.87 0.1 82);
+  --destructive: oklch(0.637 0.208 25.3);
+  --destructive-foreground: oklch(0.22 0.042 268);
+  --destructive-text: oklch(0.72 0.16 25.3);
+  --success: oklch(0.696 0.149 162.5);
+  --success-foreground: oklch(0.22 0.042 268);
+  --success-text: oklch(0.745 0.135 162.5);
+  --warning: oklch(0.769 0.165 70.1);
+  --warning-foreground: oklch(0.25 0.02 75);
+  --warning-text: oklch(0.79 0.15 70.1);
+  --info: oklch(0.685 0.148 255);
+  --info-foreground: oklch(0.22 0.042 268);
+  --info-text: oklch(0.745 0.13 255);
+  --highlight: oklch(0.82 0.14 88);
+  --highlight-foreground: oklch(0.26 0.045 88);
+  --highlight-active: oklch(0.52 0.16 82);
+  --highlight-active-foreground: oklch(0.99 0.005 90);
+  --border: oklch(0.34 0.042 268);
+  --border-strong: oklch(0.52 0.04 268);
+  --input: oklch(0.58 0.04 268);
+  --ring: var(--primary);
+  --ring-contour: oklch(0.92 0.06 82);
+  --surface: oklch(0.235 0.043 268);
+  --surface-muted: oklch(0.275 0.043 268);
+  --surface-elevated: oklch(0.29 0.045 268);
+  --foreground-1: var(--foreground);
+  --foreground-2: oklch(0.86 0.024 85);
+  --foreground-3: var(--muted-foreground);
+  --foreground-4: oklch(0.58 0.03 268);
+  --border-1: var(--border);
+  --border-2: var(--border-strong);
+  --surface-1: var(--background);
+  --surface-2: var(--surface);
+  --surface-3: var(--card);
+  --surface-4: var(--surface-elevated);
+
+  /* Sidebar */
+  --sidebar: oklch(0.17 0.036 268);
+  --sidebar-foreground: oklch(0.94 0.022 85);
+  --sidebar-muted-foreground: oklch(0.74 0.03 85);
+  --sidebar-border: oklch(0.3 0.04 268);
+  --sidebar-accent: oklch(0.27 0.042 268);
+  --sidebar-accent-foreground: oklch(0.94 0.022 85);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-ring: var(--ring);
+
+  /* Canvas and flow: what embedded diagrams draw with */
+  --canvas: oklch(0.185 0.038 268);
+  --canvas-grid: oklch(0.28 0.04 268);
+  --flow-node: oklch(0.265 0.045 268);
+  --flow-node-foreground: oklch(0.94 0.022 85);
+  --flow-edge: oklch(0.7 0.08 82);
+  --flow-helper-line: var(--primary);
+  --flow-group: oklch(0.225 0.045 268);
+  --flow-group-border: var(--border-strong);
+  --flow-minimap-node: var(--muted-foreground);
+  --flow-minimap-mask: oklch(0.27 0.006 75 / 0.65);
+
+  /* Chat */
+  --chat-user: oklch(0.33 0.042 268);
+  --chat-user-foreground: oklch(0.95 0.022 85);
+  --chat-assistant: oklch(0.26 0.042 268);
+  --chat-assistant-foreground: oklch(0.95 0.022 85);
+
+  /* Charts: what embedded charts draw with */
+  --chart-1: oklch(0.69 0.125 80);
+  --chart-2: oklch(0.6 0.105 255);
+  --chart-3: oklch(0.66 0.125 20);
+  --chart-4: oklch(0.68 0.108 195);
+  --chart-5: oklch(0.62 0.125 305);
+  --chart-6: oklch(0.6 0.03 268);
+  --chart-7: oklch(0.68 0.11 60);
+  --chart-8: oklch(0.5 0.08 255);
+  --chart-9: oklch(0.8 0.045 255);
+  --chart-10: oklch(0.93 0.02 85);
+  --chart-11: oklch(0.42 0.06 268);
+  --chart-12: oklch(0.84 0.02 85);
+  --chart-grid: oklch(0.4 0.04 268);
+  --chart-foreground: var(--foreground);
+  --chart-foreground-muted: var(--muted-foreground);
+  --chart-background: var(--card);
+  --chart-label: var(--foreground);
+  --chart-crosshair: var(--muted-foreground);
+  --chart-line-primary: var(--chart-1);
+  --chart-line-secondary: var(--chart-2);
+  --chart-brush-border: var(--border);
+  --chart-indicator-color: var(--chart-1);
+  --chart-indicator-secondary-color: var(--chart-2);
+  --chart-marker-background: var(--card);
+  --chart-marker-foreground: var(--foreground);
+  --chart-marker-border: var(--border);
+  --chart-marker-badge-background: var(--primary);
+  --chart-marker-badge-foreground: var(--primary-foreground);
+  --chart-ring-background: oklch(0.36 0.042 268);
+  --chart-segment-background: var(--muted);
+  --chart-segment-line: var(--chart-grid);
+  --chart-tooltip-background: var(--popover);
+  --chart-tooltip-foreground: var(--popover-foreground);
+  --chart-tooltip-muted: var(--muted-foreground);
+  --legend-foreground: var(--foreground);
+  --legend-muted: var(--muted);
+  --legend-muted-foreground: var(--muted-foreground);
+  --legend-track: var(--muted);
+
+  /* Depth, rules and grids */
+  --shadow-color: oklch(0 0 0);
+  --shadow-strength: 2.2;
+  --shadow-ring-color: oklch(1 0 0 / 0.18);
+  --rule: oklch(0.4 0.05 82);
+  --rule-strong: oklch(0.56 0.075 82);
+  --grid-line: oklch(0.28 0.04 268);
+  --grid-line-major: oklch(0.36 0.042 268);
+
+  /* Calc and code */
+  --calc-foreground: oklch(0.95 0.022 85);
+  --calc-number: oklch(0.72 0.14 240);
+  --calc-unit: oklch(0.72 0.1 200);
+  --calc-currency: oklch(0.82 0.14 116.5);
+  --calc-variable: oklch(0.75 0.12 300);
+  --calc-reference: oklch(0.72 0.14 264);
+  --calc-function: oklch(0.78 0.13 60);
+  --calc-operator: oklch(0.88 0.022 85);
+  --calc-result: oklch(0.7 0.16 264);
+  --calc-comment: oklch(0.72 0.022 85);
+  --calc-warning: oklch(0.74 0.16 5);
+  --code-background: var(--card);
+  --code-foreground: var(--foreground);
+  --code-comment: oklch(0.72 0.022 85);
+  --code-string: oklch(0.82 0.14 116.5);
+  --code-number: oklch(0.72 0.14 240);
+  --code-constant: oklch(0.72 0.1 200);
+  --code-keyword: oklch(0.7 0.16 264);
+  --code-function: oklch(0.78 0.13 60);
+  --code-type: oklch(0.75 0.12 300);
+  --code-tag: oklch(0.78 0.14 336);
+  --code-property: oklch(0.88 0.022 85);
+
+  /* Terminal */
+  --terminal-background: oklch(0.145 0.042 268);
+  --terminal-foreground: oklch(0.9 0.022 85);
+  --terminal-accent: var(--primary);
+  --terminal-accent-foreground: var(--terminal-background);
+  --terminal-cursor: var(--terminal-accent);
+  --terminal-selection: oklch(0.31 0.042 82);
+  --terminal-border: oklch(0.482 0.036 268);
+  --terminal-muted: oklch(0.648 0.022 85);
+  --terminal-ansi-black: oklch(0.2 0.042 268);
+  --terminal-ansi-red: oklch(0.665 0.189 25.3);
+  --terminal-ansi-green: oklch(0.665 0.123 162.5);
+  --terminal-ansi-yellow: oklch(0.665 0.116 88);
+  --terminal-ansi-blue: oklch(0.665 0.124 237.3);
+  --terminal-ansi-magenta: oklch(0.665 0.19 336);
+  --terminal-ansi-cyan: oklch(0.665 0.096 200);
+  --terminal-ansi-white: oklch(0.755 0.022 85);
+  --terminal-ansi-bright-black: oklch(0.575 0.036 268);
+  --terminal-ansi-bright-red: oklch(0.785 0.106 25.3);
+  --terminal-ansi-bright-green: oklch(0.785 0.145 162.5);
+  --terminal-ansi-bright-yellow: oklch(0.785 0.136 88);
+  --terminal-ansi-bright-blue: oklch(0.785 0.106 237.3);
+  --terminal-ansi-bright-magenta: oklch(0.785 0.155 336);
+  --terminal-ansi-bright-cyan: oklch(0.785 0.113 200);
+  --terminal-ansi-bright-white: var(--terminal-foreground);
+
+  /* Logo */
+  --brand-mark-ring: currentColor;
+  --brand-mark-tail: var(--primary);
+  --brand-logo-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cmask id='c'%3E%3Crect width='64' height='64' fill='%23fff'/%3E%3Ccircle cx='32' cy='8.2' r='9.4' fill='%23000'/%3E%3C/mask%3E%3Ccircle cx='32' cy='34' r='27.2' fill='none' stroke='%23e3b662' stroke-width='2.2' mask='url(%23c)'/%3E%3Ccircle cx='32' cy='34' r='22.6' fill='none' stroke='%23e3b662' stroke-width='0.9' opacity='.55'/%3E%3Cpath d='M32 1.2l1.9 5.1 5.1 1.9-5.1 1.9L32 15.2l-1.9-5.1-5.1-1.9 5.1-1.9z' fill='%23e3b662'/%3E%3Cpath transform='translate(18.52 45.75)' d='M3.4 -20.13Q3.93 -20.13 4.07 -20.02Q4.21 -19.92 4.21 -19.38V-3.15Q4.21 -2.64 4.07 -2.5Q3.93 -2.37 3.4 -2.37H1.83Q1.41 -2.37 1.24 -2.28Q1.06 -2.19 1.06 -1.75V-0.67Q1.06 -0.21 1.2 -0.1Q1.33 0 1.81 0H9.48Q9.9 0 10.07 -0.1Q10.24 -0.2 10.24 -0.63V-1.77Q10.24 -2.1 10.15 -2.24Q10.06 -2.37 9.73 -2.37H7.48Q7.04 -2.37 6.92 -2.49Q6.79 -2.61 6.79 -3.07V-16.12Q6.79 -17.22 7 -17.33Q7.21 -17.45 7.56 -17.01L21.02 -0.14Q21.21 0.1 21.41 0.22Q21.61 0.34 22.05 0.34H22.75Q23.1 0.34 23.18 0.17Q23.27 0 23.27 -0.32V-19.38Q23.27 -19.84 23.39 -19.99Q23.52 -20.13 23.97 -20.13H25.72Q26.2 -20.13 26.31 -20.27Q26.41 -20.41 26.41 -20.88V-22.04Q26.41 -22.36 26.21 -22.43Q26.01 -22.5 25.72 -22.5H18.15Q17.67 -22.5 17.53 -22.33Q17.38 -22.15 17.38 -21.68V-20.7Q17.38 -20.29 17.66 -20.21Q17.94 -20.13 18.33 -20.13H20Q20.43 -20.13 20.56 -20.02Q20.68 -19.9 20.68 -19.45V-8.52Q20.68 -7.59 20.48 -7.5Q20.28 -7.41 19.95 -7.79L8.82 -21.73Q8.46 -22.18 8.18 -22.34Q7.9 -22.5 7.05 -22.5H1.74Q1.27 -22.5 1.17 -22.36Q1.06 -22.21 1.06 -21.73V-20.67Q1.06 -20.34 1.17 -20.23Q1.27 -20.13 1.62 -20.13Z' fill='%23e3b662'/%3E%3C/svg%3E");
+  --brand-logo-lockup: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 250 64'%3E%3Cmask id='c'%3E%3Crect width='64' height='64' fill='%23fff'/%3E%3Ccircle cx='32' cy='8.2' r='9.4' fill='%23000'/%3E%3C/mask%3E%3Ccircle cx='32' cy='34' r='27.2' fill='none' stroke='%23e3b662' stroke-width='2.2' mask='url(%23c)'/%3E%3Ccircle cx='32' cy='34' r='22.6' fill='none' stroke='%23e3b662' stroke-width='0.9' opacity='.55'/%3E%3Cpath d='M32 1.2l1.9 5.1 5.1 1.9-5.1 1.9L32 15.2l-1.9-5.1-5.1-1.9 5.1-1.9z' fill='%23e3b662'/%3E%3Cpath transform='translate(18.52 45.75)' d='M3.4 -20.13Q3.93 -20.13 4.07 -20.02Q4.21 -19.92 4.21 -19.38V-3.15Q4.21 -2.64 4.07 -2.5Q3.93 -2.37 3.4 -2.37H1.83Q1.41 -2.37 1.24 -2.28Q1.06 -2.19 1.06 -1.75V-0.67Q1.06 -0.21 1.2 -0.1Q1.33 0 1.81 0H9.48Q9.9 0 10.07 -0.1Q10.24 -0.2 10.24 -0.63V-1.77Q10.24 -2.1 10.15 -2.24Q10.06 -2.37 9.73 -2.37H7.48Q7.04 -2.37 6.92 -2.49Q6.79 -2.61 6.79 -3.07V-16.12Q6.79 -17.22 7 -17.33Q7.21 -17.45 7.56 -17.01L21.02 -0.14Q21.21 0.1 21.41 0.22Q21.61 0.34 22.05 0.34H22.75Q23.1 0.34 23.18 0.17Q23.27 0 23.27 -0.32V-19.38Q23.27 -19.84 23.39 -19.99Q23.52 -20.13 23.97 -20.13H25.72Q26.2 -20.13 26.31 -20.27Q26.41 -20.41 26.41 -20.88V-22.04Q26.41 -22.36 26.21 -22.43Q26.01 -22.5 25.72 -22.5H18.15Q17.67 -22.5 17.53 -22.33Q17.38 -22.15 17.38 -21.68V-20.7Q17.38 -20.29 17.66 -20.21Q17.94 -20.13 18.33 -20.13H20Q20.43 -20.13 20.56 -20.02Q20.68 -19.9 20.68 -19.45V-8.52Q20.68 -7.59 20.48 -7.5Q20.28 -7.41 19.95 -7.79L8.82 -21.73Q8.46 -22.18 8.18 -22.34Q7.9 -22.5 7.05 -22.5H1.74Q1.27 -22.5 1.17 -22.36Q1.06 -22.21 1.06 -21.73V-20.67Q1.06 -20.34 1.17 -20.23Q1.27 -20.13 1.62 -20.13Z' fill='%23e3b662'/%3E%3Cpath transform='translate(80 44.38)' d='M3.8 -22.57Q4.39 -22.57 4.55 -22.46Q4.72 -22.34 4.72 -21.75V-3.04Q4.72 -2.48 4.55 -2.33Q4.39 -2.18 3.81 -2.18H2.05Q1.63 -2.18 1.44 -2.09Q1.25 -2 1.25 -1.53V-0.68Q1.25 -0.21 1.39 -0.11Q1.53 0 2 0H10.21Q10.64 0 10.81 -0.11Q10.97 -0.21 10.97 -0.68V-1.52Q10.97 -1.88 10.88 -2.03Q10.79 -2.18 10.41 -2.18H7.92Q7.44 -2.18 7.31 -2.31Q7.18 -2.44 7.18 -2.92V-18.55Q7.18 -19.77 7.43 -19.88Q7.67 -20 8.04 -19.52L23.22 -0.12Q23.4 0.13 23.6 0.24Q23.79 0.35 24.22 0.35H24.63Q24.98 0.35 25.06 0.15Q25.15 -0.05 25.15 -0.38V-21.73Q25.15 -22.26 25.29 -22.42Q25.43 -22.57 25.92 -22.57H27.93Q28.41 -22.57 28.51 -22.73Q28.61 -22.89 28.61 -23.33V-24.26Q28.61 -24.62 28.37 -24.68Q28.13 -24.75 27.82 -24.75H19.87Q19.34 -24.75 19.19 -24.54Q19.04 -24.34 19.04 -23.83V-23.13Q19.04 -22.7 19.4 -22.64Q19.75 -22.57 20.15 -22.57H21.86Q22.37 -22.57 22.52 -22.45Q22.67 -22.32 22.67 -21.81V-8.4Q22.67 -7.39 22.44 -7.28Q22.21 -7.16 21.88 -7.59L9.21 -23.88Q8.83 -24.37 8.55 -24.56Q8.27 -24.75 7.31 -24.75H1.91Q1.45 -24.75 1.35 -24.59Q1.25 -24.44 1.25 -23.96V-23.15Q1.25 -22.8 1.36 -22.69Q1.47 -22.57 1.83 -22.57ZM34.72 -8.91Q34.72 -10.16 34.9 -11.38Q35.08 -12.61 35.52 -13.6Q35.97 -14.6 36.79 -15.2Q37.6 -15.79 38.86 -15.79Q40.54 -15.79 41.44 -14.73Q42.34 -13.68 42.67 -11.96Q43 -10.25 43 -8.25Q43 -7 42.83 -5.78Q42.65 -4.55 42.2 -3.56Q41.75 -2.56 40.94 -1.96Q40.13 -1.37 38.86 -1.37Q37.17 -1.37 36.28 -2.43Q35.38 -3.48 35.05 -5.2Q34.72 -6.91 34.72 -8.91ZM30.69 -8.23Q30.69 -5.92 31.6 -3.96Q32.51 -2 34.32 -0.81Q36.14 0.38 38.86 0.38Q41.58 0.38 43.39 -0.85Q45.21 -2.08 46.12 -4.17Q47.03 -6.27 47.03 -8.91Q47.03 -11.22 46.12 -13.18Q45.21 -15.15 43.39 -16.34Q41.58 -17.54 38.86 -17.54Q36.14 -17.54 34.32 -16.31Q32.51 -15.08 31.6 -12.98Q30.69 -10.87 30.69 -8.23ZM52.55 -14.47V-2.62Q52.55 -2.26 52.4 -2.15Q52.26 -2.05 51.88 -2.05H50.08Q49.81 -2.05 49.7 -1.96Q49.58 -1.86 49.58 -1.58V-0.36Q49.58 -0.13 49.71 -0.07Q49.85 0 50.09 0H58.61Q58.91 0 58.98 -0.12Q59.05 -0.23 59.05 -0.53V-1.49Q59.05 -1.8 59 -1.92Q58.94 -2.05 58.62 -2.05H56.63Q56.25 -2.05 56.17 -2.19Q56.08 -2.33 56.08 -2.71V-9.24Q56.08 -10.94 56.6 -12.42Q57.11 -13.89 57.99 -14.8Q58.87 -15.71 59.94 -15.71Q60.49 -15.71 60.68 -15.59Q60.87 -15.48 60.87 -15.25Q60.87 -15.05 60.67 -14.85Q60.47 -14.65 60.27 -14.31Q60.08 -13.98 60.08 -13.35Q60.08 -12.52 60.72 -12.02Q61.36 -11.52 62.32 -11.52Q63.01 -11.52 63.53 -11.9Q64.05 -12.28 64.35 -12.9Q64.65 -13.53 64.65 -14.26Q64.65 -15.79 63.49 -16.66Q62.34 -17.54 60.82 -17.54Q59.12 -17.54 58.04 -16.78Q56.96 -16.02 56.33 -14.88Q56.13 -14.49 56.07 -14.54Q56 -14.59 56 -15.02V-16.68Q56 -17.01 55.84 -17.09Q55.69 -17.16 55.41 -17.16H50.13Q49.78 -17.16 49.68 -17.04Q49.58 -16.93 49.58 -16.57V-15.72Q49.58 -15.36 49.66 -15.24Q49.73 -15.11 50.09 -15.11H51.98Q52.35 -15.11 52.45 -14.99Q52.55 -14.87 52.55 -14.47ZM78.01 -3.2Q78.11 -3.42 78.03 -3.51Q77.95 -3.61 77.73 -3.7L77.09 -3.98Q76.81 -4.08 76.72 -4.03Q76.63 -3.98 76.49 -3.73Q76.06 -2.82 75.52 -2.36Q74.98 -1.9 74.3 -1.9Q73.66 -1.9 73.27 -2.33Q72.88 -2.77 72.88 -3.75V-14.57Q72.88 -14.93 73.05 -15.02Q73.21 -15.11 73.54 -15.11H77.1Q77.4 -15.11 77.53 -15.18Q77.65 -15.25 77.65 -15.53V-16.63Q77.65 -16.96 77.54 -17.06Q77.43 -17.16 77.12 -17.16H73.51Q73.19 -17.16 73.04 -17.25Q72.88 -17.34 72.88 -17.69V-21.48Q72.88 -21.96 72.44 -21.96H71.43Q71.05 -21.96 70.97 -21.86Q70.9 -21.76 70.83 -21.47Q70.49 -19.98 70.15 -19.11Q69.81 -18.23 69.37 -17.82Q68.94 -17.41 68.32 -17.28Q67.7 -17.16 66.79 -17.16Q66.48 -17.16 66.39 -17.09Q66.3 -17.03 66.3 -16.7V-15.61Q66.3 -15.28 66.4 -15.2Q66.51 -15.11 66.86 -15.11H68.84Q69.15 -15.11 69.26 -14.98Q69.37 -14.85 69.37 -14.54V-3.07Q69.37 -1.53 70.22 -0.56Q71.08 0.41 73.01 0.41Q74.4 0.41 75.38 -0.08Q76.36 -0.58 77 -1.4Q77.63 -2.23 78.01 -3.2ZM82.17 -23.69Q82.42 -23.69 82.48 -23.59Q82.55 -23.48 82.55 -23.23V-2.48Q82.55 -2.19 82.46 -2.12Q82.37 -2.05 82.07 -2.05H79.93Q79.65 -2.05 79.61 -1.97Q79.58 -1.9 79.58 -1.63V-0.33Q79.58 -0.08 79.63 -0.04Q79.68 0 79.91 0H88.39Q88.64 0 88.7 -0.12Q88.77 -0.25 88.77 -0.48V-1.53Q88.77 -1.85 88.67 -1.95Q88.57 -2.05 88.26 -2.05H86.46Q86.2 -2.05 86.09 -2.12Q85.98 -2.19 85.98 -2.48V-9.34Q85.98 -11.04 86.61 -12.41Q87.24 -13.78 88.35 -14.58Q89.46 -15.38 90.95 -15.38Q92.45 -15.38 93.15 -14.46Q93.85 -13.55 93.85 -11.8V-2.51Q93.85 -2.21 93.79 -2.13Q93.72 -2.05 93.42 -2.05H91.36Q91.18 -2.05 91.14 -1.94Q91.1 -1.83 91.1 -1.63V-0.41Q91.1 -0.18 91.16 -0.09Q91.23 0 91.46 0H99.94Q100.19 0 100.26 -0.06Q100.34 -0.12 100.34 -0.35V-1.68Q100.34 -1.91 100.27 -1.98Q100.2 -2.05 99.97 -2.05H97.88Q97.55 -2.05 97.46 -2.13Q97.37 -2.21 97.37 -2.52V-12.18Q97.37 -14.83 96 -16.19Q94.63 -17.54 91.94 -17.54Q90.11 -17.54 88.65 -16.73Q87.2 -15.92 86.41 -14.7Q86.26 -14.47 86.16 -14.26Q86.06 -14.06 86.02 -14.12Q85.98 -14.19 85.98 -14.73V-25.23Q85.98 -25.53 85.91 -25.63Q85.83 -25.74 85.55 -25.74H80.01Q79.74 -25.74 79.66 -25.67Q79.58 -25.61 79.58 -25.36V-24.09Q79.58 -23.81 79.64 -23.75Q79.7 -23.69 79.98 -23.69ZM104.28 -23.69Q104.68 -23.69 104.81 -23.6Q104.94 -23.5 104.94 -23.08V-2.67Q104.94 -2.23 104.87 -2.14Q104.79 -2.05 104.36 -2.05H102.43Q102.12 -2.05 102.04 -1.91Q101.97 -1.78 101.97 -1.47V-0.59Q101.97 -0.2 102.11 -0.1Q102.25 0 102.61 0H110.63Q111.09 0 111.26 -0.11Q111.42 -0.21 111.42 -0.69V-1.6Q111.42 -1.88 111.32 -1.96Q111.21 -2.05 110.98 -2.05H109.02Q108.54 -2.05 108.5 -2.19Q108.45 -2.34 108.45 -2.79V-25.08Q108.45 -25.56 108.3 -25.65Q108.14 -25.74 107.68 -25.74H102.71Q102.33 -25.74 102.15 -25.66Q101.97 -25.58 101.97 -25.16V-24.44Q101.97 -24.06 102.06 -23.88Q102.15 -23.69 102.56 -23.69ZM116.21 -23.05Q116.21 -22.13 116.88 -21.5Q117.55 -20.87 118.47 -20.87Q119.39 -20.87 120.05 -21.5Q120.71 -22.13 120.71 -23.05Q120.71 -23.99 120.05 -24.62Q119.39 -25.25 118.47 -25.25Q117.55 -25.25 116.88 -24.62Q116.21 -23.99 116.21 -23.05ZM116.47 -15.11Q116.87 -15.11 116.87 -14.72V-2.49Q116.87 -2.23 116.81 -2.14Q116.75 -2.05 116.47 -2.05H114.43Q114.13 -2.05 114.02 -1.96Q113.9 -1.88 113.9 -1.55V-0.4Q113.9 -0.13 114.01 -0.07Q114.11 0 114.39 0H123.01Q123.25 0 123.3 -0.08Q123.35 -0.17 123.35 -0.41V-1.7Q123.35 -1.95 123.27 -2Q123.19 -2.05 122.96 -2.05H120.73Q120.53 -2.05 120.46 -2.14Q120.38 -2.23 120.38 -2.44V-16.81Q120.38 -17.03 120.33 -17.09Q120.27 -17.16 120.07 -17.16H114.31Q113.9 -17.16 113.9 -16.73V-15.49Q113.9 -15.26 113.96 -15.19Q114.02 -15.11 114.25 -15.11ZM128.17 -15.11Q128.42 -15.11 128.52 -15.06Q128.62 -15 128.62 -14.77V-2.54Q128.62 -2.19 128.5 -2.12Q128.39 -2.05 128.02 -2.05H126.26Q125.93 -2.05 125.79 -1.95Q125.65 -1.85 125.65 -1.5V-0.54Q125.65 -0.23 125.73 -0.12Q125.81 0 126.13 0H134.43Q134.72 0 134.83 -0.1Q134.94 -0.2 134.94 -0.51V-1.49Q134.94 -1.85 134.81 -1.95Q134.69 -2.05 134.34 -2.05H132.82Q132.45 -2.05 132.3 -2.19Q132.15 -2.34 132.15 -2.72V-9.34Q132.15 -11.04 132.77 -12.41Q133.39 -13.78 134.51 -14.58Q135.63 -15.38 137.12 -15.38Q138.62 -15.38 139.31 -14.46Q140 -13.55 140 -11.8V-2.69Q140 -2.26 139.88 -2.15Q139.75 -2.05 139.34 -2.05H137.66Q137.38 -2.05 137.3 -1.93Q137.23 -1.82 137.23 -1.53V-0.54Q137.23 -0.25 137.29 -0.12Q137.35 0 137.63 0H145.93Q146.26 0 146.38 -0.06Q146.5 -0.12 146.5 -0.43V-1.53Q146.5 -1.83 146.42 -1.94Q146.34 -2.05 146.06 -2.05H144.16Q143.72 -2.05 143.62 -2.19Q143.53 -2.34 143.53 -2.79V-12.18Q143.53 -13.94 143.04 -15.13Q142.54 -16.32 141.36 -16.93Q140.17 -17.54 138.11 -17.54Q135.96 -17.54 134.6 -16.66Q133.24 -15.77 132.43 -14.49Q132.25 -14.21 132.16 -14.19Q132.07 -14.17 132.07 -14.8V-16.55Q132.07 -16.81 131.93 -16.99Q131.79 -17.16 131.49 -17.16H126.08Q125.85 -17.16 125.75 -17.06Q125.65 -16.96 125.65 -16.71V-15.59Q125.65 -15.33 125.73 -15.22Q125.81 -15.11 126.08 -15.11ZM148.37 -8.25Q148.37 -5.94 149.28 -3.98Q150.2 -2.01 151.98 -0.82Q153.76 0.38 156.37 0.38Q158.47 0.38 159.98 -0.33Q161.49 -1.04 162.45 -2.33Q163.42 -3.61 163.89 -5.35Q163.94 -5.54 163.87 -5.63Q163.8 -5.71 163.55 -5.71H162.23Q161.98 -5.71 161.91 -5.6Q161.83 -5.49 161.77 -5.31Q161.11 -3.56 159.88 -2.52Q158.66 -1.49 156.8 -1.49Q155.18 -1.49 154.18 -2.38Q153.19 -3.28 152.73 -4.77Q152.28 -6.25 152.26 -7.97Q152.26 -8.25 152.39 -8.35Q152.51 -8.45 152.79 -8.45H163.4Q163.76 -8.45 163.88 -8.53Q163.99 -8.61 163.99 -8.94Q163.99 -10.11 163.77 -11.32Q163.55 -12.52 163.04 -13.64Q162.53 -14.75 161.68 -15.63Q160.83 -16.52 159.57 -17.03Q158.32 -17.54 156.6 -17.54Q153.85 -17.54 152.02 -16.31Q150.2 -15.08 149.28 -12.99Q148.37 -10.89 148.37 -8.25ZM152.79 -10.15Q152.48 -10.15 152.4 -10.24Q152.33 -10.33 152.34 -10.59Q152.36 -11.83 152.82 -13.04Q153.28 -14.24 154.22 -15.03Q155.15 -15.82 156.57 -15.82Q157.51 -15.82 158.19 -15.3Q158.86 -14.77 159.31 -13.93Q159.75 -13.1 159.98 -12.17Q160.2 -11.24 160.2 -10.44Q160.2 -10.25 160.13 -10.2Q160.07 -10.15 159.74 -10.15Z' fill='%23f2eadb'/%3E%3C/svg%3E");
+  --brand-logo-lockup-aspect: 3.9063;
+
+  /* Controls and component seams */
+  --control-size: 9;
+  --control-radius: calc(var(--radius) - 2px);
+  --control-weight: 600;
+  --input-background: var(--background);
+  --input-shadow: var(--shadow-sm);
+  --primary-hover: color-mix(in oklab, var(--primary) 90%, transparent);
+  --primary-active: color-mix(in oklab, var(--primary) 90%, transparent);
+  --destructive-hover: color-mix(in oklab, var(--destructive) 90%, transparent);
+  --destructive-active: color-mix( in oklab, var(--destructive) 90%, transparent );
+  --link: var(--primary-text);
+  --overlay: color-mix(in oklab, var(--foreground) 50%, transparent);
+  --overlay-blur: 8px;
+  --scrim: oklch(0 0 0 / 0.2);
+  --table-header-weight: var(--control-weight);
+  --table-stripe: color-mix(in oklab, var(--foreground) 5%, transparent);
+  --table-row-hover: color-mix(in oklab, var(--foreground) 10%, transparent);
+  --table-row-rule-width: 0px;
+  --icon-stroke: 2;
+  --header-size: 14;
+  --sidebar-indicator: var(--sidebar-primary);
+  --sidebar-indicator-width: 0.25rem;
+  --sidebar-indicator-radius: 9999px;
+  --sidebar-indicator-inset: 0.375rem;
+  --shell-secondary-width: 16rem;
+  --button-outline-border: var(--input);
+  --secondary-border: transparent;
+  --secondary-text: var(--secondary-foreground);
+  --table-header-background: transparent;
+  --table-header-foreground: var(--muted-foreground);
+  --table-header-size: 1em;
+  --table-header-transform: none;
+  --table-header-tracking: var(--type-tracking-body);
+  --card-shadow: var(--shadow-sm);
+  --card-border: var(--border);
+  --card-title-leading: 1;
+  --popover-shadow: var(--shadow-ring-md);
+  --dialog-shadow: var(--shadow-ring-lg);
+  --badge-radius: 2px;
+  --badge-appearance: auto;
+  --tabs-variant: underline;
+  --tabs-indicator-width: 2px;
+  --tabs-active-weight: var(--control-weight);
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 0px;
+  --input-focus-border: var(--input);
+  --icon-fill: outline;
+  --selection: var(--accent);
+  --selection-foreground: var(--accent-foreground);
+  --selection-muted: color-mix(in oklab, var(--accent) 50%, transparent);
+
+  /* Chart ramps */
+  --chart-seq-1: oklch(0.454 0.074 82);
+  --chart-seq-2: oklch(0.535 0.113 82);
+  --chart-seq-3: oklch(0.616 0.13 82);
+  --chart-seq-4: oklch(0.697 0.147 82);
+  --chart-seq-5: oklch(0.779 0.148 82);
+  --chart-seq-6: oklch(0.86 0.136 82);
+  --chart-seq-7: oklch(0.941 0.074 82);
+  --chart-div-neg-2: oklch(0.812 0.07 255);
+  --chart-div-neg-1: oklch(0.629 0.085 255);
+  --chart-div-mid: oklch(0.554 0.036 268);
+  --chart-div-pos-1: oklch(0.626 0.11 82);
+  --chart-div-pos-2: oklch(0.807 0.13 82);
+  --chart-mono-1: oklch(0.454 0.036 268);
+  --chart-mono-2: oklch(0.535 0.036 268);
+  --chart-mono-3: oklch(0.616 0.022 85);
+  --chart-mono-4: oklch(0.697 0.022 85);
+  --chart-mono-5: oklch(0.779 0.022 85);
+  --chart-mono-6: oklch(0.86 0.022 85);
+  --chart-mono-7: oklch(0.941 0.022 85);
+  --chart-accent: var(--chart-1);
+  --chart-ink-on-light: oklch(0 0 0);
+  --chart-ink-on-dark: oklch(1 0 0);
+  --flow-edge-weak: oklch(0.5 0.04 255);
+  --flow-edge-strong: oklch(0.75 0.16 255);
+
+  /* Hairlines and type detail */
+  --hairline-ink: var(--rule);
+  --hairline-ink-strong: var(--rule-strong);
+  --hairline-rail-gutter: 0.5rem;
+  --hairline-rail-reach: 7rem;
+  --hairline-rail-width: 80rem;
+  --hairline-stripe-ink: oklch(from var(--foreground) l c h / 0.09);
+  --paper-dot-ink: oklch(from var(--foreground) l c h / 0.09);
+  --type-leading-display: 2rem;
+  --type-leading-subtitle: 1.25rem;
+  --type-leading-title: 1.625rem;
+  --type-size-display: 1.5rem;
+  --type-size-subtitle: 1rem;
+  --type-size-title: 1.25rem;
+  --type-tracking-display: -0.015em;
+  --type-tracking-eyebrow: 0.08em;
+  --type-tracking-subtitle: 0em;
+  --type-tracking-title: -0.01em;
+  --type-weight-display: 500;
+  --type-weight-subtitle: 600;
+  --type-weight-title: 500;
+}

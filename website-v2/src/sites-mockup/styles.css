@@ -1,0 +1,437 @@
+/*
+ * Atlas Sites design mockup. Styles of /welcome/v2/sites-mockup/ only.
+ *
+ * Token rule: no colour, font, radius, shadow or duration is written here as a value. Everything
+ * reads a design token, so the page restyles with its theme:
+ *   - the Atlas workspace chrome follows the edition's light and dark themes (pack/atlas-demo);
+ *   - everything inside a Northline site follows one of the two Northline design systems in
+ *     ./themes/, set as data-theme on the site's own root.
+ * scripts/check-sites-mockup.mjs fails the build when a raw colour appears outside ./themes/.
+ */
+@import "@elabs-ai/components-tokens/styles.css";
+@import "../../../pack/atlas-demo/theme/light.css";
+@import "../../../pack/atlas-demo/theme/dark.css";
+@import "@fontsource-variable/schibsted-grotesk/wght.css";
+@import "@fontsource-variable/besley/wght.css";
+@import "./themes/northline-day.css";
+@import "./themes/northline-night.css";
+
+@source "../../node_modules/@elabs-ai/components-ui/dist";
+@source "../../node_modules/@elabs-ai/components-marketing/dist";
+@source "../../node_modules/@elabs-ai/components-icons/dist";
+@source "../../node_modules/@elabs-ai/components-charts/dist";
+
+/*
+ * Breakpoints follow the nearest container, not the window. A Northline site is drawn inside
+ * the workspace at any width (a phone preview next to a desktop one), and the Elabs blocks it is
+ * made of use sm: / md: / lg: for their layout. With these five overrides the same blocks answer
+ * to the width of the frame they are in. The workspace itself is inside one container as wide as
+ * the window (body, below), so for it nothing changes.
+ */
+@custom-variant sm {
+  @container (min-width: 40rem) {
+    @slot;
+  }
+}
+@custom-variant md {
+  @container (min-width: 48rem) {
+    @slot;
+  }
+}
+@custom-variant lg {
+  @container (min-width: 64rem) {
+    @slot;
+  }
+}
+@custom-variant xl {
+  @container (min-width: 80rem) {
+    @slot;
+  }
+}
+@custom-variant 2xl {
+  @container (min-width: 96rem) {
+    @slot;
+  }
+}
+
+/* ── The page: one fixed application frame ─────────────────────────────────── */
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  container-type: inline-size;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.mk-scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+.mk-no-scrollbar {
+  scrollbar-width: none;
+}
+.mk-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* The mockup bar sits outside the product: a darker strip with the stamp. */
+.mk-bar {
+  background: var(--terminal-background);
+  color: var(--terminal-foreground);
+  border-bottom: 1px solid var(--terminal-border);
+}
+.mk-bar-tab {
+  color: var(--terminal-muted);
+  transition: color var(--t-fast) var(--ease-standard), background-color var(--t-fast) var(--ease-standard);
+}
+.mk-bar-tab:hover {
+  color: var(--terminal-foreground);
+  background: color-mix(in oklab, var(--terminal-foreground) 9%, transparent);
+}
+.mk-bar-tab[aria-current="page"] {
+  color: var(--terminal-background);
+  background: var(--terminal-accent);
+}
+.mk-stamp {
+  background: var(--terminal-accent);
+  color: var(--terminal-accent-foreground);
+}
+
+/* Drafting-sheet details the Atlas workspace uses: dashed rules and register ticks. */
+.mk-rule-dashed {
+  border-top: 1px dashed var(--rule-strong);
+}
+.mk-ticks {
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--rule-strong) 0 1px,
+    transparent 1px 0.5rem
+  );
+  background-size: 100% 0.3125rem;
+  background-repeat: no-repeat;
+  background-position: left bottom;
+}
+.mk-paper {
+  background-color: var(--canvas);
+  background-image: radial-gradient(var(--paper-dot-ink) 1px, transparent 1px);
+  background-size: 1rem 1rem;
+}
+.mk-hatch {
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--hairline-stripe-ink) 0 1px,
+    transparent 1px 0.4375rem
+  );
+}
+
+/* ── A Northline site inside the workspace ─────────────────────────────────── */
+.nl-frame {
+  container-type: inline-size;
+}
+/* The design system sets the heading face, weight and tracking; the blocks keep their sizes. */
+.nl-site :where(h1, h2, h3) {
+  font-family: var(--font-display);
+  font-weight: var(--type-weight-title);
+  letter-spacing: var(--type-tracking-title);
+}
+.nl-site :where(h1) {
+  font-weight: var(--type-weight-display);
+  letter-spacing: var(--type-tracking-display);
+}
+.nl-site :where(.nl-figure) {
+  font-family: var(--font-display);
+  font-weight: var(--type-weight-display);
+  letter-spacing: var(--type-tracking-display);
+}
+.nl-site :where(.nl-kicker) {
+  letter-spacing: var(--type-tracking-eyebrow);
+}
+.nl-site :where(a, button) {
+  -webkit-tap-highlight-color: transparent;
+}
+/* Schibsted Grotesk sets its tabular figures with tabular punctuation: "4.2M" opens up to
+   "4 . 2M" and "09:02" to "09 : 02". Corporate v3 therefore sets figures proportionally,
+   except in table cells, where the digits have to line up. */
+[data-theme="northline-day"] .tabular-nums:not(:where(td, th), :where(td, th) *) {
+  font-variant-numeric: normal;
+}
+
+/* The design-change wipe. The new design system is laid over the old one and uncovered from the
+   left; the old layer leaves when the wipe has passed. One duration, one curve, for every site. */
+.nl-layers {
+  display: grid;
+  position: relative;
+}
+.nl-layers > .nl-layer {
+  grid-area: 1 / 1;
+  min-width: 0;
+  /* Each layer keeps its own stacking order, so a sticky site nav in the old layer cannot
+     show through the new one. */
+  isolation: isolate;
+}
+.nl-layer[data-wipe="in"] {
+  animation: nl-wipe-in var(--nl-wipe-duration) var(--ease-standard) both;
+  animation-delay: var(--nl-wipe-delay, 0ms);
+  z-index: 1;
+}
+.nl-wipe-edge {
+  position: absolute;
+  inset-block: 0;
+  inline-size: 2px;
+  inset-inline-start: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: var(--primary);
+  animation: nl-wipe-edge var(--nl-wipe-duration) var(--ease-standard) both;
+  animation-delay: var(--nl-wipe-delay, 0ms);
+}
+@keyframes nl-wipe-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes nl-wipe-edge {
+  0% {
+    inset-inline-start: 0;
+    opacity: 1;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    inset-inline-start: 100%;
+    opacity: 0;
+  }
+}
+
+/* The compare slider on the review screen reuses the two layers with a hand-set edge. */
+.nl-compare > .nl-layer[data-side="after"] {
+  clip-path: inset(0 0 0 var(--nl-compare, 50%));
+  z-index: 1;
+}
+
+/* A selected block in the editor preview. */
+.nl-block {
+  position: relative;
+}
+.mk-editing .nl-block {
+  cursor: pointer;
+}
+.mk-editing .nl-block::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  outline: 0 solid transparent;
+  outline-offset: -2px;
+  transition: outline-color var(--t-fast) var(--ease-standard);
+  z-index: 5;
+}
+.mk-editing .nl-block:hover::after {
+  outline: 1px dashed var(--mk-select);
+}
+.mk-editing .nl-block[data-selected="true"]::after {
+  outline: 2px solid var(--mk-select);
+}
+.nl-block-tag {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: 6;
+  background: var(--mk-select);
+  color: var(--mk-select-ink);
+}
+.nl-block[data-entering="true"] {
+  animation: nl-block-in var(--t-slower) var(--ease-entrance) both;
+}
+@keyframes nl-block-in {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* The shared diagram: connectors between flow nodes, drawn with the flow tokens. They run down
+   the page in a narrow frame and across it in a wide one. */
+.nl-flow-edge {
+  flex: none;
+  align-self: center;
+  inline-size: 1.5px;
+  block-size: 1.25rem;
+  background: var(--flow-edge);
+  position: relative;
+}
+.nl-flow-edge::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-end: 0;
+  inline-size: 0.4375rem;
+  block-size: 0.4375rem;
+  border-block-end: 1.5px solid var(--flow-edge);
+  border-inline-end: 1.5px solid var(--flow-edge);
+  transform: translate(-50%, -1px) rotate(45deg);
+}
+@container (min-width: 64rem) {
+  .nl-flow-edge {
+    flex: 1 1 1rem;
+    min-inline-size: 1rem;
+    inline-size: auto;
+    block-size: 1.5px;
+  }
+  .nl-flow-edge::after {
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+    inset-block-end: auto;
+    inset-block-start: 50%;
+    transform: translate(-1px, -50%) rotate(-45deg);
+  }
+}
+
+/* Log lines of an assistant session. */
+.mk-log-row[data-current="true"] {
+  background: var(--selection-muted);
+}
+.mk-code {
+  font-family: var(--font-mono);
+  font-size: var(--type-size-code);
+  line-height: 1.55;
+  tab-size: 2;
+}
+.mk-code .k {
+  color: var(--code-property);
+}
+.mk-code .s {
+  color: var(--code-string);
+}
+.mk-code .n {
+  color: var(--code-number);
+}
+.mk-code .c {
+  color: var(--code-comment);
+}
+.mk-code .e {
+  color: var(--destructive-text);
+}
+
+/* Dashboard layout: the page regions a "next version" building block carries. */
+.mk-stage [data-needs] {
+  border-radius: var(--radius);
+  outline: 2px solid transparent;
+  outline-offset: 6px;
+  transition: outline-color var(--t-base) var(--ease-standard);
+}
+.mk-stage[data-highlight="bindings"] [data-needs~="bindings"],
+.mk-stage[data-highlight="metrics"] [data-needs~="metrics"],
+.mk-stage[data-highlight="filters"] [data-needs~="filters"] {
+  outline-color: var(--mk-select);
+}
+
+/* Filter values. The state is carried by fill, border style and an icon, never by hue alone. */
+.nl-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-block-size: 2rem;
+  padding-inline: 0.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--control-radius);
+  background: var(--card);
+  color: var(--foreground);
+  font-size: var(--type-size-caption);
+  line-height: 1.2;
+  white-space: nowrap;
+  transition:
+    background-color var(--t-fast) var(--ease-standard),
+    color var(--t-fast) var(--ease-standard),
+    border-color var(--t-fast) var(--ease-standard);
+}
+.nl-value:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.nl-value[data-state="selected"] {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: var(--control-weight);
+}
+.nl-value[data-state="alternative"] {
+  border-color: var(--border);
+  background: var(--surface-muted);
+  color: var(--muted-foreground);
+}
+.nl-value[data-state="excluded"] {
+  border-style: dashed;
+  background: transparent;
+  color: var(--muted-foreground);
+}
+.nl-value[data-state="alternative"]:hover,
+.nl-value[data-state="excluded"]:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+/* Progress of a running check. */
+.mk-running {
+  animation: mk-pulse calc(var(--t-slower) * 2) var(--ease-standard) infinite alternate;
+}
+@keyframes mk-pulse {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* A terminal caret in the connect screen. */
+.mk-caret {
+  display: inline-block;
+  inline-size: 0.5em;
+  block-size: 1.05em;
+  vertical-align: text-bottom;
+  background: var(--terminal-cursor);
+  animation: mk-blink calc(var(--t-slower) * 2) steps(1) infinite;
+}
+@keyframes mk-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Entrance of a screen: one short settle, the same for every screen. */
+.mk-screen {
+  animation: mk-screen-in var(--t-slow) var(--ease-entrance) both;
+}
+@keyframes mk-screen-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.375rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+:root {
+  /* The wipe lasts two of the slowest motion steps, so it follows the motion setting. */
+  --nl-wipe-duration: calc(var(--t-slower) * 2);
+  /* The editor's selection colour is the workspace's info role in both appearances. */
+  --mk-select: var(--info);
+  --mk-select-ink: var(--info-foreground);
+}
